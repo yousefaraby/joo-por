@@ -1,22 +1,60 @@
-import { FiAward, FiLinkedin } from 'react-icons/fi';
+import { FiAward, FiLayers, FiLinkedin, FiMail, FiPhone } from 'react-icons/fi';
 import {
-  SiDocker, SiExpress, SiGit, SiJavascript, SiNodedotjs, SiPostgresql, SiPostman, SiPython, SiTypescript,
+  SiBootstrap, SiCss3, SiDocker, SiExpress, SiGit, SiHtml5, SiJavascript, SiN8N, SiNodedotjs, SiNvidia, SiOdoo, SiOpenai, SiPostgresql, SiPostman, SiPython, SiReact, SiTypescript, SiUdemy, SiWhatsapp,
 } from 'react-icons/si';
+
+const defaultWhatsappMessage = encodeURIComponent(
+  "Hi Yousef! I saw your portfolio and I'd like to start working with you on a project. When are you free to talk?"
+);
 
 export const profile = {
   firstName: 'Yousef',
   lastName: 'Elaraby',
-  role: 'Backend Developer',
+  role: 'Backend & Full-Stack Developer',
+  email: 'yousefaraby399@gmail.com',
+  phone: '01142377138',
+  location: 'Egypt',
+  workPreference: 'Open to remote',
+  whatsapp: `https://wa.me/201142377138?text=${defaultWhatsappMessage}`,
   linkedin: 'https://www.linkedin.com/in/yousef-elaraby-3a30592b5/',
-  roles: ['web APIs.', 'server-side services.', 'data workflows.'],
-  intro: 'I build server-side applications with Node.js, Express, and PostgreSQL, with a focus on clear API contracts and maintainable data models.',
+  roles: ['websites that help businesses scale.', 'robust business & management systems.', 'automated workflows & APIs.'],
+  intro: 'I engineer modern web applications and scalable backend systems designed to help businesses streamline operations, manage assets effectively, and grow with confidence.',
 };
 
 export const socials = [
   { label: 'LinkedIn', href: profile.linkedin, icon: FiLinkedin },
+  { label: 'Phone', href: profile.whatsapp, icon: FiPhone },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: FiMail },
 ];
 
 export const certifications = [
+  {
+    title: 'The Complete Full-Stack Web Development Bootcamp',
+    issuer: 'Udemy · Dr. Angela Yu',
+    role: '62 hours · April 2026',
+    date: 'April 30, 2026',
+    icon: SiUdemy,
+    color: '#a435f0',
+    image: '/certs/udemy-fullstack-bootcamp.jpg',
+    description: 'Comprehensive full-stack development covering frontend, backend, databases, and deployment. Built end-to-end applications using HTML, CSS, JavaScript, Node.js, Express, PostgreSQL, and React.',
+    skills: ['Full-Stack Development', 'React', 'Node.js', 'Express', 'PostgreSQL', 'JavaScript', 'REST APIs', 'Git'],
+    url: 'https://ude.my/UC-902a046b-14e4-4c84-a320-a57a7ae66b46',
+    embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7455561743579197442?collapsed=1',
+    linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:share:7455561743579197442/',
+  },
+  {
+    title: 'NVIDIA DLI: Generative AI (Beginner Level)',
+    issuer: 'Information Technology Institute (ITI) · NVIDIA DLI',
+    role: '35 hours · December 2025',
+    date: 'December 3, 2025',
+    icon: SiNvidia,
+    color: '#76b900',
+    image: '/certs/iti-nvidia-genai.jpg',
+    description: 'Completed the NVIDIA Deep Learning Institute summer training program at ITI covering Python fundamentals, AI and GenAI practice, Prompt Engineering for LLMs, and Retrieval-Augmented Generation (RAG).',
+    skills: ['Generative AI', 'LLM Applications', 'Prompt Engineering', 'RAG', 'Python', 'Vector Search'],
+    embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7417915316762206208?collapsed=1',
+    linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7417915316762206208/',
+  },
   {
     title: 'InnovEgypt Certificate of Acknowledgement',
     issuer: 'ITIDA · TIEC',
@@ -52,38 +90,56 @@ export const navLinks = [
 export const skillCategories = [
   { id: 'all', label: 'All' },
   { id: 'backend', label: 'Backend' },
-  { id: 'database', label: 'Database' },
-  { id: 'tools', label: 'Languages & Tools' },
+  { id: 'frontend', label: 'Frontend' },
+  { id: 'languages', label: 'Languages' },
+  { id: 'ai', label: 'AI & Automation' },
+  { id: 'general', label: 'General & CS' },
 ];
 
 export const skills = [
   { name: 'Node.js', icon: SiNodedotjs, color: '#509941', category: 'backend' },
-  { name: 'Express', icon: SiExpress, category: 'backend' },
-  { name: 'PostgreSQL', icon: SiPostgresql, color: '#5587b7', category: 'database' },
-  { name: 'JavaScript', icon: SiJavascript, color: '#e9bc18', category: 'tools' },
-  { name: 'TypeScript', icon: SiTypescript, color: '#3178c6', category: 'tools' },
-  { name: 'Postman', icon: SiPostman, color: '#ff6c37', category: 'tools' },
-  { name: 'Git', icon: SiGit, color: '#f05032', category: 'tools' },
-  { name: 'Docker', icon: SiDocker, color: '#2496ed', category: 'tools' },
+  { name: 'Express.js (Advanced)', icon: SiExpress, category: 'backend' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#5587b7', category: 'backend' },
+  { name: 'Odoo', icon: SiOdoo, color: '#714B67', category: 'backend' },
+  { name: 'Python', icon: SiPython, color: '#3776AB', category: ['backend', 'languages'] },
+  { name: 'React', icon: SiReact, color: '#61DAFB', category: 'frontend' },
+  { name: 'JavaScript', icon: SiJavascript, color: '#e9bc18', category: ['frontend', 'languages'] },
+  { name: 'HTML5', icon: SiHtml5, color: '#E34F26', category: 'frontend' },
+  { name: 'CSS3', icon: SiCss3, color: '#1572B6', category: 'frontend' },
+  { name: 'Bootstrap', icon: SiBootstrap, color: '#7952B3', category: 'frontend' },
+  { name: 'Building LLMs & Models', icon: SiOpenai, color: '#10A37F', category: ['ai', 'general'] },
+  { name: 'n8n Automation', icon: SiN8N, color: '#EA4B71', category: 'ai' },
+  { name: 'REST APIs', icon: FiLayers, color: '#0ea5e9', category: ['backend', 'general'] },
+  { name: 'Git', icon: SiGit, color: '#f05032', category: 'general' },
+  { name: 'Docker', icon: SiDocker, color: '#2496ed', category: ['backend', 'general'] },
 ];
 
-export const featuredStack = skills.slice(0, 3);
+export const featuredStack = [
+  { name: 'Scalable Systems', icon: SiNodedotjs, color: '#509941', desc: 'High-performance Node.js & Express architectures built to handle growing business operations.' },
+  { name: 'Data Engineering', icon: SiPostgresql, color: '#5587b7', desc: 'Optimized PostgreSQL schemas for complex multi-role workflows, assets, and transactions.' },
+  { name: 'Web Apps & AI', icon: SiReact, color: '#61DAFB', desc: 'Responsive interfaces combined with workflow automation and intelligent model integration.' },
+];
 export const marqueeTech = skills;
 
 export const projects = [
   {
-    title: 'Portfolio Contact API',
-    description: 'The live backend of this portfolio. It validates contact messages and persists them in PostgreSQL.',
+    title: 'El Zukhrof — Real Estate & Property Management System',
+    description: 'A comprehensive backend system built with Tricore Web Solutions powering a platform to simplify property management, improve client communication, and track real-time construction progress.',
     highlights: [
-      'Accept JSON submissions through an Express endpoint.',
-      'Store messages with parameterized PostgreSQL queries.',
-      'Return validation feedback and a confirmation to the contact form.',
+      'Scalable Architecture & API Design: Built robust RESTful APIs with Express 5 & Node.js to serve administrative and client-facing dashboards.',
+      'Relational Database Engineering: Designed and optimized a PostgreSQL schema handling complex multi-role data structures, property listings, and milestone tracking.',
+      'Role-Based Access Control (RBAC) & Security: Implemented secure authentication and authorization flows using JWT and bcrypt.',
+      'Dynamic Social Previews: Developed server-side Open Graph meta tag rendering for rich visual previews across social platforms.',
+      'File & Asset Handling: Integrated Multer for efficient media uploads and daily milestone updates.',
     ],
-    tags: ['Node.js', 'Express', 'PostgreSQL'],
-    accent: ['#2e7c49', '#254f80'],
+    tags: ['Node.js', 'Express 5', 'PostgreSQL', 'JWT & RBAC', 'REST APIs', 'Multer'],
+    accent: ['#1e40af', '#059669'],
     featured: true,
-    preview: ['POST /api/contact', '201 Created', 'GET /api/health'],
-    link: { href: '#contact', label: 'Try the contact form' },
+    demo: 'https://elzukhrof.com/',
+    linkedinPost: {
+      embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7505635084406865924?compact=1',
+      url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7505635084406865924/',
+    },
   },
   {
     title: 'Order Management API',

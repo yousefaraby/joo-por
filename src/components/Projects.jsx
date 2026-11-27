@@ -264,7 +264,7 @@ export default function Projects() {
           eyebrow="Work"
           title="Featured projects"
           highlight="projects"
-          subtitle="The live portfolio API alongside two backend design concepts."
+          subtitle="Production backend architectures and system designs."
         />
         <div className="projects-grid">
           {projects.map((p, i) => (

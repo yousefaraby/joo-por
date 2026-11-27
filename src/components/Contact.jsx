@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FiArrowUpRight, FiLinkedin, FiSend } from 'react-icons/fi';
+import { FiArrowUpRight, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+import { SiWhatsapp } from 'react-icons/si';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 import { certifications, profile } from '../data/portfolio';
@@ -65,12 +66,32 @@ export default function Contact() {
           subtitle="Send a message about a project or a backend development opportunity."
         />
         <div className="contact-grid">
-          <Reveal direction="right">
+          <Reveal direction="right" className="contact-methods">
             <a className="contact-method card" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
               <span className="contact-method-icon"><FiLinkedin aria-hidden="true" /></span>
-              <span><small>LinkedIn</small><strong>Yousef Elaraby</strong></span>
+              <span><small>LinkedIn</small><strong>{profile.firstName} {profile.lastName}</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
+
+            <a className="contact-method card" href={`mailto:${profile.email}`}>
+              <span className="contact-method-icon"><FiMail aria-hidden="true" /></span>
+              <span><small>Email</small><strong>{profile.email}</strong></span>
+              <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
+            </a>
+
+            <a className="contact-method card" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
+              <span className="contact-method-icon"><FiPhone aria-hidden="true" /></span>
+              <span><small>Phone</small><strong>{profile.phone}</strong></span>
+              <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
+            </a>
+
+            <div className="contact-method card contact-info-badge">
+              <span className="contact-method-icon"><FiMapPin aria-hidden="true" /></span>
+              <span>
+                <small>Location & Work</small>
+                <strong>{profile.location} <span className="remote-pill">· {profile.workPreference}</span></strong>
+              </span>
+            </div>
           </Reveal>
           <Reveal direction="left" delay={0.15}>
             <form className="contact-form card" onSubmit={submit} aria-busy={pending}>

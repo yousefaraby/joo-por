@@ -6,21 +6,20 @@ import Reveal from './motion/Reveal';
 import TiltCard from './motion/TiltCard';
 import './About.css';
 
-const stackDescriptions = [
-  'Server-side JavaScript',
-  'HTTP routing and middleware',
-  'Relational data and transactions',
-];
-
 export default function About() {
   return (
     <section id="about" className="section about">
       <div className="container">
-        <SectionHeading index="01" eyebrow="About me" title="Code with craft & care" highlight="craft" />
+        <SectionHeading
+          index="01"
+          eyebrow="About me"
+          title="Building systems that help businesses scale"
+          highlight="scale"
+        />
         <div className="about-grid">
           <Reveal direction="right" className="about-photo-wrap">
             <TiltCard className="about-photo">
-              <img src={portrait} alt="Yousef Elaraby giving a presentation" loading="lazy" width="960" height="1280" />
+              <img src={portrait} alt="Yousef Elaraby" loading="lazy" width="960" height="1280" />
             </TiltCard>
             <motion.div
               className="photo-deco"
@@ -32,22 +31,25 @@ export default function About() {
           <div className="about-copy">
             <Reveal>
               <p className="about-lead">
-                I focus on what happens <span className="gradient-text">between the request and the response.</span>
+                I build websites and systems designed to <span className="gradient-text">help businesses scale, streamline operations, and manage with ease.</span>
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="about-text">
-                I approach backend design by defining what an API promises, deciding how the application stores data,
-                and making failure cases explicit. Clear boundaries between those decisions make a system easier to
-                test and change.
+                Technology should solve real business challenges. I specialize in developing end-to-end web applications and robust backend architectures that simplify day-to-day management, connect administrative dashboards, and eliminate operational bottlenecks.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <p className="about-text">
+                From relational database engineering in PostgreSQL to secure API routing, workflow automation with n8n, and integrating smart AI models, I focus on delivering clean, dependable software that empowers companies to grow smoothly.
               </p>
             </Reveal>
             <div className="about-highlights">
-              {featuredStack.map(({ icon: Icon, name, color }, index) => (
+              {featuredStack.map(({ icon: Icon, name, color, desc }, index) => (
                 <Reveal key={name} delay={0.15 + index * 0.1} className="about-highlight card">
                   <Icon style={{ color }} aria-hidden="true" />
                   <h3>{name}</h3>
-                  <p>{stackDescriptions[index]}</p>
+                  <p>{desc}</p>
                 </Reveal>
               ))}
             </div>

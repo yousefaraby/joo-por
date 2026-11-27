@@ -126,15 +126,24 @@ export default function Hero() {
         <div className="hero-copy">
           <motion.a
             className="hero-badge"
-            href={profile.linkedin}
+            href={profile.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Connect on WhatsApp: Available for new projects"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
           >
-            <span className="badge-status">LinkedIn</span>
-            <span className="badge-text">Connect with me</span>
+            <span className="badge-status">
+              <span className="pulse-dot" aria-hidden="true" />
+              <span className="neon">
+                O<span className="neon-flicker">P</span>EN
+              </span>
+            </span>
+            <span className="badge-text">
+              Available for new projects
+              <span className="badge-shine" aria-hidden="true" />
+            </span>
             <span className="badge-go" aria-hidden="true"><FiArrowUpRight /></span>
           </motion.a>
           <motion.p

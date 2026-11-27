@@ -7,7 +7,10 @@ import './Skills.css';
 
 export default function Skills() {
   const [filter, setFilter] = useState('all');
-  const visible = filter === 'all' ? skills : skills.filter((s) => s.category === filter);
+  const visible =
+    filter === 'all'
+      ? skills
+      : skills.filter((s) => (Array.isArray(s.category) ? s.category.includes(filter) : s.category === filter));
 
   return (
     <section id="skills" className="section skills">
