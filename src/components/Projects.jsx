@@ -140,7 +140,7 @@ const mocks = { studio: StudioMock, shop: ShopMock, dashboard: DashboardMock, po
 // Nothing downloads until play is pressed. If no source loads, it links to the post instead of showing a dead player.
 function ProjectVideo({ title, video }) {
   const [failed, setFailed] = useState(false);
-  const lastSource = video.sources.length - 1;
+  const lastSource = video.sources?.length - 1;
   return (
     <div className="project-video" style={{ '--ratio': video.ratio ?? 16 / 9 }}>
       {failed ? (
@@ -154,7 +154,7 @@ function ProjectVideo({ title, video }) {
         </div>
       ) : (
         <video controls playsInline preload="none" poster={video.poster} aria-label={`${title}: video walkthrough`}>
-          {video.sources.map((src, i) => (
+          {video.sources?.map((src, i) => (
             <source key={src} src={src} type="video/mp4" onError={i === lastSource ? () => setFailed(true) : undefined} />
           ))}
         </video>
@@ -168,6 +168,7 @@ function ProjectCard({ project, index }) {
   const [c1, c2] = project.accent;
   const { featured, linkedinPost, video } = project;
   const hasMedia = Boolean(video || linkedinPost);
+
   return (
     <Reveal delay={index * 0.1} className={`project-wrap ${featured ? 'is-featured' : ''}`}>
       <TiltCard className="project-card card" max={hasMedia ? 0 : featured ? 4 : 7}>
