@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import { marqueeTech } from '../data/portfolio';
 import './TechMarquee.css';
 
@@ -27,10 +27,14 @@ export default function TechMarquee() {
   const half = Math.ceil(marqueeTech.length / 2);
   return (
     <section className="marquee" aria-label="Backend stack and tools">
-      <div className="marquee-tilt">
-        <Row items={marqueeTech.slice(0, half)} duration={34} />
-        <Row items={marqueeTech.slice(half)} reverse duration={38} />
-      </div>
+      {/* Keep the marquee moving even when Windows/macOS "reduce motion" is on;
+          App.jsx sets reducedMotion="user", which otherwise freezes it on many laptops. */}
+      <MotionConfig reducedMotion="never">
+        <div className="marquee-tilt">
+          <Row items={marqueeTech.slice(0, half)} duration={34} />
+          <Row items={marqueeTech.slice(half)} reverse duration={38} />
+        </div>
+      </MotionConfig>
     </section>
   );
 }
