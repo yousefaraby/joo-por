@@ -12,7 +12,7 @@ export default function About() {
       <div className="container">
         <SectionHeading
           index="01"
-          eyebrow="About me"
+          eyebrow="About Me"
           title="From idea to production"
           highlight="production"
         />

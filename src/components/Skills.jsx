@@ -17,7 +17,7 @@ export default function Skills() {
       <div className="container">
         <SectionHeading
           index="03"
-          eyebrow="Technical focus"
+          eyebrow="Technical Focus"
           title="My technical toolbox"
           highlight="toolbox"
           subtitle="The backend stack and development tools featured in this portfolio."
