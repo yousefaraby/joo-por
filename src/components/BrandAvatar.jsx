@@ -1,6 +1,6 @@
 import { useTheme } from '../context/useTheme';
-import avatarDark from '../assets/yousef-avatar-dark.png';
-import avatarLight from '../assets/yousef-avatar-light.png';
+import avatarDark from '../assets/yousef-avatar-dark-128.webp';
+import avatarLight from '../assets/yousef-avatar-light-128.webp';
 import './BrandAvatar.css';
 
 export default function BrandAvatar({ className = '' }) {
@@ -8,7 +8,7 @@ export default function BrandAvatar({ className = '' }) {
 
   return (
     <span className={`brand-avatar ${className}`} aria-hidden="true">
-      <img src={theme === 'dark' ? avatarDark : avatarLight} alt="" width="1254" height="1254" decoding="async" />
+      <img src={theme === 'dark' ? avatarDark : avatarLight} alt="" width="128" height="128" decoding="async" />
     </span>
   );
 }

@@ -8,10 +8,10 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowDown, FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import Magnetic from './motion/Magnetic';
 import { featuredStack, profile, socials } from '../data/portfolio';
-import portrait from '../assets/yousef-hero.png';
+import portrait from '../assets/yousef-hero.webp';
 import './Hero.css';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -203,6 +203,11 @@ export default function Hero() {
             <Magnetic>
               <a href="#contact" className="btn btn-ghost">
                 Contact me
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href={profile.cv} className="btn btn-ghost" download>
+                Download CV <FiDownload aria-hidden="true" />
               </a>
             </Magnetic>
           </motion.div>
