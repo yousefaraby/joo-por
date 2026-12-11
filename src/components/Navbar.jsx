@@ -14,12 +14,14 @@ import './Navbar.css';
 const ids = navLinks.map((l) => l.id);
 const icons = { home: FiHome, about: FiUser, experience: FiBriefcase, skills: FiCode, projects: FiFolder, certifications: FiAward, contact: FiMail };
 
-// Dynamic-Island style spring: quick, slightly bouncy
-const island = { type: 'spring', stiffness: 420, damping: 32, mass: 0.9 };
+// Dynamic-Island style spring: soft and fluid, settles without overshooting
+const island = { type: 'spring', stiffness: 260, damping: 30, mass: 1 };
+const smooth = [0.22, 1, 0.36, 1];
+// Content cross-fades with opacity + scale only (blur filters are expensive and make the motion stutter)
 const fade = {
-  initial: { opacity: 0, filter: 'blur(6px)', scale: 0.92 },
-  animate: { opacity: 1, filter: 'blur(0px)', scale: 1, transition: { duration: 0.35, delay: 0.08 } },
-  exit: { opacity: 0, filter: 'blur(6px)', scale: 0.92, transition: { duration: 0.15 } },
+  initial: { opacity: 0, scale: 0.96 },
+  animate: { opacity: 1, scale: 1, transition: { duration: 0.4, delay: 0.1, ease: smooth } },
+  exit: { opacity: 0, scale: 0.96, transition: { duration: 0.18, ease: 'easeOut' } },
 };
 
 function ThemeToggle() {
@@ -112,7 +114,7 @@ export default function Navbar() {
         onMouseEnter={onHoverStart}
         onMouseLeave={onHoverEnd}
         whileTap={open || fine ? undefined : { scale: 0.95 }}
-        transition={{ ...island, opacity: { duration: 0.4 }, layout: island }}
+        transition={{ ...island, opacity: { duration: 0.4 }, borderRadius: { duration: 0.35, ease: smooth }, layout: island }}
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {!open ? (
@@ -179,7 +181,7 @@ export default function Navbar() {
                 onMouseLeave={() => setHovered(null)}
                 initial="hidden"
                 animate="show"
-                variants={{ show: { transition: { staggerChildren: 0.035, delayChildren: 0.1 } } }}
+                variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.12 } } }}
               >
                 {navLinks.map((link) => {
                   const Icon = icons[link.id];
@@ -188,8 +190,8 @@ export default function Navbar() {
                     <motion.li
                       key={link.id}
                       variants={{
-                        hidden: { opacity: 0, y: 8, filter: 'blur(4px)' },
-                        show: { opacity: 1, y: 0, filter: 'blur(0px)' },
+                        hidden: { opacity: 0, y: 6 },
+                        show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: smooth } },
                       }}
                     >
                       <a
@@ -201,7 +203,7 @@ export default function Navbar() {
                         onFocus={() => setHovered(link.id)}
                       >
                         {hovered === link.id && (
-                          <motion.span layoutId="island-hover" className="link-hover" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />
+                          <motion.span layoutId="island-hover" className="link-hover" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />
                         )}
                         {isActive && <motion.span layoutId="island-active" className="link-active" transition={island} />}
                         <Icon className="link-icon" />
