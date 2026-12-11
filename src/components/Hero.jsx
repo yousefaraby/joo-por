@@ -206,8 +206,8 @@ export default function Hero() {
               </a>
             </Magnetic>
             <Magnetic>
-              <a href={profile.cv} className="btn btn-ghost" download>
-                Download CV <FiDownload aria-hidden="true" />
+              <a href={profile.resume} className="btn btn-ghost" download>
+                Download Resume <FiDownload aria-hidden="true" />
               </a>
             </Magnetic>
           </motion.div>

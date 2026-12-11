@@ -31,17 +31,17 @@ export default function About() {
           <div className="about-copy">
             <Reveal>
               <p className="about-lead">
-                I’m Yousef, a developer from Egypt who <span className="gradient-text">builds web systems for real clients</span> through Tricore Web Solutions.
+                I’m Yousef, a Computer Science student and <span className="gradient-text">backend developer who builds web systems for real clients.</span>
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="about-text">
-                Most of my work is on the backend: designing the database, writing the API, and handling auth and file uploads so the people running a business can manage it from one dashboard. I also build the React frontends that sit on top.
+                Right now I work as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL. With Tricore Web Solutions, I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one.
               </p>
             </Reveal>
             <Reveal delay={0.15}>
               <p className="about-text">
-                Outside client work, I’ve taught Python fundamentals to beginners at DSC Akhbar El-youm Academy, completed NVIDIA DLI’s Generative AI program at ITI, and use n8n to automate everyday workflows.
+                I study Computer Science at Akhbar El Youm Academy, where I’ve also taught Python fundamentals to other students. Outside of that, I completed NVIDIA DLI’s Generative AI program at ITI and use n8n to automate everyday workflows.
               </p>
             </Reveal>
             <div className="about-highlights">
