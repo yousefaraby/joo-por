@@ -438,3 +438,20 @@ html[lang='ar'] .hero-title .char.word {
 html[lang='ar'] :is(.cert-date, .xp-period, .xp-badge, .hero-code) {
   font-family: var(--font-body);
 }
+
+/* ---------- Phones: one section per screen ---------- */
+@media (max-width: 760px) {
+  .section {
+    /* each section fills the screen (taller ones simply grow), content centred with room to breathe */
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 72px;
+  }
+
+  /* a clear, quiet gap between one section and the next */
+  .section + .section {
+    margin-top: 40px;
+  }
+}

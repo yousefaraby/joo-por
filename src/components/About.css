@@ -91,3 +91,11 @@
 
   .about-highlights { gap: 8px; }
 }
+
+/* phones: the three focus cards stack so their text has room */
+@media (max-width: 560px) {
+  .about-highlights {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

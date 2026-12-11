@@ -254,6 +254,7 @@ export const ui = {
     languageAria: 'Switch to English',
     backToTop: 'العودة إلى الأعلى',
   },
+  tabs: { home: 'الرئيسية', about: 'عنّي', work: 'أعمالي', contact: 'تواصل', dark: 'داكن', light: 'فاتح', language: 'اللغة', nav: 'الأقسام' },
   lightbox: {
     zoomIn: 'تكبير',
     zoomOut: 'تصغير',
