@@ -1,8 +1,8 @@
 import { profile } from '../data/portfolio';
 import { useTheme } from '../context/useTheme';
 import CertLightbox from './CertLightbox';
-import avatarDark from '../assets/yousef-avatar-dark.png';
-import avatarLight from '../assets/yousef-avatar-light.png';
+import avatarDark from '../assets/yousef-avatar-dark-1000.webp';
+import avatarLight from '../assets/yousef-avatar-light-1000.webp';
 
 // Full-size viewer for the avatar logo (reuses the certificate lightbox:
 // zoom, full screen, open in new tab, Esc / click outside to close).

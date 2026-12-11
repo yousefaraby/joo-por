@@ -1,4 +1,4 @@
-import { FiAward, FiLayers, FiLinkedin, FiMail, FiPhone } from 'react-icons/fi';
+import { FiAward, FiLayers, FiLinkedin, FiMail } from 'react-icons/fi';
 import {
   SiBootstrap, SiCss3, SiDocker, SiExpress, SiGit, SiHtml5, SiJavascript, SiN8N, SiNodedotjs, SiNvidia, SiOdoo, SiOpenai, SiPostgresql, SiPostman, SiPython, SiReact, SiTypescript, SiUdemy, SiWhatsapp,
 } from 'react-icons/si';
@@ -17,13 +17,14 @@ export const profile = {
   workPreference: 'Open to remote',
   whatsapp: `https://wa.me/201142377138?text=${defaultWhatsappMessage}`,
   linkedin: 'https://www.linkedin.com/in/yousef-elaraby-3a30592b5/',
+  cv: '/Yousef-Elaraby-CV.pdf',
   roles: ['websites that help businesses scale.', 'robust business & management systems.', 'automated workflows & APIs.'],
   intro: 'I engineer modern web applications and scalable backend systems designed to help businesses streamline operations, manage assets effectively, and grow with confidence.',
 };
 
 export const socials = [
   { label: 'LinkedIn', href: profile.linkedin, icon: FiLinkedin },
-  { label: 'Phone', href: profile.whatsapp, icon: FiPhone },
+  { label: 'WhatsApp', href: profile.whatsapp, icon: SiWhatsapp },
   { label: 'Email', href: `mailto:${profile.email}`, icon: FiMail },
 ];
 

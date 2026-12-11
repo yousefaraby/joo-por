@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiArrowUpRight, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+import { FiArrowUpRight, FiDownload, FiFileText, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
 import { SiWhatsapp } from 'react-icons/si';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
@@ -83,6 +83,12 @@ export default function Contact() {
               <span className="contact-method-icon"><FiPhone aria-hidden="true" /></span>
               <span><small>Phone</small><strong>{profile.phone}</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
+            </a>
+
+            <a className="contact-method card" href={profile.cv} download>
+              <span className="contact-method-icon"><FiFileText aria-hidden="true" /></span>
+              <span><small>Résumé</small><strong>Download my CV (PDF)</strong></span>
+              <FiDownload className="contact-method-arrow" aria-hidden="true" />
             </a>
 
             <div className="contact-method card contact-info-badge">

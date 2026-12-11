@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import portrait from '../assets/yousef-about.png';
+import portrait from '../assets/yousef-about.webp';
 import { featuredStack } from '../data/portfolio';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
