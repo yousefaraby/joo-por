@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
-import { skillCategories, skills } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import './Skills.css';
 
 export default function Skills() {
+  const { skillCategories, skills, ui } = useContent();
+  const t = ui.skills;
   const [filter, setFilter] = useState('all');
   const visible =
     filter === 'all'
@@ -17,13 +19,13 @@ export default function Skills() {
       <div className="container">
         <SectionHeading
           index="03"
-          eyebrow="Technical Focus"
-          title="My technical toolbox"
-          highlight="toolbox"
-          subtitle="The backend stack and development tools featured in this portfolio."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          highlight={t.highlight}
+          subtitle={t.subtitle}
         />
 
-        <Reveal className="skill-tabs" role="tablist" aria-label="Filter skills">
+        <Reveal className="skill-tabs" role="tablist" aria-label={t.filterAria}>
           {skillCategories.map((cat) => (
             <button
               key={cat.id}

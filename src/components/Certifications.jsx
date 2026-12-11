@@ -3,15 +3,14 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { FiArrowUpRight, FiLinkedin, FiMaximize2 } from 'react-icons/fi';
 import SectionHeading from './motion/SectionHeading';
 import CertLightbox from './CertLightbox';
-import { certifications } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import './Certifications.css';
 
-// certificates that have an image can be browsed in the viewer
-const gallery = certifications.filter((c) => c.image);
 
 function CertCardItem({ cert, side, onOpenLightbox, galleryIndex }) {
   const Icon = cert.icon;
   const [mediaView, setMediaView] = useState('image');
+  const t = useContent().ui.certs;
 
   return (
     <li className={`timeline-item ${side}`}>
@@ -39,14 +38,14 @@ function CertCardItem({ cert, side, onOpenLightbox, galleryIndex }) {
               className={`cert-media-tab ${mediaView === 'image' ? 'is-active' : ''}`}
               onClick={() => setMediaView('image')}
             >
-              Certificate Image
+              {t.imageTab}
             </button>
             <button
               type="button"
               className={`cert-media-tab ${mediaView === 'embed' ? 'is-active' : ''}`}
               onClick={() => setMediaView('embed')}
             >
-              <FiLinkedin /> LinkedIn Embed
+              <FiLinkedin /> {t.embedTab}
             </button>
           </div>
         )}
@@ -59,7 +58,7 @@ function CertCardItem({ cert, side, onOpenLightbox, galleryIndex }) {
               width="504"
               frameBorder="0"
               allowFullScreen=""
-              title={`LinkedIn post for ${cert.title}`}
+              title={t.postTitle(cert.title)}
               className="cert-embed-iframe"
             />
           </div>
@@ -69,12 +68,12 @@ function CertCardItem({ cert, side, onOpenLightbox, galleryIndex }) {
               type="button"
               className="cert-thumb"
               onClick={() => onOpenLightbox(galleryIndex)}
-              aria-label={`View the ${cert.title} certificate`}
+              aria-label={t.viewAria(cert.title)}
             >
               <img src={cert.image} alt="" loading="lazy" decoding="async" />
               <span className="cert-thumb-overlay" aria-hidden="true">
                 <span className="cert-thumb-pill">
-                  <FiMaximize2 /> View full size
+                  <FiMaximize2 /> {t.viewFull}
                 </span>
               </span>
             </button>
@@ -104,22 +103,22 @@ function CertCardItem({ cert, side, onOpenLightbox, galleryIndex }) {
         <div className="cert-actions">
           {cert.image && (
             <button type="button" className="cert-link" onClick={() => onOpenLightbox(galleryIndex)}>
-              View certificate <FiArrowUpRight />
+              {t.viewCert} <FiArrowUpRight />
             </button>
           )}
           {cert.url && (
             <a href={cert.url} className="cert-link" target="_blank" rel="noopener noreferrer">
-              Verify credential <FiArrowUpRight />
+              {t.verify} <FiArrowUpRight />
             </a>
           )}
           {cert.linkedinUrl && (
             <a href={cert.linkedinUrl} className="cert-link" target="_blank" rel="noopener noreferrer">
-              LinkedIn post <FiArrowUpRight />
+              {t.linkedinPost} <FiArrowUpRight />
             </a>
           )}
           {cert.project && (
             <a href={cert.project.url} className="cert-link" target="_blank" rel="noopener noreferrer">
-              Open {cert.project.name} <FiArrowUpRight />
+              {t.open(cert.project.name)} <FiArrowUpRight />
             </a>
           )}
         </div>
@@ -129,6 +128,10 @@ function CertCardItem({ cert, side, onOpenLightbox, galleryIndex }) {
 }
 
 export default function Certifications() {
+  const { certifications, ui } = useContent();
+  const t = ui.certs;
+  // certificates that have an image can be browsed in the viewer
+  const gallery = certifications.filter((c) => c.image);
   const listRef = useRef(null);
   const [viewing, setViewing] = useState(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 60%'] });
@@ -139,10 +142,10 @@ export default function Certifications() {
       <div className="container">
         <SectionHeading
           index="05"
-          eyebrow="Certifications"
-          title="Always learning"
-          highlight="learning"
-          subtitle="Courses and credentials that sharpened my craft."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          highlight={t.highlight}
+          subtitle={t.subtitle}
           align="center"
         />
 
@@ -156,7 +159,7 @@ export default function Certifications() {
               const side = i % 2 === 0 ? 'left' : 'right';
               return (
                 <CertCardItem
-                  key={cert.title}
+                  key={cert.image ?? i}
                   cert={cert}
                   side={side}
                   onOpenLightbox={setViewing}

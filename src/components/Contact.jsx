@@ -3,13 +3,13 @@ import { FiArrowUpRight, FiDownload, FiFileText, FiLinkedin, FiMail, FiMapPin, F
 import { SiWhatsapp } from 'react-icons/si';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
-import { certifications, profile } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import './Contact.css';
 
 const fields = [
-  { name: 'name', label: 'Your name', autoComplete: 'name', maxLength: 100 },
-  { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email', maxLength: 254 },
-  { name: 'message', label: 'Tell me about your project', as: 'textarea', rows: 5, maxLength: 3000 },
+  { name: 'name', autoComplete: 'name', maxLength: 100 },
+  { name: 'email', type: 'email', autoComplete: 'email', maxLength: 254 },
+  { name: 'message', as: 'textarea', rows: 5, maxLength: 3000 },
 ];
 
 function Field({ as: Tag = 'input', name, label, ...props }) {
@@ -22,6 +22,8 @@ function Field({ as: Tag = 'input', name, label, ...props }) {
 }
 
 export default function Contact() {
+  const { certifications, profile, ui } = useContent();
+  const t = ui.contact;
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
@@ -45,13 +47,13 @@ export default function Contact() {
       const result = await response.json();
       const saved = formspreeId ? response.ok && result.ok !== false : response.ok && result.status === 'saved';
       if (!saved) {
-        throw new Error(result.errors?.[0]?.message || result.error || 'The message could not be sent.');
+        throw new Error(t.failed);
       }
       form.reset();
-      setFeedback({ text: 'Thanks! Your message has been sent. I’ll get back to you soon.' });
+      setFeedback({ text: t.sent });
     } catch (error) {
       const text = error instanceof SyntaxError || error instanceof TypeError
-        ? 'The contact service is unavailable. Please try again or reach out on LinkedIn.'
+        ? t.unavailable
         : error.message;
       setFeedback({ text, error: true });
     } finally {
@@ -64,41 +66,41 @@ export default function Contact() {
       <div className="container">
         <SectionHeading
           index={certifications.length ? '06' : '05'}
-          eyebrow="Contact"
-          title="Let’s build something together"
-          highlight="together"
-          subtitle="Send a message about a project or a backend development opportunity."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          highlight={t.highlight}
+          subtitle={t.subtitle}
         />
         <div className="contact-grid">
           <Reveal direction="right" className="contact-methods">
             <a className="contact-method card" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
               <span className="contact-method-icon"><FiLinkedin aria-hidden="true" /></span>
-              <span><small>LinkedIn</small><strong>{profile.firstName} {profile.lastName}</strong></span>
+              <span><small>{t.linkedin}</small><strong>{profile.firstName} {profile.lastName}</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
 
             <a className="contact-method card" href={profile.mailto}>
               <span className="contact-method-icon"><FiMail aria-hidden="true" /></span>
-              <span><small>Email</small><strong>{profile.email}</strong></span>
+              <span><small>{t.email}</small><strong dir="ltr">{profile.email}</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
 
             <a className="contact-method card" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
               <span className="contact-method-icon"><SiWhatsapp aria-hidden="true" /></span>
-              <span><small>WhatsApp</small><strong>Chat with me on WhatsApp</strong></span>
+              <span><small>{t.whatsapp}</small><strong>{t.whatsappText}</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
 
             <a className="contact-method card" href={profile.resume} download>
               <span className="contact-method-icon"><FiFileText aria-hidden="true" /></span>
-              <span><small>Resume</small><strong>Download my resume (PDF)</strong></span>
+              <span><small>{t.resume}</small><strong>{t.resumeText}</strong></span>
               <FiDownload className="contact-method-arrow" aria-hidden="true" />
             </a>
 
             <div className="contact-method card contact-info-badge">
               <span className="contact-method-icon"><FiMapPin aria-hidden="true" /></span>
               <span>
-                <small>Location & Work</small>
+                <small>{t.location}</small>
                 <strong>{profile.location} <span className="remote-pill">· {profile.workPreference}</span></strong>
               </span>
             </div>
@@ -107,10 +109,10 @@ export default function Contact() {
             <form className="contact-form card" onSubmit={submit} aria-busy={pending}>
               <fieldset disabled={pending}>
                 <div className="contact-fields">
-                  {fields.map((field) => <Field key={field.name} {...field} />)}
+                  {fields.map((field) => <Field key={field.name} {...field} label={t.fields[field.name]} />)}
                 </div>
                 <button type="submit" className="btn btn-primary">
-                  {pending ? 'Sending…' : 'Send message'} <FiSend aria-hidden="true" />
+                  {pending ? t.sending : t.send} <FiSend aria-hidden="true" />
                 </button>
               </fieldset>
               {feedback && (

@@ -4,7 +4,7 @@ import { FiArrowUpRight, FiCheck, FiGithub } from 'react-icons/fi';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 import TiltCard from './motion/TiltCard';
-import { projects } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import './Projects.css';
 
 const loop = (duration, delay = 0) => ({ duration, delay, repeat: Infinity, ease: 'easeInOut' });
@@ -140,20 +140,21 @@ const mocks = { studio: StudioMock, shop: ShopMock, dashboard: DashboardMock, po
 // Nothing downloads until play is pressed. If no source loads, it links to the post instead of showing a dead player.
 function ProjectVideo({ title, video }) {
   const [failed, setFailed] = useState(false);
+  const t = useContent().ui.projects;
   const lastSource = video.sources?.length - 1;
   return (
     <div className="project-video" style={{ '--ratio': video.ratio ?? 16 / 9 }}>
       {failed ? (
         <div className="project-video-fallback">
-          <p>This video can&apos;t be played here.</p>
+          <p>{t.videoFailed}</p>
           {video.post && (
             <a href={video.post} target="_blank" rel="noopener noreferrer">
-              Watch it on LinkedIn <FiArrowUpRight />
+              {t.linkedinPost} <FiArrowUpRight />
             </a>
           )}
         </div>
       ) : (
-        <video controls playsInline preload="none" poster={video.poster} aria-label={`${title}: video walkthrough`}>
+        <video controls playsInline preload="none" poster={video.poster} aria-label={t.videoAria(title)}>
           {video.sources?.map((src, i) => (
             <source key={src} src={src} type="video/mp4" onError={i === lastSource ? () => setFailed(true) : undefined} />
           ))}
@@ -164,6 +165,7 @@ function ProjectVideo({ title, video }) {
 }
 
 function ProjectCard({ project, index }) {
+  const t = useContent().ui.projects;
   const Mock = mocks[project.mock];
   const [c1, c2] = project.accent;
   const { featured, linkedinPost, video, image } = project;
@@ -188,7 +190,7 @@ function ProjectCard({ project, index }) {
             <iframe
               className="project-post"
               src={linkedinPost.embed}
-              title={`${project.title} launch post on LinkedIn`}
+              title={t.launchPost(project.title)}
               width="504"
               height="399"
               loading="lazy"
@@ -247,17 +249,17 @@ function ProjectCard({ project, index }) {
               )}
               {project.demo && (
                 <a href={project.demo} className="project-link primary" target="_blank" rel="noopener noreferrer">
-                  Live demo <FiArrowUpRight />
+                  {t.liveDemo} <FiArrowUpRight />
                 </a>
               )}
               {project.repo && (
                 <a href={project.repo} className="project-link" target="_blank" rel="noopener noreferrer">
-                  <FiGithub /> Code
+                  <FiGithub /> {t.code}
                 </a>
               )}
               {linkedinPost && (
                 <a href={linkedinPost.url} className="project-link" target="_blank" rel="noopener noreferrer">
-                  LinkedIn post <FiArrowUpRight />
+                  {t.linkedinPost} <FiArrowUpRight />
                 </a>
               )}
             </div>
@@ -269,19 +271,21 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
+  const { projects, ui } = useContent();
+  const t = ui.projects;
   return (
     <section id="projects" className="section projects">
       <div className="container">
         <SectionHeading
           index="04"
-          eyebrow="Work"
-          title="Featured projects"
-          highlight="projects"
-          subtitle="Real client projects, live in production."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          highlight={t.highlight}
+          subtitle={t.subtitle}
         />
         <div className="projects-grid">
           {projects.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
+            <ProjectCard key={p.demo ?? i} project={p} index={i} />
           ))}
         </div>
       </div>

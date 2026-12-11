@@ -1,3 +1,4 @@
+import { useContent } from '../context/useLang';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -46,6 +47,7 @@ export default function CertLightbox({ items, index, onChange, onClose }) {
 }
 
 function Viewer({ items, index, onChange, onClose }) {
+  const t = useContent().ui.lightbox;
   const overlayRef = useRef(null);
   const imgRef = useRef(null);
   const closeRef = useRef(null);
@@ -218,8 +220,8 @@ function Viewer({ items, index, onChange, onClose }) {
             type="button"
             className="lightbox-btn"
             onClick={toggleZoom}
-            aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
-            title={zoomed ? 'Zoom out' : 'Zoom in'}
+            aria-label={zoomed ? t.zoomOut : t.zoomIn}
+            title={zoomed ? t.zoomOut : t.zoomIn}
           >
             {zoomed ? <FiZoomOut /> : <FiZoomIn />}
           </button>
@@ -228,8 +230,8 @@ function Viewer({ items, index, onChange, onClose }) {
               type="button"
               className="lightbox-btn"
               onClick={toggleFullscreen}
-              aria-label={isFull ? 'Exit full screen' : 'Full screen'}
-              title={isFull ? 'Exit full screen' : 'Full screen'}
+              aria-label={isFull ? t.exitFull : t.full}
+              title={isFull ? t.exitFull : t.full}
             >
               {isFull ? <FiMinimize /> : <FiMaximize />}
             </button>
@@ -239,8 +241,8 @@ function Viewer({ items, index, onChange, onClose }) {
             href={cert.image}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open image in a new tab"
-            title="Open image in a new tab"
+            aria-label={t.openTab}
+            title={t.openTab}
           >
             <FiExternalLink />
           </a>
@@ -249,8 +251,8 @@ function Viewer({ items, index, onChange, onClose }) {
             type="button"
             className="lightbox-btn lightbox-close"
             onClick={onClose}
-            aria-label="Close"
-            title="Close (Esc)"
+            aria-label={t.close}
+            title={t.closeTitle}
           >
             <FiX />
           </button>
@@ -287,8 +289,8 @@ function Viewer({ items, index, onChange, onClose }) {
               type="button"
               className="lightbox-nav prev"
               onClick={() => go(-1)}
-              aria-label="Previous certificate"
-              title="Previous (←)"
+              aria-label={t.prev}
+              title={t.prevTitle}
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
               exit={{ opacity: 0 }}
@@ -300,8 +302,8 @@ function Viewer({ items, index, onChange, onClose }) {
               type="button"
               className="lightbox-nav next"
               onClick={() => go(1)}
-              aria-label="Next certificate"
-              title="Next (→)"
+              aria-label={t.next}
+              title={t.nextTitle}
               initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0, transition: { delay: 0.2 } }}
               exit={{ opacity: 0 }}
@@ -338,10 +340,10 @@ function Viewer({ items, index, onChange, onClose }) {
         exit={{ opacity: 0, transition: { duration: 0.15 } }}
       >
         {zoomed
-          ? 'Drag to look around · click to zoom out'
+          ? t.hintZoomed
           : many
-            ? 'Click to zoom · ← → or swipe to switch · Esc to close'
-            : 'Click the image to zoom · Esc or click outside to close'}
+            ? t.hintMany
+            : t.hintOne}
       </motion.p>
     </motion.div>
   );

@@ -54,7 +54,7 @@ a.contact-method:hover {
 }
 
 .contact-method-arrow {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .contact-form {

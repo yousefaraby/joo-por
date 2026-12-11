@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { navLinks, profile, socials } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import BrandAvatar from './BrandAvatar';
 import AvatarLightbox from './AvatarLightbox';
 import './Footer.css';
 
 export default function Footer() {
+  const { navLinks, profile, socials, ui } = useContent();
   const year = new Date().getFullYear();
   const [avatarOpen, setAvatarOpen] = useState(false);
 
@@ -17,7 +18,7 @@ export default function Footer() {
           href={profile.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Message me on WhatsApp"
+          aria-label={ui.footer.talkAria}
           className="footer-cta"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -25,7 +26,7 @@ export default function Footer() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="footer-cta-big">
-            Let’s talk
+            {ui.footer.talk}
             <motion.span
               className="footer-cta-arrow"
               animate={{ x: [0, 6, 0], y: [0, -6, 0] }}
@@ -42,7 +43,7 @@ export default function Footer() {
               type="button"
               className="logo-mark-btn"
               onClick={() => setAvatarOpen(true)}
-              aria-label="View Yousef’s portrait"
+              aria-label={ui.nav.portrait}
             >
               <BrandAvatar className="logo-mark" />
             </button>
@@ -74,7 +75,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © {year} {profile.firstName} {profile.lastName}. All rights reserved.
+            © {year} {profile.firstName} {profile.lastName}. {ui.footer.rights}
           </span>
         </div>
       </div>

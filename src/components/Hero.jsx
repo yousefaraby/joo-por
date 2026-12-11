@@ -9,7 +9,7 @@ import {
 } from 'framer-motion';
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import Magnetic from './motion/Magnetic';
-import { featuredStack, profile, socials } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import portrait from '../assets/yousef-cutout.webp';
 import portraitSmall from '../assets/yousef-cutout-480.webp';
 import blob from '../assets/hero-blob.webp';
@@ -18,6 +18,23 @@ import './Hero.css';
 const ease = [0.22, 1, 0.36, 1];
 
 function AnimatedName({ text, className, delay = 0 }) {
+  // Arabic letters join, so animate the whole word instead of splitting it into characters
+  if (/[\u0600-\u06FF]/.test(text)) {
+    return (
+      <span className={`name-line ${className ?? ''}`} aria-hidden="true">
+        <span className="char-mask">
+          <motion.span
+            className="char word"
+            initial={{ y: '115%' }}
+            animate={{ y: '0%' }}
+            transition={{ duration: 0.9, delay, ease }}
+          >
+            {text}
+          </motion.span>
+        </span>
+      </span>
+    );
+  }
   return (
     <span className={`name-line ${className ?? ''}`} aria-hidden="true">
       {text.split('').map((ch, i) => (
@@ -37,6 +54,8 @@ function AnimatedName({ text, className, delay = 0 }) {
 }
 
 export default function Hero() {
+  const { featuredStack, profile, socials, ui } = useContent();
+  const t = ui.hero;
   const sectionRef = useRef(null);
 
   // Normalised mouse position (-0.5 … 0.5) for parallax, + pixel position for spotlight
@@ -79,19 +98,19 @@ export default function Hero() {
           href={profile.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Connect on WhatsApp: Available for new projects"
+          aria-label={t.badgeAria}
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
         >
           <span className="badge-status">
             <span className="pulse-dot" aria-hidden="true" />
-            <span className="neon">
+            <span className="neon" dir="ltr">
               O<span className="neon-flicker">P</span>EN
             </span>
           </span>
           <span className="badge-text">
-            Available for new projects
+            {t.badge}
             <span className="badge-shine" aria-hidden="true" />
           </span>
           <span className="badge-go" aria-hidden="true"><FiArrowUpRight /></span>
@@ -106,7 +125,7 @@ export default function Hero() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease }}
             >
-              Hi, I'm
+              {t.hello}
             </motion.p>
 
             <h1 className="hero-title">
@@ -151,7 +170,7 @@ export default function Hero() {
               src={portrait}
               srcSet={`${portraitSmall} 480w, ${portrait} 686w`}
               sizes="(max-width: 960px) 80vw, 460px"
-              alt="Yousef Elaraby"
+              alt={`${profile.firstName} ${profile.lastName}`}
               fetchPriority="high"
               width="686"
               height="1149"
@@ -166,12 +185,12 @@ export default function Hero() {
             >
               <Magnetic>
                 <a href="#projects" className="btn hero-btn-light">
-                  View my work <FiArrowUpRight />
+                  {t.viewWork} <FiArrowUpRight />
                 </a>
               </Magnetic>
               <Magnetic>
                 <a href="#contact" className="btn hero-btn-dark">
-                  Contact me
+                  {t.contactMe}
                 </a>
               </Magnetic>
             </motion.div>
@@ -205,7 +224,7 @@ export default function Hero() {
                 ))}
               </div>
               <a href={profile.resume} className="hero-resume" download>
-                Resume <FiDownload aria-hidden="true" />
+                {t.resume} <FiDownload aria-hidden="true" />
               </a>
             </div>
           </motion.div>
