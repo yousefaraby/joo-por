@@ -17,7 +17,6 @@ export const profile = {
   lastName: 'Elaraby',
   role: 'Backend & Full-Stack Developer',
   email: 'yousefaraby399@gmail.com',
-  phone: '01142377138',
   location: 'Egypt',
   workPreference: 'Open to remote',
   whatsapp: `https://wa.me/201142377138?text=${defaultWhatsappMessage}`,

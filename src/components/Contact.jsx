@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiArrowUpRight, FiDownload, FiFileText, FiLinkedin, FiMail, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+import { FiArrowUpRight, FiDownload, FiFileText, FiLinkedin, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
 import { SiWhatsapp } from 'react-icons/si';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
@@ -84,8 +84,8 @@ export default function Contact() {
             </a>
 
             <a className="contact-method card" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
-              <span className="contact-method-icon"><FiPhone aria-hidden="true" /></span>
-              <span><small>Phone</small><strong>{profile.phone}</strong></span>
+              <span className="contact-method-icon"><SiWhatsapp aria-hidden="true" /></span>
+              <span><small>WhatsApp</small><strong>Chat with me on WhatsApp</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
 
