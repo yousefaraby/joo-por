@@ -196,6 +196,25 @@
   border-right: none;
 }
 
+/* Featured card with a screenshot: show the whole frame, centred, instead of cropping it to fill the column */
+.is-featured .project-preview.has-shot {
+  padding: clamp(18px, 3vw, 36px);
+  align-items: center;
+  justify-content: center;
+}
+
+.is-featured .has-shot .browser-shot {
+  height: auto;
+  min-height: 0;
+  border-radius: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+}
+
+.is-featured .has-shot .browser-shot img {
+  height: auto;
+}
+
 .project-card:hover .browser {
   transform: translateY(0);
 }

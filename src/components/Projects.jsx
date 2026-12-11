@@ -173,7 +173,7 @@ function ProjectCard({ project, index }) {
   return (
     <Reveal delay={index * 0.1} className={`project-wrap ${featured ? 'is-featured' : ''}`}>
       <TiltCard className="project-card card" max={hasMedia ? 0 : featured ? 4 : 7}>
-        <div className={`project-preview${hasMedia ? ' has-media' : ''}${project.preview ? ' has-terminal' : ''}`} style={{ '--c1': c1, '--c2': c2 }}>
+        <div className={`project-preview${hasMedia ? ' has-media' : ''}${project.preview ? ' has-terminal' : ''}${image ? ' has-shot' : ''}`} style={{ '--c1': c1, '--c2': c2 }}>
           {image ? (
             <div className="browser browser-shot">
               <div className="browser-bar" aria-hidden="true">
