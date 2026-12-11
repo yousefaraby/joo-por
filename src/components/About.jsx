@@ -13,8 +13,8 @@ export default function About() {
         <SectionHeading
           index="01"
           eyebrow="About me"
-          title="Building systems that help businesses scale"
-          highlight="scale"
+          title="From idea to production"
+          highlight="production"
         />
         <div className="about-grid">
           <Reveal direction="right" className="about-photo-wrap">
@@ -31,17 +31,17 @@ export default function About() {
           <div className="about-copy">
             <Reveal>
               <p className="about-lead">
-                I build websites and systems designed to <span className="gradient-text">help businesses scale, streamline operations, and manage with ease.</span>
+                I’m Yousef, a developer from Egypt who <span className="gradient-text">builds web systems for real clients</span> through Tricore Web Solutions.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="about-text">
-                Technology should solve real business challenges. I specialize in developing end-to-end web applications and robust backend architectures that simplify day-to-day management, connect administrative dashboards, and eliminate operational bottlenecks.
+                Most of my work is on the backend: designing the database, writing the API, and handling auth and file uploads so the people running a business can manage it from one dashboard. I also build the React frontends that sit on top.
               </p>
             </Reveal>
             <Reveal delay={0.15}>
               <p className="about-text">
-                From relational database engineering in PostgreSQL to secure API routing, workflow automation with n8n, and integrating smart AI models, I focus on delivering clean, dependable software that empowers companies to grow smoothly.
+                Outside client work, I’ve taught Python fundamentals to beginners at DSC Akhbar El-youm Academy, completed NVIDIA DLI’s Generative AI program at ITI, and use n8n to automate everyday workflows.
               </p>
             </Reveal>
             <div className="about-highlights">

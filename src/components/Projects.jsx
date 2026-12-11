@@ -166,14 +166,25 @@ function ProjectVideo({ title, video }) {
 function ProjectCard({ project, index }) {
   const Mock = mocks[project.mock];
   const [c1, c2] = project.accent;
-  const { featured, linkedinPost, video } = project;
-  const hasMedia = Boolean(video || linkedinPost);
+  const { featured, linkedinPost, video, image } = project;
+  // A screenshot wins over the LinkedIn embed: it loads faster and matches the theme.
+  const hasMedia = !image && Boolean(video || linkedinPost);
 
   return (
     <Reveal delay={index * 0.1} className={`project-wrap ${featured ? 'is-featured' : ''}`}>
       <TiltCard className="project-card card" max={hasMedia ? 0 : featured ? 4 : 7}>
         <div className={`project-preview${hasMedia ? ' has-media' : ''}${project.preview ? ' has-terminal' : ''}`} style={{ '--c1': c1, '--c2': c2 }}>
-          {linkedinPost ? (
+          {image ? (
+            <div className="browser browser-shot">
+              <div className="browser-bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span className="browser-url">{project.demo ? new URL(project.demo).hostname.replace(/^www\./, '') : ''}</span>
+              </div>
+              <img src={image} alt={`Screenshot of the ${project.title.split(':')[0]} website`} loading="lazy" width="1280" height="800" />
+            </div>
+          ) : linkedinPost ? (
             <iframe
               className="project-post"
               src={linkedinPost.embed}
@@ -209,6 +220,7 @@ function ProjectCard({ project, index }) {
 
         <div className="project-body">
           <h3 className="project-title">{project.title}</h3>
+          {project.role && <p className="project-role">{project.role}</p>}
           <p className="project-desc">{project.description}</p>
           {project.highlights && (
             <ul className="project-highlights">
@@ -265,7 +277,7 @@ export default function Projects() {
           eyebrow="Work"
           title="Featured projects"
           highlight="projects"
-          subtitle="Production backend architectures and system designs."
+          subtitle="Real client projects, live in production."
         />
         <div className="projects-grid">
           {projects.map((p, i) => (
