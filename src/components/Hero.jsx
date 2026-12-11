@@ -54,9 +54,8 @@ export default function Hero() {
   const blobX = useTransform(smx, (v) => v * 26);
   const blobY = useTransform(smy, (v) => v * 18);
 
-  // Content drifts up and fades as you scroll past the hero
+  // Content fades as you scroll past the hero (no drift, so the buttons never slide under the next section)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const onPointerMove = (e) => {
@@ -74,7 +73,7 @@ export default function Hero() {
       <div className="hero-glow glow-left" aria-hidden="true" />
       <div className="hero-glow glow-right" aria-hidden="true" />
 
-      <motion.div className="hero-stage container" style={{ y: contentY, opacity: contentOpacity }}>
+      <motion.div className="hero-stage container" style={{ opacity: contentOpacity }}>
         <motion.a
           className="hero-badge"
           href={profile.whatsapp}
@@ -107,14 +106,6 @@ export default function Hero() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease }}
             >
-              <motion.span
-                className="wave"
-                animate={{ rotate: [0, 18, -8, 18, 0, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.6 }}
-                aria-hidden="true"
-              >
-                👋
-              </motion.span>
               Hi, I'm
             </motion.p>
 
@@ -207,7 +198,8 @@ export default function Hero() {
             <div className="hero-meta">
               <div className="hero-socials">
                 {socials.map(({ label, href, icon: Icon }) => (
-                  <motion.a key={label} href={href} className="icon-btn" aria-label={label} whileHover={{ y: -4 }}>
+                  <motion.a key={label} href={href} className="icon-btn" aria-label={label}
+                {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} whileHover={{ y: -4 }}>
                     <Icon />
                   </motion.a>
                 ))}

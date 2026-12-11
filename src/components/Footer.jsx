@@ -14,10 +14,10 @@ export default function Footer() {
     <footer className="footer">
       <div className="container">
         <motion.a
-          href={profile.linkedin}
+          href={profile.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Connect on LinkedIn"
+          aria-label="Message me on WhatsApp"
           className="footer-cta"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -64,7 +64,8 @@ export default function Footer() {
 
           <div className="footer-socials">
             {socials.map(({ label, href, icon: Icon }) => (
-              <motion.a key={label} href={href} className="icon-btn" aria-label={label} whileHover={{ y: -4, rotate: -6 }}>
+              <motion.a key={label} href={href} className="icon-btn" aria-label={label}
+                {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} whileHover={{ y: -4, rotate: -6 }}>
                 <Icon />
               </motion.a>
             ))}

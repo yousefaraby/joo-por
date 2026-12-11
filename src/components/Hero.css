@@ -298,11 +298,6 @@ a.hero-badge:focus-visible {
   margin-bottom: 6px;
 }
 
-.wave {
-  display: inline-block;
-  transform-origin: 70% 70%;
-}
-
 .hero-title {
   display: flex;
   flex-direction: column;
