@@ -15,6 +15,7 @@ export default function BackToTop() {
       {show && (
         <motion.a
           href="#home"
+          className="back-to-top"
           aria-label={backToTop}
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

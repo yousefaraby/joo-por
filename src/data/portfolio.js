@@ -315,6 +315,7 @@ export const ui = {
     languageAria: 'Switch to Arabic',
     backToTop: 'Back to top',
   },
+  tabs: { home: 'Home', about: 'About', work: 'Work', contact: 'Contact', dark: 'Dark', light: 'Light', language: 'Language', nav: 'Sections' },
   lightbox: {
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',

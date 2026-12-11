@@ -14,6 +14,7 @@ import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
+import MobileTabBar from './components/MobileTabBar';
 import { certifications } from './data/portfolio';
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
         </main>
         <Footer />
         <BackToTop />
+        <MobileTabBar />
       </MotionConfig>
       </LangProvider>
     </ThemeProvider>
