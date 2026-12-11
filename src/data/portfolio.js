@@ -18,6 +18,8 @@ export const profile = {
   whatsapp: `https://wa.me/201142377138?text=${defaultWhatsappMessage}`,
   linkedin: 'https://www.linkedin.com/in/yousef-elaraby-3a30592b5/',
   cv: '/Yousef-Elaraby-CV.pdf',
+  // Formspree form ID (the part after /f/ in the form's endpoint). Contact messages are emailed through it.
+  formspreeId: '',
   roles: ['websites that help businesses scale.', 'robust business & management systems.', 'automated workflows & APIs.'],
   intro: 'I engineer modern web applications and scalable backend systems designed to help businesses streamline operations, manage assets effectively, and grow with confidence.',
 };

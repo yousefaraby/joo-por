@@ -34,17 +34,21 @@ export default function Contact() {
     setPending(true);
     setFeedback(null);
     try {
-      const response = await fetch('/api/contact', {
+      // On the live site (Vercel) messages go to Formspree, which emails them.
+      // Without a Formspree ID (local dev) they go to the Express API in server/.
+      const formspreeId = import.meta.env.VITE_FORMSPREE_ID || profile.formspreeId;
+      const response = await fetch(formspreeId ? `https://formspree.io/f/${formspreeId}` : '/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(formspreeId ? { ...data, _subject: `Portfolio message from ${data.name}` } : data),
       });
       const result = await response.json();
-      if (!response.ok || result.status !== 'saved') {
-        throw new Error(result.error || 'The message could not be saved.');
+      const saved = formspreeId ? response.ok && result.ok !== false : response.ok && result.status === 'saved';
+      if (!saved) {
+        throw new Error(result.errors?.[0]?.message || result.error || 'The message could not be sent.');
       }
       form.reset();
-      setFeedback({ text: 'Thanks! Your message has been saved.' });
+      setFeedback({ text: 'Thanks! Your message has been sent. I’ll get back to you soon.' });
     } catch (error) {
       const text = error instanceof SyntaxError || error instanceof TypeError
         ? 'The contact service is unavailable. Please try again or reach out on LinkedIn.'
