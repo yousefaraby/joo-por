@@ -89,9 +89,9 @@ export default function Contact() {
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
 
-            <a className="contact-method card" href={profile.cv} download>
+            <a className="contact-method card" href={profile.resume} download>
               <span className="contact-method-icon"><FiFileText aria-hidden="true" /></span>
-              <span><small>Résumé</small><strong>Download my CV (PDF)</strong></span>
+              <span><small>Resume</small><strong>Download my resume (PDF)</strong></span>
               <FiDownload className="contact-method-arrow" aria-hidden="true" />
             </a>
 

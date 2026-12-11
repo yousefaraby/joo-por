@@ -1,4 +1,4 @@
-import { FiAward, FiLayers, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiAward, FiGithub, FiLayers, FiLinkedin, FiMail } from 'react-icons/fi';
 import {
   SiBootstrap, SiCss3, SiDocker, SiExpress, SiGit, SiHtml5, SiJavascript, SiN8N, SiNodedotjs, SiNvidia, SiOdoo, SiOpenai, SiPostgresql, SiPostman, SiPython, SiReact, SiTypescript, SiUdemy, SiWhatsapp,
 } from 'react-icons/si';
@@ -17,15 +17,17 @@ export const profile = {
   workPreference: 'Open to remote',
   whatsapp: `https://wa.me/201142377138?text=${defaultWhatsappMessage}`,
   linkedin: 'https://www.linkedin.com/in/yousef-elaraby-3a30592b5/',
-  cv: '/Yousef-Elaraby-CV.pdf',
+  github: 'https://github.com/yousefaraby',
+  resume: '/Yousef-Elaraby-Resume.pdf',
   // Formspree form ID (the part after /f/ in the form's endpoint). Contact messages are emailed through it.
   formspreeId: 'xrpkpkpr',
-  roles: ['websites that help businesses scale.', 'robust business & management systems.', 'automated workflows & APIs.'],
-  intro: 'I engineer modern web applications and scalable backend systems designed to help businesses streamline operations, manage assets effectively, and grow with confidence.',
+  roles: ['APIs and backends.', 'business management systems.', 'fast, polished websites.'],
+  intro: 'APIs, databases, and admin dashboards for real businesses. My latest work is the property management system behind El Zukhrof, plus production websites for Al Abed Digital Lock and PICS Egypt.',
 };
 
 export const socials = [
   { label: 'LinkedIn', href: profile.linkedin, icon: FiLinkedin },
+  { label: 'GitHub', href: profile.github, icon: FiGithub },
   { label: 'WhatsApp', href: profile.whatsapp, icon: SiWhatsapp },
   { label: 'Email', href: `mailto:${profile.email}`, icon: FiMail },
 ];
@@ -101,7 +103,7 @@ export const skillCategories = [
 
 export const skills = [
   { name: 'Node.js', icon: SiNodedotjs, color: '#509941', category: 'backend' },
-  { name: 'Express.js (Advanced)', icon: SiExpress, category: 'backend' },
+  { name: 'Express.js', icon: SiExpress, category: 'backend' },
   { name: 'PostgreSQL', icon: SiPostgresql, color: '#5587b7', category: 'backend' },
   { name: 'Odoo', icon: SiOdoo, color: '#714B67', category: 'backend' },
   { name: 'Python', icon: SiPython, color: '#3776AB', category: ['backend', 'languages'] },
@@ -110,7 +112,7 @@ export const skills = [
   { name: 'HTML5', icon: SiHtml5, color: '#E34F26', category: 'frontend' },
   { name: 'CSS3', icon: SiCss3, color: '#1572B6', category: 'frontend' },
   { name: 'Bootstrap', icon: SiBootstrap, color: '#7952B3', category: 'frontend' },
-  { name: 'Building LLMs & Models', icon: SiOpenai, color: '#10A37F', category: ['ai', 'general'] },
+  { name: 'LLM Integration & RAG', icon: SiOpenai, color: '#10A37F', category: ['ai', 'general'] },
   { name: 'n8n Automation', icon: SiN8N, color: '#EA4B71', category: 'ai' },
   { name: 'REST APIs', icon: FiLayers, color: '#0ea5e9', category: ['backend', 'general'] },
   { name: 'Git', icon: SiGit, color: '#f05032', category: 'general' },
@@ -118,66 +120,66 @@ export const skills = [
 ];
 
 export const featuredStack = [
-  { name: 'Scalable Systems', icon: SiNodedotjs, color: '#509941', desc: 'High-performance Node.js & Express architectures built to handle growing business operations.' },
-  { name: 'Data Engineering', icon: SiPostgresql, color: '#5587b7', desc: 'Optimized PostgreSQL schemas for complex multi-role workflows, assets, and transactions.' },
-  { name: 'Web Apps & AI', icon: SiReact, color: '#61DAFB', desc: 'Responsive interfaces combined with workflow automation and intelligent model integration.' },
+  { name: 'APIs & Backends', icon: SiNodedotjs, color: '#509941', desc: 'Node.js and Express APIs with auth, roles, and file uploads, running in production.' },
+  { name: 'Databases', icon: SiPostgresql, color: '#5587b7', desc: 'PostgreSQL schemas for multi-role apps: users, listings, and progress milestones.' },
+  { name: 'Web Apps & AI', icon: SiReact, color: '#61DAFB', desc: 'Responsive React frontends, n8n automations, and LLM features where they help.' },
 ];
 export const marqueeTech = skills;
 
 export const projects = [
   {
-    title: 'El Zukhrof — Real Estate & Property Management System',
-    description: 'A comprehensive backend system built with Tricore Web Solutions powering a platform to simplify property management, improve client communication, and track real-time construction progress.',
+    title: 'El Zukhrof: Property Management System',
+    role: 'Backend developer with Tricore Web Solutions: APIs, database, and auth.',
+    description: 'A real estate platform where clients follow their property’s construction progress and the team manages listings, clients, and milestones from one dashboard.',
     highlights: [
-      'Scalable Architecture & API Design: Built robust RESTful APIs with Express 5 & Node.js to serve administrative and client-facing dashboards.',
-      'Relational Database Engineering: Designed and optimized a PostgreSQL schema handling complex multi-role data structures, property listings, and milestone tracking.',
-      'Role-Based Access Control (RBAC) & Security: Implemented secure authentication and authorization flows using JWT and bcrypt.',
-      'Dynamic Social Previews: Developed server-side Open Graph meta tag rendering for rich visual previews across social platforms.',
-      'File & Asset Handling: Integrated Multer for efficient media uploads and daily milestone updates.',
+      'REST API in Node.js and Express 5 serving both the admin dashboard and the client portal.',
+      'PostgreSQL schema for multi-role users, property listings, and milestone tracking, with JWT and bcrypt for role-based access.',
+      'Server-rendered Open Graph tags so every listing shares with a rich preview, plus Multer uploads for daily progress photos.',
     ],
     tags: ['Node.js', 'Express 5', 'PostgreSQL', 'JWT & RBAC', 'REST APIs', 'Multer'],
     accent: ['#1e40af', '#059669'],
     featured: true,
     demo: 'https://elzukhrof.com/',
+    image: '/projects/elzukhrof.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7505635084406865924?compact=1',
       url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7505635084406865924/',
     },
   },
   {
-    title: 'Al Abed Digital Lock — Smart Access & Security Platform',
-    description: 'A commercial web platform developed with React and deployed to production for Egypt’s authorized Goodum smart locks distributor, featuring smart residential locks, hotel access systems, and direct quotation workflows.',
+    title: 'Al Abed Digital Lock: Smart Lock Store',
+    role: 'Frontend developer: React build and production deployment.',
+    description: 'The website of Egypt’s authorized Goodum smart lock distributor, covering home locks, hotel access systems, and safes, with quote requests going straight to sales.',
     highlights: [
-      'Frontend Engineering with React: Built modern product showcases, multi-category security catalogs, and responsive user flows.',
-      'Comprehensive Solution Showcases: Structured accessible catalogs for residential smart locks, hotel RFID systems, and commercial safes.',
-      'Direct Business Pipelines: Integrated direct WhatsApp and email quotation request flows connecting customers to sales.',
-      'Production Deployment: Configured end-to-end production deployment with optimized assets and fast delivery.',
+      'Multi-category product catalog for residential locks, hotel RFID systems, and commercial safes.',
+      'Quote requests over WhatsApp and email that reach the sales team directly.',
+      'Responsive layouts and optimized assets, deployed and running in production.',
     ],
-    tags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Web Deployment', 'UI/UX'],
+    tags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'Deployment'],
     accent: ['#0284c7', '#0f766e'],
     demo: 'https://alabed-digitallock.com/',
+    image: '/projects/alabed.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7526704524154093568?compact=1',
       url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7526704524154093568/',
     },
   },
   {
-    title: 'PICS Egypt — Industrial Product Catalog & Web Experience',
-    description: 'A modern, high-performance web platform transforming PICS Egypt’s industrial product catalog into an interactive, digital experience with custom 3D animations and asset optimization.',
+    title: 'PICS Egypt: Industrial Product Catalog',
+    role: 'Frontend developer: UI, animation, SEO, and deployment.',
+    description: 'PICS Egypt’s industrial product catalog turned into an interactive website, with a custom 3D intro and fast loading on mobile.',
     highlights: [
-      'Frontend Engineering & UI Architecture: Built interactive product catalog, custom sliders, and smooth transitions using React and Framer Motion.',
-      '3D Interactive Visuals: Designed and developed a custom 3D CSS animation for engaging user onboarding.',
-      'Asset Optimization: Optimized media assets for fast mobile loading and responsive browsing.',
-      'SEO & Metadata Engineering: Implemented full search indexing, Open Graph tags, and structured schema for social sharing.',
-      'Production Deployment: Configured fast and reliable production deployment with optimized asset delivery.',
+      'Interactive catalog, custom sliders, and page transitions built with React and Framer Motion.',
+      'A custom 3D CSS animation for the opening experience.',
+      'Search indexing, Open Graph tags, and structured data so products show up well in search and when shared.',
     ],
-    tags: ['React', 'Framer Motion', '3D CSS', 'Performance Optimization', 'SEO', 'Deployment'],
+    tags: ['React', 'Framer Motion', '3D CSS', 'Performance', 'SEO', 'Deployment'],
     accent: ['#d97706', '#92400e'],
     demo: 'https://www.pics-egypt.com/',
+    image: '/projects/pics.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529368016598290432?compact=1',
       url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7529368016598290432/',
     },
   },
 ];
-
