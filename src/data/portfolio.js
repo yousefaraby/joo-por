@@ -7,6 +7,11 @@ const defaultWhatsappMessage = encodeURIComponent(
   "Hi Yousef! I saw your portfolio and I'd like to start working with you on a project. When are you free to talk?"
 );
 
+const emailSubject = encodeURIComponent('Project inquiry from your portfolio');
+const emailBody = encodeURIComponent(
+  "Hi Yousef,\n\nI saw your portfolio and I'd like to talk with you about a project.\n\nHere's a quick overview:\n- What I need:\n- Timeline:\n- Budget:\n\nBest,\n"
+);
+
 export const profile = {
   firstName: 'Yousef',
   lastName: 'Elaraby',
@@ -16,6 +21,7 @@ export const profile = {
   location: 'Egypt',
   workPreference: 'Open to remote',
   whatsapp: `https://wa.me/201142377138?text=${defaultWhatsappMessage}`,
+  mailto: `mailto:yousefaraby399@gmail.com?subject=${emailSubject}&body=${emailBody}`,
   linkedin: 'https://www.linkedin.com/in/yousef-elaraby-3a30592b5/',
   github: 'https://github.com/yousefaraby',
   resume: '/Yousef-Elaraby-Resume.pdf',
@@ -28,7 +34,7 @@ export const socials = [
   { label: 'LinkedIn', href: profile.linkedin, icon: FiLinkedin },
   { label: 'GitHub', href: profile.github, icon: FiGithub },
   { label: 'WhatsApp', href: profile.whatsapp, icon: SiWhatsapp },
-  { label: 'Email', href: `mailto:${profile.email}`, icon: FiMail },
+  { label: 'Email', href: profile.mailto, icon: FiMail },
 ];
 
 export const experience = [

@@ -77,7 +77,7 @@ export default function Contact() {
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />
             </a>
 
-            <a className="contact-method card" href={`mailto:${profile.email}`}>
+            <a className="contact-method card" href={profile.mailto}>
               <span className="contact-method-icon"><FiMail aria-hidden="true" /></span>
               <span><small>Email</small><strong>{profile.email}</strong></span>
               <FiArrowUpRight className="contact-method-arrow" aria-hidden="true" />

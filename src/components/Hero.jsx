@@ -199,7 +199,8 @@ export default function Hero() {
             <div className="hero-meta">
               <div className="hero-socials">
                 {socials.map(({ label, href, icon: Icon }) => (
-                  <motion.a key={label} href={href} className="icon-btn" aria-label={label} whileHover={{ y: -4 }}>
+                  <motion.a key={label} href={href} className="icon-btn" aria-label={label}
+                {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} whileHover={{ y: -4 }}>
                     <Icon />
                   </motion.a>
                 ))}
