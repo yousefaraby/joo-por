@@ -273,7 +273,7 @@ export default function Projects() {
     <section id="projects" className="section projects">
       <div className="container">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Work"
           title="Featured projects"
           highlight="projects"

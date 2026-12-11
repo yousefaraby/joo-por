@@ -21,7 +21,6 @@ export const profile = {
   resume: '/Yousef-Elaraby-Resume.pdf',
   // Formspree form ID (the part after /f/ in the form's endpoint). Contact messages are emailed through it.
   formspreeId: 'xrpkpkpr',
-  roles: ['APIs and backends.', 'business management systems.', 'fast, polished websites.'],
   intro: 'APIs, databases, and admin dashboards for real businesses. My latest work is the property management system behind El Zukhrof, plus production websites for Al Abed Digital Lock and PICS Egypt.',
 };
 
@@ -30,6 +29,40 @@ export const socials = [
   { label: 'GitHub', href: profile.github, icon: FiGithub },
   { label: 'WhatsApp', href: profile.whatsapp, icon: SiWhatsapp },
   { label: 'Email', href: `mailto:${profile.email}`, icon: FiMail },
+];
+
+export const experience = [
+  {
+    role: 'Odoo Developer',
+    org: 'Integration Technology',
+    place: 'Jeddah, Saudi Arabia',
+    period: '2026 – Present',
+    current: true,
+    points: [
+      'Build and customize Odoo modules and business workflows in Python and the Odoo framework.',
+      'Work with PostgreSQL, XML views, and the Odoo ORM to ship backend features.',
+      'Debug, maintain, and improve production Odoo applications.',
+    ],
+  },
+  {
+    role: 'Backend Developer',
+    org: 'Tricore Web Solutions',
+    place: 'Remote',
+    period: '2026',
+    points: [
+      'Built the complete backend for El Zukhrof (elzukhrof.com) with Node.js and Express.',
+      'Designed the REST API and database operations, and worked with the frontend developer and UI/UX designer to ship the live site.',
+    ],
+  },
+  {
+    role: 'Python Programming Instructor',
+    org: 'Akhbar El Youm Academy · Student Activities',
+    place: 'Egypt',
+    period: 'Volunteer',
+    points: [
+      'Taught programming fundamentals and Python to a large group of students, and mentored them through debugging their first programs.',
+    ],
+  },
 ];
 
 export const certifications = [
@@ -86,6 +119,7 @@ export const certifications = [
 export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   ...(certifications.length ? [{ id: 'certifications', label: 'Certs' }] : []),

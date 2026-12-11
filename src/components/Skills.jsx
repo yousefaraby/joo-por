@@ -16,7 +16,7 @@ export default function Skills() {
     <section id="skills" className="section skills">
       <div className="container">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Technical focus"
           title="My technical toolbox"
           highlight="toolbox"

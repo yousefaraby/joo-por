@@ -1,0 +1,119 @@
+.xp {
+  position: relative;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+  max-width: 860px;
+  padding-left: 32px;
+}
+
+.xp::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--border) 70%);
+}
+
+.xp-item {
+  position: relative;
+}
+
+.xp-dot {
+  position: absolute;
+  left: -32px;
+  top: 26px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border-strong);
+}
+
+.xp-item.is-current .xp-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(var(--a), 0.18);
+}
+
+.xp-card {
+  padding: 22px 24px;
+}
+
+.xp-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.xp-period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.xp-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(var(--a), 0.12);
+  border: 1px solid rgba(var(--a), 0.3);
+}
+
+.xp-role {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.xp-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 12px;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.xp-org svg {
+  color: var(--accent);
+}
+
+.xp-sep {
+  margin: 0 4px;
+  color: var(--text-3);
+}
+
+.xp-points {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  color: var(--text-2);
+  font-size: 0.93rem;
+}
+
+.xp-points li::marker {
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .xp {
+    padding-left: 24px;
+  }
+  .xp-dot {
+    left: -24px;
+    width: 14px;
+    height: 14px;
+  }
+  .xp::before {
+    left: 6px;
+  }
+  .xp-card {
+    padding: 18px;
+  }
+}
