@@ -61,9 +61,6 @@ export default function Navbar() {
   const openedAt = useRef(0);
   const closeTimer = useRef(null);
   const fine = useFinePointer(); // mouse/trackpad → open on hover; touch → open on tap
-  // On large screens with a mouse the links stay visible, so visitors can see the menu without hovering.
-  const pinned = useFinePointer('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
-  const isOpen = open || pinned;
   const { scrollY, scrollYProgress } = useScroll();
   const activeLabel = navLinks.find((l) => l.id === active)?.label ?? 'Home';
 
@@ -75,12 +72,12 @@ export default function Navbar() {
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   const onHoverStart = () => {
-    if (!fine || pinned) return;
+    if (!fine) return;
     clearTimeout(closeTimer.current);
     expand();
   };
   const onHoverEnd = () => {
-    if (!fine || pinned) return;
+    if (!fine) return;
     // short grace period so brushing past the edge doesn't snap it shut
     closeTimer.current = setTimeout(() => setOpen(false), 260);
   };
@@ -109,16 +106,16 @@ export default function Navbar() {
         ref={ref}
         layout
         aria-label="Main"
-        className={`island ${isOpen ? 'is-open' : 'is-compact'}${pinned ? ' is-pinned' : ''}`}
+        className={`island ${open ? 'is-open' : 'is-compact'}`}
         initial={{ opacity: 0, y: -30, scale: 0.6 }}
-        animate={{ opacity: 1, y: 0, scale: 1, borderRadius: isOpen ? 24 : 22 }}
+        animate={{ opacity: 1, y: 0, scale: 1, borderRadius: open ? 24 : 22 }}
         onMouseEnter={onHoverStart}
         onMouseLeave={onHoverEnd}
-        whileTap={isOpen || fine ? undefined : { scale: 0.95 }}
+        whileTap={open || fine ? undefined : { scale: 0.95 }}
         transition={{ ...island, opacity: { duration: 0.4 }, layout: island }}
       >
         <AnimatePresence mode="popLayout" initial={false}>
-          {!isOpen ? (
+          {!open ? (
             <motion.button
               key="compact"
               type="button"
@@ -220,7 +217,7 @@ export default function Navbar() {
                 <a href="#contact" className="island-cta" onClick={() => setOpen(false)}>
                   Contact <FiArrowUpRight />
                 </a>
-                {!pinned && <motion.button
+                <motion.button
                   type="button"
                   className="island-icon close-desktop"
                   onClick={() => setOpen(false)}
@@ -229,7 +226,7 @@ export default function Navbar() {
                   whileHover={{ rotate: 90 }}
                 >
                   <FiX />
-                </motion.button>}
+                </motion.button>
               </div>
             </motion.div>
           )}
