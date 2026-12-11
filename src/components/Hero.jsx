@@ -7,10 +7,12 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { FiArrowDown, FiArrowUpRight, FiDownload } from 'react-icons/fi';
+import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import Magnetic from './motion/Magnetic';
 import { featuredStack, profile, socials } from '../data/portfolio';
-import portrait from '../assets/yousef-hero.webp';
+import portrait from '../assets/yousef-cutout.webp';
+import portraitSmall from '../assets/yousef-cutout-480.webp';
+import blob from '../assets/hero-blob.webp';
 import './Hero.css';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -34,32 +36,6 @@ function AnimatedName({ text, className, delay = 0 }) {
   );
 }
 
-const chipDepths = [40, -30, 25];
-
-function FloatingChip({ chip, mx, my, index }) {
-  const x = useTransform(mx, (v) => v * chipDepths[index]);
-  const y = useTransform(my, (v) => v * chipDepths[index]);
-  const Icon = chip.icon;
-  return (
-    <motion.div
-      className={`hero-chip chip-${index + 1}`}
-      style={{ x, y }}
-      initial={{ opacity: 0, scale: 0.6 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 1 + index * 0.12, duration: 0.6, ease }}
-    >
-      <motion.div
-        className="chip-inner"
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 5 + index * 0.5, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <Icon style={{ color: chip.color ?? 'var(--text)' }} />
-        <span>{chip.name}</span>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export default function Hero() {
   const sectionRef = useRef(null);
 
@@ -72,10 +48,11 @@ export default function Hero() {
   const py = useMotionValue(-1000);
   const spotlight = useMotionTemplate`radial-gradient(600px circle at ${px}px ${py}px, var(--blob-1), transparent 70%)`;
 
-  const portraitX = useTransform(smx, (v) => v * -18);
-  const portraitY = useTransform(smy, (v) => v * -18);
-  const ringRotateX = useTransform(smy, (v) => v * 14);
-  const ringRotateY = useTransform(smx, (v) => v * -14);
+  // Portrait and shape drift apart a little with the mouse, for depth
+  const portraitX = useTransform(smx, (v) => v * -14);
+  const portraitY = useTransform(smy, (v) => v * -8);
+  const blobX = useTransform(smx, (v) => v * 26);
+  const blobY = useTransform(smy, (v) => v * 18);
 
   // Content drifts up and fades as you scroll past the hero
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
@@ -94,184 +71,154 @@ export default function Hero() {
   return (
     <section id="home" className="hero" ref={sectionRef} onPointerMove={onPointerMove}>
       <motion.div className="hero-spotlight" style={{ background: spotlight }} aria-hidden="true" />
+      <div className="hero-glow glow-left" aria-hidden="true" />
+      <div className="hero-glow glow-right" aria-hidden="true" />
 
-      <motion.div className="hero-grid container" style={{ y: contentY, opacity: contentOpacity }}>
-        <div className="hero-copy">
-          <motion.a
-            className="hero-badge"
-            href={profile.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Connect on WhatsApp: Available for new projects"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-          >
-            <span className="badge-status">
-              <span className="pulse-dot" aria-hidden="true" />
-              <span className="neon">
-                O<span className="neon-flicker">P</span>EN
-              </span>
-            </span>
-            <span className="badge-text">
-              Available for new projects
-              <span className="badge-shine" aria-hidden="true" />
-            </span>
-            <span className="badge-go" aria-hidden="true"><FiArrowUpRight /></span>
-          </motion.a>
-          <motion.p
-            className="hero-hello"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease }}
-          >
-            <motion.span
-              className="wave"
-              animate={{ rotate: [0, 18, -8, 18, 0, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.6 }}
-              aria-hidden="true"
-            >
-              👋
-            </motion.span>
-            Hi, I'm
-          </motion.p>
-
-          <h1 className="hero-title">
-            <span className="sr-only">
-              {profile.firstName} {profile.lastName}
-            </span>
-            <AnimatedName text={profile.firstName} delay={0.2} />
-            <AnimatedName text={profile.lastName} delay={0.45} className="is-gradient" />
-          </h1>
-
-          <motion.p
-            className="hero-role"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.9, ease }}
-          >
-            {profile.role}
-          </motion.p>
-
-          <motion.p
-            className="hero-desc"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.05, ease }}
-          >
-            {profile.intro}
-          </motion.p>
-
-          <motion.div
-            className="hero-cta"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.2, ease }}
-          >
-            <Magnetic>
-              <a href="#projects" className="btn btn-primary">
-                View my work <FiArrowUpRight />
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a href="#contact" className="btn btn-ghost">
-                Contact me
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a href={profile.resume} className="btn btn-ghost" download>
-                Download Resume <FiDownload aria-hidden="true" />
-              </a>
-            </Magnetic>
-          </motion.div>
-
-          <motion.div
-            className="hero-meta"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.4 }}
-          >
-            <div className="hero-socials">
-              {socials.map(({ label, href, icon: Icon }, i) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  className="icon-btn"
-                  aria-label={label}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.45 + i * 0.07 }}
-                  whileHover={{ y: -4 }}
-                >
-                  <Icon />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.3, ease }}
+      <motion.div className="hero-stage container" style={{ y: contentY, opacity: contentOpacity }}>
+        <motion.a
+          className="hero-badge"
+          href={profile.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Connect on WhatsApp: Available for new projects"
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease }}
         >
-          <motion.div className="portrait-stage" style={{ rotateX: ringRotateX, rotateY: ringRotateY }}>
-            <div className="portrait-ring" aria-hidden="true" />
-            <motion.div className="portrait-frame" style={{ x: portraitX, y: portraitY }}>
-              <img src={portrait} alt="Yousef Elaraby" fetchPriority="high" width="960" height="1280" />
+          <span className="badge-status">
+            <span className="pulse-dot" aria-hidden="true" />
+            <span className="neon">
+              O<span className="neon-flicker">P</span>EN
+            </span>
+          </span>
+          <span className="badge-text">
+            Available for new projects
+            <span className="badge-shine" aria-hidden="true" />
+          </span>
+          <span className="badge-go" aria-hidden="true"><FiArrowUpRight /></span>
+        </motion.a>
+
+        <div className="hero-layout">
+          {/* Left: who I am */}
+          <div className="hero-side hero-left">
+            <motion.p
+              className="hero-hello"
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease }}
+            >
+              <motion.span
+                className="wave"
+                animate={{ rotate: [0, 18, -8, 18, 0, 0] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.6 }}
+                aria-hidden="true"
+              >
+                👋
+              </motion.span>
+              Hi, I'm
+            </motion.p>
+
+            <h1 className="hero-title">
+              <span className="sr-only">
+                {profile.firstName} {profile.lastName}
+              </span>
+              <AnimatedName text={profile.firstName} delay={0.2} />
+              <AnimatedName text={profile.lastName} delay={0.45} className="is-gradient" />
+            </h1>
+
+            <motion.p
+              className="hero-role"
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.9, ease }}
+            >
+              {profile.role}
+            </motion.p>
+          </div>
+
+          {/* Centre: portrait on the green shape */}
+          <motion.div
+            className="hero-visual"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, delay: 0.2, ease }}
+          >
+            <motion.img
+              className="hero-blob"
+              src={blob}
+              alt=""
+              aria-hidden="true"
+              width="695"
+              height="584"
+              style={{ x: blobX, y: blobY }}
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1.2, delay: 0.35, ease }}
+            />
+            <motion.img
+              className="hero-portrait"
+              src={portrait}
+              srcSet={`${portraitSmall} 480w, ${portrait} 686w`}
+              sizes="(max-width: 960px) 80vw, 460px"
+              alt="Yousef Elaraby"
+              fetchPriority="high"
+              width="686"
+              height="1149"
+              style={{ x: portraitX, y: portraitY }}
+            />
+
+            <motion.div
+              className="hero-cta"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 1.1, ease }}
+            >
+              <Magnetic>
+                <a href="#projects" className="btn hero-btn-light">
+                  View my work <FiArrowUpRight />
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a href="#contact" className="btn hero-btn-dark">
+                  Contact me
+                </a>
+              </Magnetic>
             </motion.div>
           </motion.div>
 
-          {featuredStack.map((chip, i) => (
-            <FloatingChip key={chip.name} chip={chip} mx={smx} my={smy} index={i} />
-          ))}
-
+          {/* Right: what I do */}
           <motion.div
-            className="hero-code card"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.7, ease }}
-            aria-hidden="true"
+            className="hero-side hero-right"
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.95, ease }}
           >
-            <div className="code-dots">
-              <span />
-              <span />
-              <span />
-            </div>
-            <code>
-              <span className="tk-k">GET</span> <span className="tk-v">/health</span>
-              <br />
-              <span className="tk-n">200 OK</span>
-              <br />
-              {'{'} status: <span className="tk-s">"ok"</span> {'}'}
-              <motion.span
-                className="caret"
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-              />
-            </code>
-          </motion.div>
-        </motion.div>
-      </motion.div>
+            <p className="hero-desc">{profile.intro}</p>
 
-      <motion.a
-        href="#about"
-        className="scroll-cue"
-        aria-label="Scroll to About section"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-      >
-        <span className="mouse">
-          <motion.span
-            className="mouse-wheel"
-            animate={{ y: [0, 10, 0], opacity: [1, 0, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </span>
-        <FiArrowDown className="scroll-arrow" />
-      </motion.a>
+            <ul className="hero-stack">
+              {featuredStack.map(({ name, icon: Icon, color }) => (
+                <li key={name}>
+                  <Icon style={{ color }} aria-hidden="true" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+
+            <div className="hero-meta">
+              <div className="hero-socials">
+                {socials.map(({ label, href, icon: Icon }) => (
+                  <motion.a key={label} href={href} className="icon-btn" aria-label={label} whileHover={{ y: -4 }}>
+                    <Icon />
+                  </motion.a>
+                ))}
+              </div>
+              <a href={profile.resume} className="hero-resume" download>
+                Resume <FiDownload aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </motion.div>
     </section>
   );
 }
