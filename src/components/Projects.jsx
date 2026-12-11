@@ -182,7 +182,7 @@ function ProjectCard({ project, index }) {
                 <span />
                 <span className="browser-url">{project.demo ? new URL(project.demo).hostname.replace(/^www\./, '') : ''}</span>
               </div>
-              <img src={image} alt={`Screenshot of the ${project.title.split(':')[0]} website`} loading="lazy" width="1280" height="800" />
+              <img src={image} alt={`Screenshot of the ${project.title.split(':')[0]} website`} loading="lazy" width="1280" height="659" />
             </div>
           ) : linkedinPost ? (
             <iframe

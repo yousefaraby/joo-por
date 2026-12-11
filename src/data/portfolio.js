@@ -140,6 +140,7 @@ export const projects = [
     accent: ['#1e40af', '#059669'],
     featured: true,
     demo: 'https://elzukhrof.com/',
+    image: '/projects/elzukhrof.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7505635084406865924?compact=1',
       url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7505635084406865924/',
@@ -157,6 +158,7 @@ export const projects = [
     tags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'Deployment'],
     accent: ['#0284c7', '#0f766e'],
     demo: 'https://alabed-digitallock.com/',
+    image: '/projects/alabed.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7526704524154093568?compact=1',
       url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7526704524154093568/',
@@ -174,6 +176,7 @@ export const projects = [
     tags: ['React', 'Framer Motion', '3D CSS', 'Performance', 'SEO', 'Deployment'],
     accent: ['#d97706', '#92400e'],
     demo: 'https://www.pics-egypt.com/',
+    image: '/projects/pics.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529368016598290432?compact=1',
       url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7529368016598290432/',
