@@ -107,14 +107,6 @@ export default function Hero() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease }}
             >
-              <motion.span
-                className="wave"
-                animate={{ rotate: [0, 18, -8, 18, 0, 0] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.6 }}
-                aria-hidden="true"
-              >
-                👋
-              </motion.span>
               Hi, I'm
             </motion.p>
 
