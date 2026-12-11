@@ -383,3 +383,58 @@ h4 {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Arabic (RTL) ---------- */
+html[lang='ar'] {
+  --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Arabic letters connect: never space them apart or squeeze them together */
+html[lang='ar'] :is(h1, h2, h3, h4, p, span, a, button, small, strong, li, label) {
+  letter-spacing: 0 !important;
+}
+
+html[lang='ar'] body {
+  line-height: 1.8;
+}
+
+html[lang='ar'] :is(h1, h2, h3) {
+  line-height: 1.35;
+}
+
+/* the scrolling tech names keep their left-to-right motion */
+html[dir='rtl'] .marquee {
+  direction: ltr;
+}
+
+/* room for Arabic letters that dip below the line (ي، ب) */
+html[lang='ar'] .hero-title {
+  line-height: 1.3;
+}
+
+html[lang='ar'] .hero-title .char-mask {
+  padding-bottom: 0.4em;
+  margin-bottom: -0.4em;
+}
+
+/* arrows that point "forward" turn to face the reading direction */
+html[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* browser-window mockups around project screenshots stay left-to-right */
+html[dir='rtl'] .browser {
+  direction: ltr;
+}
+
+/* gradient text only paints inside its box: give the Arabic name room for the dots under ي */
+html[lang='ar'] .hero-title .char.word {
+  padding-bottom: 0.35em;
+  margin-bottom: -0.35em;
+}
+
+/* the monospace font has no Arabic letters: Arabic labels use the body font */
+html[lang='ar'] :is(.cert-date, .xp-period, .xp-badge, .hero-code) {
+  font-family: var(--font-body);
+}

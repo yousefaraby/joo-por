@@ -6,12 +6,13 @@ import {
 import { useTheme } from '../context/useTheme';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useFinePointer } from '../hooks/useFinePointer';
-import { navLinks, profile } from '../data/portfolio';
+import { navLinks as baseLinks } from '../data/portfolio';
+import { useContent, useLang } from '../context/useLang';
 import BrandAvatar from './BrandAvatar';
 import AvatarLightbox from './AvatarLightbox';
 import './Navbar.css';
 
-const ids = navLinks.map((l) => l.id);
+const ids = baseLinks.map((l) => l.id);
 const icons = { home: FiHome, about: FiUser, experience: FiBriefcase, skills: FiCode, projects: FiFolder, certifications: FiAward, contact: FiMail };
 
 // Dynamic-Island style spring: soft and fluid, settles without overshooting
@@ -26,7 +27,8 @@ const fade = {
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
-  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const t = useContent().ui.nav;
+  const label = theme === 'dark' ? t.toLight : t.toDark;
   return (
     <motion.button type="button" className="island-icon" onClick={toggleTheme} aria-label={label} title={label} whileTap={{ scale: 0.85 }}>
       <AnimatePresence mode="wait" initial={false}>
@@ -45,6 +47,34 @@ function ThemeToggle() {
   );
 }
 
+function LangToggle() {
+  const { lang, toggleLang } = useLang();
+  const t = useContent().ui.nav;
+  return (
+    <motion.button
+      type="button"
+      className="island-icon lang-toggle"
+      onClick={toggleLang}
+      aria-label={t.languageAria}
+      title={t.languageAria}
+      lang={lang === 'ar' ? 'en' : 'ar'}
+      whileTap={{ scale: 0.85 }}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={lang}
+          initial={{ y: 10, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -10, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {t.language}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
+  );
+}
+
 function ProgressRing({ progress }) {
   return (
     <svg className="island-ring" viewBox="0 0 24 24" aria-hidden="true">
@@ -55,6 +85,8 @@ function ProgressRing({ progress }) {
 }
 
 export default function Navbar() {
+  const { navLinks, profile, ui } = useContent();
+  const t = ui.nav;
   const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(null);
@@ -64,7 +96,7 @@ export default function Navbar() {
   const closeTimer = useRef(null);
   const fine = useFinePointer(); // mouse/trackpad → open on hover; touch → open on tap
   const { scrollY, scrollYProgress } = useScroll();
-  const activeLabel = navLinks.find((l) => l.id === active)?.label ?? 'Home';
+  const activeLabel = navLinks.find((l) => l.id === active)?.label ?? navLinks[0].label;
 
   // Collapse when the visitor scrolls away (touch only — on desktop, leaving the island closes it)
   useMotionValueEvent(scrollY, 'change', (y) => {
@@ -107,7 +139,7 @@ export default function Navbar() {
       <motion.nav
         ref={ref}
         layout
-        aria-label="Main"
+        aria-label={t.main}
         className={`island ${open ? 'is-open' : 'is-compact'}`}
         initial={{ opacity: 0, y: -30, scale: 0.6 }}
         animate={{ opacity: 1, y: 0, scale: 1, borderRadius: open ? 24 : 22 }}
@@ -125,7 +157,7 @@ export default function Navbar() {
               className="island-compact"
               onClick={expand}
               aria-expanded="false"
-              aria-label={`Open navigation (current section: ${activeLabel})`}
+              aria-label={`${t.open}: ${activeLabel}`}
               {...fade}
             >
               <BrandAvatar className="island-mark" />
@@ -155,7 +187,7 @@ export default function Navbar() {
                       setOpen(false);
                       setAvatarOpen(true);
                     }}
-                    aria-label="View Yousef’s portrait"
+                    aria-label={t.portrait}
                   >
                     <BrandAvatar className="island-mark big" />
                   </button>
@@ -168,7 +200,7 @@ export default function Navbar() {
                   type="button"
                   className="island-icon close-mobile"
                   onClick={() => setOpen(false)}
-                  aria-label="Close navigation"
+                  aria-label={t.close}
                   whileTap={{ scale: 0.85 }}
                   whileHover={{ rotate: 90 }}
                 >
@@ -217,14 +249,15 @@ export default function Navbar() {
 
               <div className="island-actions">
                 <a href="#contact" className="island-cta" onClick={() => setOpen(false)}>
-                  Contact <FiArrowUpRight />
+                  {t.contact} <FiArrowUpRight />
                 </a>
+                <LangToggle />
                 <ThemeToggle />
                 <motion.button
                   type="button"
                   className="island-icon close-desktop"
                   onClick={() => setOpen(false)}
-                  aria-label="Close navigation"
+                  aria-label={t.close}
                   whileTap={{ scale: 0.85 }}
                   whileHover={{ rotate: 90 }}
                 >

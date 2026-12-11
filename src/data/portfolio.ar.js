@@ -1,0 +1,273 @@
+// Arabic (Modern Standard Arabic) version of the site content.
+// Icons, links, colours and images come from the English data; only the words change here.
+import * as en from './portfolio';
+
+const whatsappMessage = encodeURIComponent(
+  'مرحبًا يوسف، اطّلعت على معرض أعمالك وأودّ التعاون معك في مشروع. متى يناسبك أن نتحدث؟'
+);
+const emailSubject = encodeURIComponent('استفسار عن مشروع من معرض أعمالك');
+const emailBody = encodeURIComponent(
+  'مرحبًا يوسف،\n\nاطّلعت على معرض أعمالك وأودّ التحدث معك بشأن مشروع.\n\nنبذة سريعة:\n- المطلوب:\n- المدة الزمنية:\n- الميزانية:\n\nمع خالص التحية،\n'
+);
+
+export const profile = {
+  ...en.profile,
+  firstName: 'يوسف',
+  lastName: 'العربي',
+  role: 'مطوّر Backend و Full-Stack',
+  location: 'مصر',
+  workPreference: 'متاح للعمل عن بُعد',
+  whatsapp: `https://wa.me/201142377138?text=${whatsappMessage}`,
+  mailto: `mailto:${en.profile.email}?subject=${emailSubject}&body=${emailBody}`,
+  intro: 'أبني واجهات برمجية وقواعد بيانات ولوحات تحكم لشركات حقيقية. أحدث أعمالي نظام إدارة العقارات الذي يقوم عليه موقع الزخرف، إلى جانب مواقع تعمل فعليًا لكلٍّ من العابد للأقفال الذكية و PICS Egypt.',
+};
+
+const socialLabels = ['لينكدإن', 'جيت هب', 'واتساب', 'البريد الإلكتروني'];
+export const socials = en.socials.map((s, i) => ({
+  ...s,
+  label: socialLabels[i],
+  href: s.label === 'WhatsApp' ? profile.whatsapp : s.label === 'Email' ? profile.mailto : s.href,
+}));
+
+const experienceAr = [
+  {
+    role: 'مطوّر Odoo',
+    org: 'Integration Technology',
+    place: 'جدة، المملكة العربية السعودية',
+    period: '2026 – حتى الآن',
+    points: [
+      'بناء وحدات Odoo وتخصيصها وتطوير سير العمل للشركات باستخدام Python وإطار عمل Odoo.',
+      'العمل مع PostgreSQL وواجهات XML و Odoo ORM لتسليم خصائص الواجهة الخلفية.',
+      'تتبّع الأخطاء وصيانة تطبيقات Odoo العاملة وتحسينها.',
+    ],
+  },
+  {
+    role: 'مطوّر Backend',
+    org: 'Tricore Web Solutions',
+    place: 'عن بُعد',
+    period: '2026',
+    points: [
+      'بناء الواجهة الخلفية الكاملة لموقع الزخرف (elzukhrof.com) باستخدام Node.js و Express.',
+      'تصميم واجهة REST وعمليات قاعدة البيانات، والعمل مع مطوّر الواجهة الأمامية ومصمّم UI/UX لإطلاق الموقع.',
+    ],
+  },
+  {
+    role: 'مدرّب برمجة Python',
+    org: 'أكاديمية أخبار اليوم · الأنشطة الطلابية',
+    place: 'مصر',
+    period: 'تطوّعي',
+    points: [
+      'تدريس أساسيات البرمجة ولغة Python لمجموعة كبيرة من الطلاب، ومتابعتهم في تصحيح أخطاء برامجهم الأولى.',
+    ],
+  },
+];
+export const experience = en.experience.map((job, i) => ({ ...job, ...experienceAr[i] }));
+
+const certsAr = [
+  {
+    title: 'المعسكر الشامل لتطوير الويب Full-Stack',
+    issuer: 'Udemy · د. أنجيلا يو',
+    role: '62 ساعة · أبريل 2026',
+    date: '30 أبريل 2026',
+    description: 'برنامج شامل في تطوير الويب يغطي الواجهة الأمامية والخلفية وقواعد البيانات والنشر، بنيت خلاله تطبيقات متكاملة باستخدام HTML و CSS و JavaScript و Node.js و Express و PostgreSQL و React.',
+    skills: ['تطوير Full-Stack', 'React', 'Node.js', 'Express', 'PostgreSQL', 'JavaScript', 'REST APIs', 'Git'],
+  },
+  {
+    title: 'NVIDIA DLI: الذكاء الاصطناعي التوليدي (المستوى المبتدئ)',
+    issuer: 'معهد تكنولوجيا المعلومات (ITI) · NVIDIA DLI',
+    role: '35 ساعة · ديسمبر 2025',
+    date: '3 ديسمبر 2025',
+    description: 'أتممت البرنامج التدريبي الصيفي لمعهد NVIDIA للتعلم العميق في ITI، وشمل أساسيات Python وتطبيقات الذكاء الاصطناعي والذكاء التوليدي وهندسة الأوامر للنماذج اللغوية الكبيرة والتوليد المعزّز بالاسترجاع (RAG).',
+    skills: ['الذكاء الاصطناعي التوليدي', 'تطبيقات LLM', 'هندسة الأوامر', 'RAG', 'Python', 'البحث المتجهي'],
+  },
+  {
+    title: 'شهادة تقدير من InnovEgypt',
+    issuer: 'ITIDA · TIEC',
+    role: '45 ساعة · تقدير جيد جدًا',
+    description: 'حوّلت في مشروعي الختامي فكرة شركتي الناشئة إلى PharmaFy، وهو تطبيق ويب يساعد المستخدمين على إيجاد الأدوية والاطلاع على بيانات الصيدليات. صمّمت وظائف التطبيق ومسار المستخدم وبنيت الواجهة الأمامية.',
+    skills: ['تطوير الشركات الناشئة', 'تصميم المنتج', 'مسارات المستخدم', 'تطوير الواجهات الأمامية'],
+  },
+  {
+    title: 'مدرّب: أساسيات البرمجة وحل المشكلات باستخدام Python',
+    issuer: 'DSC أكاديمية أخبار اليوم',
+    role: 'شهادة إنجاز',
+    description: 'كرّمت DSC أكاديمية أخبار اليوم عملي مدرّبًا للغة Python، إذ رافقت الطلاب في خطواتهم الأولى في البرمجة وساعدتهم على توظيف أساسيات Python في حل المشكلات.',
+    skills: ['Python', 'أساسيات البرمجة', 'حل المشكلات', 'التدريس', 'الإرشاد'],
+  },
+];
+export const certifications = en.certifications.map((c, i) => ({ ...c, ...certsAr[i] }));
+
+const navAr = {
+  home: 'الرئيسية',
+  about: 'نبذة عني',
+  experience: 'الخبرات',
+  skills: 'المهارات',
+  projects: 'المشاريع',
+  certifications: 'الشهادات',
+  contact: 'تواصل',
+};
+export const navLinks = en.navLinks.map((l) => ({ ...l, label: navAr[l.id] ?? l.label }));
+
+const categoriesAr = {
+  all: 'الكل',
+  backend: 'الواجهة الخلفية',
+  frontend: 'الواجهة الأمامية',
+  languages: 'اللغات',
+  ai: 'الذكاء الاصطناعي والأتمتة',
+  general: 'عام وعلوم الحاسب',
+};
+export const skillCategories = en.skillCategories.map((c) => ({ ...c, label: categoriesAr[c.id] }));
+
+// Technology names stay in English: that is how they are written in Arabic tech writing too.
+export const skills = en.skills;
+export const marqueeTech = en.marqueeTech;
+
+const stackAr = [
+  { name: 'الواجهات البرمجية والخوادم', desc: 'واجهات برمجية بـ Node.js و Express تشمل المصادقة والصلاحيات ورفع الملفات، وتعمل فعليًا في بيئة الإنتاج.' },
+  { name: 'قواعد البيانات', desc: 'مخططات PostgreSQL لتطبيقات متعددة الأدوار: المستخدمون والعقارات ومراحل الإنجاز.' },
+  { name: 'تطبيقات الويب والذكاء الاصطناعي', desc: 'واجهات React متجاوبة، وأتمتة بـ n8n، وخصائص مبنية على النماذج اللغوية حيث تفيد.' },
+];
+export const featuredStack = en.featuredStack.map((s, i) => ({ ...s, ...stackAr[i] }));
+
+const projectsAr = [
+  {
+    title: 'الزخرف: نظام إدارة العقارات',
+    role: 'مطوّر الواجهة الخلفية مع Tricore Web Solutions: الواجهات البرمجية وقاعدة البيانات والمصادقة.',
+    description: 'منصة عقارية يتابع فيها العملاء تقدّم أعمال البناء في وحداتهم، ويدير فريق العمل العقارات والعملاء ومراحل الإنجاز من لوحة تحكم واحدة.',
+    highlights: [
+      'واجهة REST مبنية بـ Node.js و Express 5 تخدم لوحة التحكم وبوابة العملاء معًا.',
+      'مخطط PostgreSQL للمستخدمين متعددي الأدوار والعقارات وتتبّع مراحل الإنجاز، مع JWT و bcrypt للتحكم في الصلاحيات.',
+      'وسوم Open Graph تُولَّد على الخادم لتظهر كل وحدة بمعاينة غنية عند مشاركتها، ورفع صور التقدّم اليومي عبر Multer.',
+    ],
+  },
+  {
+    title: 'العابد للأقفال الذكية: متجر الأقفال الذكية',
+    role: 'مطوّر الواجهة الأمامية: البناء بـ React والنشر في بيئة الإنتاج.',
+    description: 'موقع الموزّع المعتمد لأقفال Goodum الذكية في مصر، ويضم أقفال المنازل وأنظمة دخول الفنادق والخزائن، مع طلبات عروض أسعار تصل مباشرة إلى فريق المبيعات.',
+    highlights: [
+      'كتالوج منتجات متعدد الفئات للأقفال المنزلية وأنظمة RFID للفنادق والخزائن التجارية.',
+      'طلبات عروض الأسعار عبر واتساب والبريد الإلكتروني تصل إلى فريق المبيعات مباشرة.',
+      'تصميم متجاوب وملفات محسّنة، والموقع منشور ويعمل فعليًا.',
+    ],
+  },
+  {
+    title: 'PICS Egypt: كتالوج المنتجات الصناعية',
+    role: 'مطوّر الواجهة الأمامية: الواجهة والحركة وتحسين الظهور في محركات البحث والنشر.',
+    description: 'تحويل كتالوج المنتجات الصناعية لشركة PICS Egypt إلى موقع تفاعلي، بمقدمة ثلاثية الأبعاد مخصّصة وتحميل سريع على الهاتف.',
+    highlights: [
+      'كتالوج تفاعلي وشرائح عرض مخصّصة وانتقالات بين الصفحات مبنية بـ React و Framer Motion.',
+      'حركة CSS ثلاثية الأبعاد مخصّصة لتجربة الافتتاح.',
+      'فهرسة لمحركات البحث ووسوم Open Graph وبيانات منظّمة لتظهر المنتجات جيدًا في البحث وعند المشاركة.',
+    ],
+  },
+];
+export const projects = en.projects.map((p, i) => ({ ...p, ...projectsAr[i] }));
+
+export const ui = {
+  hero: {
+    badge: 'متاح لمشاريع جديدة',
+    badgeAria: 'تواصل عبر واتساب: متاح لمشاريع جديدة',
+    hello: 'مرحبًا، أنا',
+    viewWork: 'شاهد أعمالي',
+    contactMe: 'تواصل معي',
+    resume: 'السيرة الذاتية',
+  },
+  about: {
+    eyebrow: 'نبذة عني',
+    title: 'من الفكرة إلى الإطلاق',
+    highlight: 'الإطلاق',
+    leadStart: 'أنا يوسف، طالب علوم حاسب و',
+    leadHighlight: 'مطوّر واجهات خلفية أبني أنظمة ويب لعملاء حقيقيين.',
+    paragraphs: [
+      'أعمل حاليًا مطوّرًا لـ Odoo في شركة Integration Technology، حيث أبني وحدات مخصّصة وسير عمل للشركات باستخدام Python و PostgreSQL. ومع Tricore Web Solutions بنيت الواجهة الخلفية الكاملة لموقع الزخرف بـ Node.js و Express، وأبني واجهات React حين يحتاج المشروع إلى ذلك.',
+      'أدرس علوم الحاسب في أكاديمية أخبار اليوم، وقد درّست فيها أساسيات Python لزملائي الطلاب. وإلى جانب ذلك أتممت برنامج الذكاء الاصطناعي التوليدي من NVIDIA DLI في ITI، وأستخدم n8n لأتمتة المهام اليومية.',
+    ],
+  },
+  experience: { eyebrow: 'الخبرات', title: 'أين عملت', highlight: 'عملت', current: 'حاليًا' },
+  skills: {
+    eyebrow: 'التركيز التقني',
+    title: 'أدواتي التقنية',
+    highlight: 'التقنية',
+    subtitle: 'التقنيات والأدوات التي استخدمتها في المشاريع المعروضة هنا.',
+    filterAria: 'تصفية المهارات',
+  },
+  projects: {
+    eyebrow: 'أعمالي',
+    title: 'مشاريع مختارة',
+    highlight: 'مختارة',
+    subtitle: 'مشاريع حقيقية لعملاء، تعمل فعليًا الآن.',
+    liveDemo: 'زيارة الموقع',
+    code: 'الكود',
+    linkedinPost: 'منشور لينكدإن',
+    videoFailed: 'لا يمكن تشغيل هذا الفيديو هنا.',
+    videoAria: (title) => `${title}: جولة بالفيديو`,
+    launchPost: (title) => `منشور إطلاق ${title} على لينكدإن`,
+  },
+  certs: {
+    eyebrow: 'الشهادات',
+    title: 'تعلّم مستمر',
+    highlight: 'مستمر',
+    subtitle: 'دورات وشهادات صقلت مهاراتي.',
+    imageTab: 'صورة الشهادة',
+    embedTab: 'منشور لينكدإن',
+    viewFull: 'عرض بالحجم الكامل',
+    viewCert: 'عرض الشهادة',
+    verify: 'التحقق من الشهادة',
+    linkedinPost: 'منشور لينكدإن',
+    open: (name) => `فتح ${name}`,
+    viewAria: (title) => `عرض شهادة ${title}`,
+    postTitle: (title) => `منشور لينكدإن عن ${title}`,
+  },
+  contact: {
+    eyebrow: 'تواصل',
+    title: 'لنبنِ شيئًا معًا',
+    highlight: 'معًا',
+    subtitle: 'أرسل رسالة بشأن مشروع أو فرصة عمل في تطوير الواجهات الخلفية.',
+    linkedin: 'لينكدإن',
+    email: 'البريد الإلكتروني',
+    whatsapp: 'واتساب',
+    whatsappText: 'تحدّث معي عبر واتساب',
+    resume: 'السيرة الذاتية',
+    resumeText: 'تنزيل سيرتي الذاتية (PDF)',
+    location: 'الموقع والعمل',
+    fields: { name: 'اسمك', email: 'بريدك الإلكتروني', message: 'حدّثني عن مشروعك' },
+    send: 'إرسال الرسالة',
+    sending: 'جارٍ الإرسال…',
+    sent: 'شكرًا لك! وصلتني رسالتك وسأردّ عليك قريبًا.',
+    failed: 'تعذّر إرسال الرسالة.',
+    unavailable: 'خدمة التواصل غير متاحة حاليًا. يُرجى المحاولة مرة أخرى أو التواصل عبر لينكدإن.',
+  },
+  footer: {
+    talk: 'لنتحدّث',
+    talkAria: 'راسلني عبر واتساب',
+    rights: 'جميع الحقوق محفوظة.',
+  },
+  nav: {
+    main: 'القائمة الرئيسية',
+    contact: 'تواصل',
+    close: 'إغلاق القائمة',
+    open: 'فتح القائمة',
+    portrait: 'عرض صورة يوسف',
+    toLight: 'التبديل إلى الوضع الفاتح',
+    toDark: 'التبديل إلى الوضع الداكن',
+    language: 'EN',
+    languageAria: 'Switch to English',
+    backToTop: 'العودة إلى الأعلى',
+  },
+  lightbox: {
+    zoomIn: 'تكبير',
+    zoomOut: 'تصغير',
+    full: 'ملء الشاشة',
+    exitFull: 'الخروج من ملء الشاشة',
+    openTab: 'فتح الصورة في علامة تبويب جديدة',
+    close: 'إغلاق',
+    closeTitle: 'إغلاق (Esc)',
+    prev: 'الشهادة السابقة',
+    prevTitle: 'السابق',
+    next: 'الشهادة التالية',
+    nextTitle: 'التالي',
+    hintZoomed: 'اسحب للتنقل · انقر للتصغير',
+    hintMany: 'انقر للتكبير · استخدم الأسهم أو اسحب للتبديل · Esc للإغلاق',
+    hintOne: 'انقر على الصورة للتكبير · Esc أو انقر خارجها للإغلاق',
+  },
+};

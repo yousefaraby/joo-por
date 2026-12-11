@@ -1,3 +1,4 @@
+import { useContent } from '../context/useLang';
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { FiArrowUp } from 'react-icons/fi';
@@ -6,6 +7,7 @@ import { FiArrowUp } from 'react-icons/fi';
 export default function BackToTop() {
   const { scrollY, scrollYProgress } = useScroll();
   const [show, setShow] = useState(false);
+  const backToTop = useContent().ui.nav.backToTop;
   useMotionValueEvent(scrollY, 'change', (y) => setShow(y > 700));
 
   return (
@@ -13,7 +15,7 @@ export default function BackToTop() {
       {show && (
         <motion.a
           href="#home"
-          aria-label="Back to top"
+          aria-label={backToTop}
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}

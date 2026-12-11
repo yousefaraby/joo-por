@@ -4,13 +4,13 @@
   display: grid;
   gap: 20px;
   max-width: 860px;
-  padding-left: 32px;
+  padding-inline-start: 32px;
 }
 
 .xp::before {
   content: '';
   position: absolute;
-  left: 7px;
+  inset-inline-start: 7px;
   top: 8px;
   bottom: 8px;
   width: 2px;
@@ -24,7 +24,7 @@
 
 .xp-dot {
   position: absolute;
-  left: -32px;
+  inset-inline-start: -32px;
   top: 26px;
   width: 16px;
   height: 16px;
@@ -92,7 +92,7 @@
 .xp-points {
   display: grid;
   gap: 6px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--text-2);
   font-size: 0.93rem;
 }
@@ -103,15 +103,15 @@
 
 @media (max-width: 560px) {
   .xp {
-    padding-left: 24px;
+    padding-inline-start: 24px;
   }
   .xp-dot {
-    left: -24px;
+    inset-inline-start: -24px;
     width: 14px;
     height: 14px;
   }
   .xp::before {
-    left: 6px;
+    inset-inline-start: 6px;
   }
   .xp-card {
     padding: 18px;

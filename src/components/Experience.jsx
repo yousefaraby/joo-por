@@ -1,27 +1,29 @@
 import { FiBriefcase, FiMapPin } from 'react-icons/fi';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
-import { experience } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import './Experience.css';
 
 export default function Experience() {
+  const { experience, ui } = useContent();
+  const t = ui.experience;
   return (
     <section id="experience" className="section experience">
       <div className="container">
         <SectionHeading
           index="02"
-          eyebrow="Experience"
-          title="Where I’ve worked"
-          highlight="worked"
+          eyebrow={t.eyebrow}
+          title={t.title}
+          highlight={t.highlight}
         />
         <ol className="xp">
           {experience.map((job, i) => (
-            <Reveal as="li" key={`${job.role}-${job.org}`} delay={i * 0.1} className={`xp-item${job.current ? ' is-current' : ''}`}>
+            <Reveal as="li" key={job.org} delay={i * 0.1} className={`xp-item${job.current ? ' is-current' : ''}`}>
               <span className="xp-dot" aria-hidden="true" />
               <div className="xp-card card">
                 <div className="xp-top">
                   <span className="xp-period">{job.period}</span>
-                  {job.current && <span className="xp-badge">Current</span>}
+                  {job.current && <span className="xp-badge">{t.current}</span>}
                 </div>
                 <h3 className="xp-role">{job.role}</h3>
                 <p className="xp-org">

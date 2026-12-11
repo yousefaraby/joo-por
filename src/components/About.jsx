@@ -1,25 +1,27 @@
 import { motion } from 'framer-motion';
 import portrait from '../assets/yousef-about.webp';
-import { featuredStack } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 import TiltCard from './motion/TiltCard';
 import './About.css';
 
 export default function About() {
+  const { featuredStack, profile, ui } = useContent();
+  const t = ui.about;
   return (
     <section id="about" className="section about">
       <div className="container">
         <SectionHeading
           index="01"
-          eyebrow="About Me"
-          title="From idea to production"
-          highlight="production"
+          eyebrow={t.eyebrow}
+          title={t.title}
+          highlight={t.highlight}
         />
         <div className="about-grid">
           <Reveal direction="right" className="about-photo-wrap">
             <TiltCard className="about-photo">
-              <img src={portrait} alt="Yousef Elaraby" loading="lazy" width="960" height="1280" />
+              <img src={portrait} alt={`${profile.firstName} ${profile.lastName}`} loading="lazy" width="960" height="1280" />
             </TiltCard>
             <motion.div
               className="photo-deco"
@@ -31,19 +33,14 @@ export default function About() {
           <div className="about-copy">
             <Reveal>
               <p className="about-lead">
-                I’m Yousef, a Computer Science student and <span className="gradient-text">backend developer who builds web systems for real clients.</span>
+                {t.leadStart}<span className="gradient-text">{t.leadHighlight}</span>
               </p>
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="about-text">
-                Right now I work as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL. With Tricore Web Solutions, I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one.
-              </p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <p className="about-text">
-                I study Computer Science at Akhbar El Youm Academy, where I’ve also taught Python fundamentals to other students. Outside of that, I completed NVIDIA DLI’s Generative AI program at ITI and use n8n to automate everyday workflows.
-              </p>
-            </Reveal>
+            {t.paragraphs.map((text, i) => (
+              <Reveal key={i} delay={0.1 + i * 0.05}>
+                <p className="about-text">{text}</p>
+              </Reveal>
+            ))}
             <div className="about-highlights">
               {featuredStack.map(({ icon: Icon, name, color, desc }, index) => (
                 <Reveal key={name} delay={0.15 + index * 0.1} className="about-highlight card">

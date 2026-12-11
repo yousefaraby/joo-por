@@ -36,12 +36,12 @@
 }
 
 .timeline-item.left {
-  padding-right: 44px;
+  padding-inline-end: 44px;
 }
 
 .timeline-item.right {
-  margin-left: 50%;
-  padding-left: 44px;
+  margin-inline-start: 50%;
+  padding-inline-start: 44px;
 }
 
 .timeline-node {
@@ -57,11 +57,11 @@
 }
 
 .timeline-item.left .timeline-node {
-  right: -8px;
+  inset-inline-end: -8px;
 }
 
 .timeline-item.right .timeline-node {
-  left: -8px;
+  inset-inline-start: -8px;
 }
 
 .cert-card {
@@ -294,21 +294,21 @@
 
 @media (max-width: 760px) {
   .timeline-track {
-    left: 7px;
+    inset-inline-start: 7px;
     transform: none;
   }
   .timeline-item,
   .timeline-item.left,
   .timeline-item.right {
     width: 100%;
-    margin-left: 0;
-    padding-left: 34px;
-    padding-right: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 34px;
+    padding-inline-end: 0;
   }
   .timeline-item.left .timeline-node,
   .timeline-item.right .timeline-node {
-    left: 0;
-    right: auto;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
   }
   .cert-card {
     padding: 20px;

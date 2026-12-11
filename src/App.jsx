@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
+import { LangProvider } from './context/LangContext';
 import Background from './components/Background';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
@@ -18,6 +19,7 @@ import { certifications } from './data/portfolio';
 export default function App() {
   return (
     <ThemeProvider>
+      <LangProvider>
       {/* Honour the OS "reduce motion" setting for every Framer Motion animation */}
       <MotionConfig reducedMotion="user">
         <Background />
@@ -36,6 +38,7 @@ export default function App() {
         <Footer />
         <BackToTop />
       </MotionConfig>
+      </LangProvider>
     </ThemeProvider>
   );
 }

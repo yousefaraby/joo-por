@@ -1,4 +1,4 @@
-import { profile } from '../data/portfolio';
+import { useContent } from '../context/useLang';
 import { useTheme } from '../context/useTheme';
 import CertLightbox from './CertLightbox';
 import avatarDark from '../assets/yousef-avatar-dark-1000.webp';
@@ -9,6 +9,7 @@ import avatarLight from '../assets/yousef-avatar-light-1000.webp';
 // Keep it mounted outside anything that unmounts (like the expanded navbar island).
 export default function AvatarLightbox({ open, onClose }) {
   const { theme } = useTheme();
+  const { profile } = useContent();
   const name = `${profile.firstName} ${profile.lastName}`;
   const items = [
     {
