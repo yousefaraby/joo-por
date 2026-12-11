@@ -216,10 +216,10 @@ export default function Navbar() {
               </motion.ul>
 
               <div className="island-actions">
-                <ThemeToggle />
                 <a href="#contact" className="island-cta" onClick={() => setOpen(false)}>
                   Contact <FiArrowUpRight />
                 </a>
+                <ThemeToggle />
                 <motion.button
                   type="button"
                   className="island-icon close-desktop"
