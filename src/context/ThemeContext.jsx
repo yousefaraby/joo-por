@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { ThemeContext } from './useTheme';
 
 const getInitialTheme = () => {
-  if (typeof document === 'undefined') return 'dark';
-  // index.html applies the saved theme before paint; default is dark
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  if (typeof document === 'undefined') return 'light';
+  // index.html applies the saved theme before paint; default is light
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 };
 
 export const ThemeProvider = ({ children }) => {
