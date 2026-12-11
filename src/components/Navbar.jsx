@@ -183,7 +183,8 @@ export default function Navbar() {
                 animate="show"
                 variants={{ show: { transition: { staggerChildren: 0.04, delayChildren: 0.12 } } }}
               >
-                {navLinks.map((link) => {
+                {/* Contact has its own white button, so leave it out of the list */}
+                {navLinks.filter((l) => l.id !== 'contact').map((link) => {
                   const Icon = icons[link.id];
                   const isActive = active === link.id;
                   return (
