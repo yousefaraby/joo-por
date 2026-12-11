@@ -54,9 +54,8 @@ export default function Hero() {
   const blobX = useTransform(smx, (v) => v * 26);
   const blobY = useTransform(smy, (v) => v * 18);
 
-  // Content drifts up and fades as you scroll past the hero
+  // Content fades as you scroll past the hero (no drift, so the buttons never slide under the next section)
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const onPointerMove = (e) => {
@@ -74,7 +73,7 @@ export default function Hero() {
       <div className="hero-glow glow-left" aria-hidden="true" />
       <div className="hero-glow glow-right" aria-hidden="true" />
 
-      <motion.div className="hero-stage container" style={{ y: contentY, opacity: contentOpacity }}>
+      <motion.div className="hero-stage container" style={{ opacity: contentOpacity }}>
         <motion.a
           className="hero-badge"
           href={profile.whatsapp}
