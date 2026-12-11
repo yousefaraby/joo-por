@@ -1,6 +1,5 @@
 /* ============ Design tokens ============ */
-/* Base palettes are neutral; the accent (green by default, amber as an option) comes from
-   data-accent on <html>, so the same accent is used by both themes. */
+/* Neutral bases with one emerald accent shared by both themes. */
 :root,
 :root[data-theme='dark'] {
   --bg: #0e1014;
@@ -51,24 +50,6 @@
   --accent-2: #059669;
   --accent-ink: #ffffff;
   --accent-soft: #34d399;
-}
-
-/* Accent: amber */
-:root[data-accent='amber'],
-:root[data-accent='amber'][data-theme='dark'] {
-  --a: 245, 165, 36;
-  --accent: #f5a524;
-  --accent-2: #d97706;
-  --accent-ink: #241500;
-  --accent-soft: #fcd34d;
-}
-
-:root[data-accent='amber'][data-theme='light'] {
-  --a: 217, 119, 6;
-  --accent: #b45309;
-  --accent-2: #d97706;
-  --accent-ink: #ffffff;
-  --accent-soft: #f59e0b;
 }
 
 /* Everything below is derived from the accent, so both themes and both accents stay in sync. */

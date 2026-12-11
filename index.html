@@ -32,9 +32,6 @@
       try {
         var t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-        // Preview only: ?accent=amber shows the amber accent instead of green.
-        var a = new URLSearchParams(location.search).get('accent');
-        if (a === 'amber') document.documentElement.setAttribute('data-accent', a);
       } catch (e) {}
     </script>
     <title>Yousef Elaraby | Backend Developer</title>
