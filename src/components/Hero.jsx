@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
@@ -31,32 +30,6 @@ function AnimatedName({ text, className, delay = 0 }) {
           </motion.span>
         </span>
       ))}
-    </span>
-  );
-}
-
-function RotatingRole() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % profile.roles.length), 2800);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <span className="role-rotator">
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={index}
-          className="role-word"
-          initial={{ y: '100%', opacity: 0, filter: 'blur(8px)' }}
-          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: '-100%', opacity: 0, filter: 'blur(8px)' }}
-          transition={{ duration: 0.5, ease }}
-        >
-          {/* gradient lives on an inner span: Chrome won't paint background-clip:text under a filter */}
-          <span className="gradient-text">{profile.roles[index]}</span>
-        </motion.span>
-      </AnimatePresence>
     </span>
   );
 }
@@ -177,7 +150,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.9, ease }}
           >
-            {profile.role} — I build <RotatingRole />
+            {profile.role}
           </motion.p>
 
           <motion.p
@@ -244,20 +217,7 @@ export default function Hero() {
           transition={{ duration: 1.1, delay: 0.3, ease }}
         >
           <motion.div className="portrait-stage" style={{ rotateX: ringRotateX, rotateY: ringRotateY }}>
-            <motion.div
-              className="portrait-ring"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
-              aria-hidden="true"
-            />
-            <motion.div
-              className="portrait-orbit"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-              aria-hidden="true"
-            >
-              <span className="orbit-dot" />
-            </motion.div>
+            <div className="portrait-ring" aria-hidden="true" />
             <motion.div className="portrait-frame" style={{ x: portraitX, y: portraitY }}>
               <img src={portrait} alt="Yousef Elaraby" fetchPriority="high" width="960" height="1280" />
             </motion.div>

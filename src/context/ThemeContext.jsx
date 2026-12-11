@@ -14,7 +14,7 @@ export const ThemeProvider = ({ children }) => {
     document.documentElement.setAttribute('data-theme', theme);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#37353e' : '#eeeeee');
+      ?.setAttribute('content', theme === 'dark' ? '#0e1014' : '#f6f7f9');
     try {
       localStorage.setItem('theme', theme);
     } catch {
