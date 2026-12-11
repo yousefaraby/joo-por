@@ -220,7 +220,7 @@ export const ui = {
   },
   contact: {
     eyebrow: 'تواصل',
-    title: 'لنبنِ شيئًا معًا',
+    title: 'لنتواصل معًا',
     highlight: 'معًا',
     subtitle: 'أرسل رسالة بشأن مشروع أو فرصة عمل في تطوير الواجهات الخلفية.',
     linkedin: 'لينكدإن',
