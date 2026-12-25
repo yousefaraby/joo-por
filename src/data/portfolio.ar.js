@@ -299,6 +299,7 @@ export const ui = {
     subtitle: 'فعاليات شاركت في تنظيمها وأشخاص درّبتهم.',
     linkedinPost: 'منشور لينكدإن',
     kinds: { work: 'عمل', volunteer: 'تطوّع' },
+    latest: 'الأحدث',
     groups: { work: 'العمل مدرّبًا', volunteer: 'التطوّع' },
     viewPhoto: (title) => `عرض الصورة: ${title}`,
   },

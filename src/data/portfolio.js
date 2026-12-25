@@ -158,7 +158,8 @@ export const certifications = [
 ];
 
 // Community events and teaching. kind: 'volunteer' or 'work' decides which group a card goes in;
-// to add one, append it here (and its Arabic text in the same position in portfolio.ar.js). Photos open in the full-screen viewer; the first one is the cover.
+// when: 'YYYY-MM' orders the cards (newest first) and puts the Latest mark on the newest one.
+// To add one, append it here (and its Arabic text in the same position in portfolio.ar.js). Photos open in the full-screen viewer; the first one is the cover.
 export const events = [
   {
     kind: 'volunteer',
@@ -166,6 +167,7 @@ export const events = [
     role: 'Organizer',
     host: 'Google Developer Groups Cairo',
     date: 'December 2026',
+    when: '2026-12',
     description: 'I volunteered on the team that organized DevFest Cairo with Google Developer Groups Cairo. It was my first time helping run an event like this, and the next goal is to be on that stage as a speaker.',
     points: [
       'Worked alongside the GDG Cairo organizing team.',
@@ -184,6 +186,7 @@ export const events = [
     role: 'AI trainer',
     host: 'STEM Zone · Giza Systems Foundation',
     date: 'July 2026',
+    when: '2026-07',
     description: 'With the STEM Zone team, I taught educators who support rural schools in Fayoum and Sohag how to use AI in their daily work.',
     points: [
       'Hands-on with ChatGPT, Gemini, Claude, Gamma, and Canva.',
@@ -204,6 +207,7 @@ export const events = [
     role: 'Python instructor',
     host: 'Minders',
     date: 'Summer 2025',
+    when: '2025-08',
     description: 'I volunteered as a Python instructor with Minders, teaching students through to the last session and the certificate ceremony.',
     points: [
       'Taught Python to students in a multi-session workshop.',
@@ -374,6 +378,7 @@ export const ui = {
     subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
     kinds: { work: 'Work', volunteer: 'Volunteering' },
+    latest: 'Latest',
     groups: { work: 'Work as an instructor', volunteer: 'Volunteering' },
     viewPhoto: (title) => `View photo: ${title}`,
   },

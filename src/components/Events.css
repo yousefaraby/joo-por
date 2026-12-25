@@ -118,6 +118,50 @@
   padding: clamp(26px, 4vw, 44px);
 }
 
+.event-card.is-latest {
+  border-color: color-mix(in srgb, var(--kind) 45%, transparent);
+}
+
+.event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-latest {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--kind-solid);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.event-latest::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: event-latest 1.8s ease-in-out infinite;
+}
+
+@keyframes event-latest {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-latest::before {
+    animation: none;
+  }
+}
+
 .event-role {
   padding: 5px 13px;
   border-radius: 999px;

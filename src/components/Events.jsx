@@ -8,7 +8,7 @@ import './Events.css';
 
 const kindIcons = { work: FiBriefcase, volunteer: FiHeart };
 
-function EventCard({ event, wide }) {
+function EventCard({ event, wide, latest }) {
   const t = useContent().ui.events;
   const [viewing, setViewing] = useState(null);
   const KindIcon = kindIcons[event.kind];
@@ -17,7 +17,7 @@ function EventCard({ event, wide }) {
   const gallery = event.photos.map((p) => ({ ...p, issuer: event.host, label: p.alt }));
 
   return (
-    <article className={`event-card card${wide ? ' is-wide' : ''}`}>
+    <article className={`event-card card${wide ? ' is-wide' : ''}${latest ? ' is-latest' : ''}`}>
       <button type="button" className={`event-cover${cover.framed ? ' is-framed' : ''}`} onClick={() => setViewing(0)} aria-label={t.viewPhoto(cover.title)}>
         <img src={cover.image} alt={cover.alt} width={cover.width} height={cover.height} style={{ objectPosition: wide ? cover.focusWide : cover.focus }} loading="lazy" decoding="async" />
         <span className="event-kind">
@@ -26,7 +26,10 @@ function EventCard({ event, wide }) {
       </button>
 
       <div className="event-body">
-        <span className="event-role">{event.role}</span>
+        <p className="event-tags">
+          <span className="event-role">{event.role}</span>
+          {latest && <span className="event-latest">{t.latest}</span>}
+        </p>
         <h4 className="event-title">{event.title}</h4>
         <p className="event-meta">
           <span><FiUsers aria-hidden="true" /> {event.host}</span>
@@ -81,15 +84,18 @@ function EventCard({ event, wide }) {
 export default function Events() {
   const { events, ui } = useContent();
   const t = ui.events;
+  // newest first everywhere: the cards in a group, and the group that holds the newest card
+  const sorted = [...events].sort((a, b) => b.when.localeCompare(a.when));
+  const kinds = [...new Set(sorted.map((e) => e.kind))];
   return (
     <section id="events" className="section events">
       <div className="container">
         <SectionHeading index="05" eyebrow={t.eyebrow} title={t.title} highlight={t.highlight} subtitle={t.subtitle} />
         <div className="events-groups">
-          {['volunteer', 'work'].map((kind) => {
-            const list = events.filter((e) => e.kind === kind);
+          {kinds.map((kind) => {
+            const list = sorted.filter((e) => e.kind === kind);
             const Icon = kindIcons[kind];
-            return list.length > 0 && (
+            return (
               <div key={kind} className={`events-group is-${kind}`}>
                 <h3 className="events-group-title">
                   <span aria-hidden="true"><Icon /></span> {t.groups[kind]}
@@ -100,7 +106,7 @@ export default function Events() {
                     const wide = i === 0 && list.length % 2 === 1;
                     return (
                       <Reveal key={e.url} delay={(i % 2) * 0.1} className={`event-wrap${wide ? ' is-wide' : ''}`}>
-                        <EventCard event={e} wide={wide} />
+                        <EventCard event={e} wide={wide} latest={e === sorted[0]} />
                       </Reveal>
                     );
                   })}
