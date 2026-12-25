@@ -4,6 +4,11 @@
   gap: 18px;
 }
 
+/* one card open: the others keep their own height instead of stretching */
+.certs-grid:has(details[open]) {
+  align-items: start;
+}
+
 .cert-card {
   display: grid;
   height: 100%;
