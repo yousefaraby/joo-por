@@ -273,7 +273,7 @@ export const projects = [
   },
   {
     title: 'Al Abed Digital Lock: Smart Lock Store',
-    role: 'Frontend developer with Tricore Web Solutions: React build and production deployment.',
+    role: 'A Tricore Web Solutions team project, built with React.',
     description: 'The website of Egypt’s authorized Goodum smart lock distributor, covering home locks, hotel access systems, and safes, with quote requests going straight to sales.',
     highlights: [
       'Multi-category product catalog for residential locks, hotel RFID systems, and commercial safes.',
