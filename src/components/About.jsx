@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { LuGraduationCap } from 'react-icons/lu';
 import portrait from '../assets/yousef-about.webp';
 import { useContent } from '../context/useLang';
 import SectionHeading from './motion/SectionHeading';
@@ -41,6 +42,18 @@ export default function About() {
                 <p className="about-text">{text}</p>
               </Reveal>
             ))}
+            <Reveal delay={0.15} className="about-edu card">
+              <span className="about-edu-icon" aria-hidden="true"><LuGraduationCap /></span>
+              <div>
+                <p className="about-edu-label">{t.education.label}</p>
+                <h3>{t.education.degree}</h3>
+                <p>{t.education.school}</p>
+              </div>
+              <p className="about-edu-when">
+                <strong>{t.education.period}</strong>
+                <span>{t.education.status}</span>
+              </p>
+            </Reveal>
             <div className="about-highlights">
               {featuredStack.map(({ icon: Icon, name, color, desc }, index) => (
                 <Reveal key={name} delay={0.15 + index * 0.1} className="about-highlight card">
