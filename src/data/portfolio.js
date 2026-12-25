@@ -145,16 +145,6 @@ export const certifications = [
     skills: ['Startup Development', 'Product Design', 'User Flows', 'Frontend Development'],
     project: { name: 'PharmaFy', url: 'https://lnkd.in/daYKgbyU' },
   },
-  {
-    title: 'Instructor — Programming Fundamentals and Problem Solving Using Python',
-    issuer: 'DSC Akhbar El-youm Academy',
-    role: 'Certificate of Achievement',
-    icon: SiPython,
-    color: '#17196b',
-    image: '/certs/dsc-python-instructor.webp',
-    description: 'DSC Akhbar El-youm Academy recognized my work as a Python instructor. I guided students through their first steps in programming and helped them apply Python fundamentals to solve problems.',
-    skills: ['Python', 'Programming Fundamentals', 'Problem Solving', 'Teaching', 'Mentorship'],
-  },
 ];
 
 // Community events and teaching. kind: 'volunteer' or 'work' decides which group a card goes in;
