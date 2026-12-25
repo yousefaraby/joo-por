@@ -121,12 +121,34 @@ export const certifications = [
   },
 ];
 
+// Community events. Photos open in the full-screen viewer; the first one is the cover.
+export const events = [
+  {
+    title: 'DevFest Cairo 2026',
+    role: 'Organizer',
+    host: 'Google Developer Groups Cairo',
+    date: 'December 2026',
+    description: 'I was part of the team that organized DevFest Cairo with Google Developer Groups Cairo. It was my first time helping run an event like this, and the next goal is to be on that stage as a speaker.',
+    points: [
+      'Worked alongside the GDG Cairo organizing team.',
+      'Met and talked with people from across the tech community.',
+      'Received a GDG Cairo award for my work on the organizing team.',
+    ],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7540448857080492032/',
+    photos: [
+      { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage' },
+      { image: '/events/devfest-award.webp', width: 727, height: 974, title: 'Organizing team award', alt: 'Award from Google Developer Groups Cairo thanking Yousef Abdallah for helping organize DevFest Cairo 2026' },
+    ],
+  },
+];
+
 export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'events', label: 'Events' },
   ...(certifications.length ? [{ id: 'certifications', label: 'Certs' }] : []),
   { id: 'contact', label: 'Contact' },
 ];
@@ -264,6 +286,14 @@ export const ui = {
     videoAria: (title) => `${title}: video walkthrough`,
     launchPost: (title) => `${title} launch post on LinkedIn`,
   },
+  events: {
+    eyebrow: 'Community',
+    title: 'Beyond the code',
+    highlight: 'code',
+    subtitle: 'Tech events I’ve helped bring to life.',
+    linkedinPost: 'LinkedIn post',
+    viewPhoto: (title) => `View photo: ${title}`,
+  },
   certs: {
     eyebrow: 'Certifications',
     title: 'Always learning',
@@ -324,9 +354,9 @@ export const ui = {
     openTab: 'Open image in a new tab',
     close: 'Close',
     closeTitle: 'Close (Esc)',
-    prev: 'Previous certificate',
+    prev: 'Previous image',
     prevTitle: 'Previous (←)',
-    next: 'Next certificate',
+    next: 'Next image',
     nextTitle: 'Next (→)',
     hintZoomed: 'Drag to look around · click to zoom out',
     hintMany: 'Click to zoom · ← → or swipe to switch · Esc to close',

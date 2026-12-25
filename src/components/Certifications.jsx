@@ -141,7 +141,7 @@ export default function Certifications() {
     <section id="certifications" className="section certs">
       <div className="container">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow={t.eyebrow}
           title={t.title}
           highlight={t.highlight}

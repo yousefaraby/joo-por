@@ -97,12 +97,35 @@ const certsAr = [
 ];
 export const certifications = en.certifications.map((c, i) => ({ ...c, ...certsAr[i] }));
 
+const eventsAr = [
+  {
+    role: 'منظِّم',
+    date: 'ديسمبر 2026',
+    description: 'كنت ضمن الفريق الذي نظّم DevFest Cairo مع Google Developer Groups Cairo. كانت أول مرة أشارك فيها في تنظيم فعالية كهذه، وهدفي القادم أن أقف على ذلك المسرح متحدثًا.',
+    points: [
+      'العمل جنبًا إلى جنب مع فريق تنظيم GDG Cairo.',
+      'لقاء أشخاص من مختلف أنحاء المجتمع التقني والتحدث معهم.',
+      'الحصول على درع تكريم من GDG Cairo تقديرًا لعملي ضمن فريق التنظيم.',
+    ],
+    photos: [
+      { title: 'DevFest Cairo 2026', alt: 'يوسف أمام مسرح DevFest Cairo 2026' },
+      { title: 'درع فريق التنظيم', alt: 'درع من Google Developer Groups Cairo لشكر يوسف على المشاركة في تنظيم DevFest Cairo 2026' },
+    ],
+  },
+];
+export const events = en.events.map((e, i) => ({
+  ...e,
+  ...eventsAr[i],
+  photos: e.photos.map((p, j) => ({ ...p, ...eventsAr[i]?.photos[j] })),
+}));
+
 const navAr = {
   home: 'الرئيسية',
   about: 'نبذة عني',
   experience: 'الخبرات',
   skills: 'المهارات',
   projects: 'المشاريع',
+  events: 'الفعاليات',
   certifications: 'الشهادات',
   contact: 'تواصل',
 };
@@ -203,6 +226,14 @@ export const ui = {
     videoAria: (title) => `${title}: جولة بالفيديو`,
     launchPost: (title) => `منشور إطلاق ${title} على لينكدإن`,
   },
+  events: {
+    eyebrow: 'المجتمع التقني',
+    title: 'ما وراء الكود',
+    highlight: 'الكود',
+    subtitle: 'فعاليات تقنية شاركت في تنظيمها.',
+    linkedinPost: 'منشور لينكدإن',
+    viewPhoto: (title) => `عرض الصورة: ${title}`,
+  },
   certs: {
     eyebrow: 'الشهادات',
     title: 'تعلّم مستمر',
@@ -263,9 +294,9 @@ export const ui = {
     openTab: 'فتح الصورة في علامة تبويب جديدة',
     close: 'إغلاق',
     closeTitle: 'إغلاق (Esc)',
-    prev: 'الشهادة السابقة',
+    prev: 'الصورة السابقة',
     prevTitle: 'السابق',
-    next: 'الشهادة التالية',
+    next: 'الصورة التالية',
     nextTitle: 'التالي',
     hintZoomed: 'اسحب للتنقل · انقر للتصغير',
     hintMany: 'انقر للتكبير · استخدم الأسهم أو اسحب للتبديل · Esc للإغلاق',

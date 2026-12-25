@@ -9,7 +9,7 @@ import './MobileTabBar.css';
 
 const ids = baseLinks.map((l) => l.id);
 // Sections without their own tab light up the tab they belong with
-const tabFor = { home: 'home', about: 'about', experience: 'about', skills: 'about', projects: 'projects', certifications: 'projects', contact: 'contact' };
+const tabFor = { home: 'home', about: 'about', experience: 'about', skills: 'about', projects: 'projects', events: 'projects', certifications: 'projects', contact: 'contact' };
 
 const spring = { type: 'spring', stiffness: 380, damping: 34 };
 const fade = { initial: { opacity: 0, filter: 'blur(4px)' }, animate: { opacity: 1, filter: 'blur(0px)' }, exit: { opacity: 0, filter: 'blur(4px)' }, transition: { duration: 0.18 } };
