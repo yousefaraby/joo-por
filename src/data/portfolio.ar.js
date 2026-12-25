@@ -214,7 +214,11 @@ const projectsAr = [
   },
   {
     title: 'PICS Egypt: كتالوج المنتجات الصناعية',
-    role: 'الواجهة الأمامية بالتعاون مع مطوّر زميل: الواجهة والحركة وتحسين الظهور في محركات البحث والنشر.',
+    team: [
+      { name: 'Ahmed Esmat', role: 'تصميم UI/UX', url: 'https://www.linkedin.com/in/ahmedesmat8/' },
+      { name: 'Zak Khattab', role: 'الواجهة الأمامية', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
+    role: 'مطوّر الواجهة الأمامية ضمن فريق من ثلاثة: بناء الواجهة والحركة وتحسين الظهور في محركات البحث والنشر.',
     description: 'تحويل كتالوج المنتجات الصناعية لشركة PICS Egypt إلى موقع تفاعلي، بمقدمة ثلاثية الأبعاد مخصّصة وتحميل سريع على الهاتف.',
     highlights: [
       'كتالوج تفاعلي وشرائح عرض مخصّصة وانتقالات بين الصفحات مبنية بـ React و Framer Motion.',
@@ -258,6 +262,7 @@ export const ui = {
     title: 'مشاريع مختارة',
     highlight: 'مختارة',
     subtitle: 'مشاريع حقيقية لعملاء، تعمل فعليًا الآن.',
+    team: 'بالتعاون مع',
     liveDemo: 'زيارة الموقع',
     code: 'الكود',
     linkedinPost: 'منشور لينكدإن',

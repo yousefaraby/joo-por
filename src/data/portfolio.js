@@ -270,7 +270,11 @@ export const projects = [
   },
   {
     title: 'PICS Egypt: Industrial Product Catalog',
-    role: 'Frontend, built together with a fellow developer: UI, animation, SEO, and deployment.',
+    role: 'Frontend developer in a team of three: interface build, animation, SEO, and deployment.',
+    team: [
+      { name: 'Ahmed Esmat', role: 'UI/UX', url: 'https://www.linkedin.com/in/ahmedesmat8/' },
+      { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
     description: 'PICS Egypt’s industrial product catalog turned into an interactive website, with a custom 3D intro and fast loading on mobile.',
     highlights: [
       'Interactive catalog, custom sliders, and page transitions built with React and Framer Motion.',
@@ -322,6 +326,7 @@ export const ui = {
     title: 'Featured projects',
     highlight: 'projects',
     subtitle: 'Real client projects, live in production.',
+    team: 'Built with',
     liveDemo: 'Live demo',
     code: 'Code',
     linkedinPost: 'LinkedIn post',
