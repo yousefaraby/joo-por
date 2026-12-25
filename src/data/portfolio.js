@@ -75,6 +75,16 @@ export const experience = [
   },
   {
     kind: 'volunteer',
+    role: 'Event Organizer, DevFest Cairo',
+    org: 'Google Developer Groups Cairo',
+    place: 'Cairo, Egypt',
+    period: 'December 2026',
+    points: [
+      'Helped organize DevFest Cairo 2026 as part of the GDG Cairo team.',
+    ],
+  },
+  {
+    kind: 'volunteer',
     role: 'Python Instructor',
     org: 'Minders',
     place: 'Egypt',
@@ -147,14 +157,18 @@ export const certifications = [
   },
 ];
 
-// Community events and teaching. The first card is full width. Photos open in the full-screen viewer; the first one is the cover.
+// Community events and teaching. kind: 'volunteer' or 'work' decides which group a card goes in;
+// when: 'YYYY-MM' orders the cards (newest first) and puts the Recent mark on the newest one, for its first 6 months.
+// To add one, append it here (and its Arabic text in the same position in portfolio.ar.js). Photos open in the full-screen viewer; the first one is the cover.
 export const events = [
   {
+    kind: 'volunteer',
     title: 'DevFest Cairo 2026',
     role: 'Organizer',
     host: 'Google Developer Groups Cairo',
     date: 'December 2026',
-    description: 'I was part of the team that organized DevFest Cairo with Google Developer Groups Cairo. It was my first time helping run an event like this, and the next goal is to be on that stage as a speaker.',
+    when: '2026-12',
+    description: 'I volunteered on the team that organized DevFest Cairo with Google Developer Groups Cairo. It was my first time helping run an event like this, and the next goal is to be on that stage as a speaker.',
     points: [
       'Worked alongside the GDG Cairo organizing team.',
       'Met and talked with people from across the tech community.',
@@ -162,7 +176,7 @@ export const events = [
     ],
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7540448857080492032/',
     photos: [
-      { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage' },
+      { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage', focus: '50% 74%', focusWide: '8% 50%' },
       { image: '/events/devfest-award.webp', width: 727, height: 974, title: 'Organizing team award', alt: 'Award from Google Developer Groups Cairo thanking Yousef Abdallah for helping organize DevFest Cairo 2026' },
     ],
   },
@@ -172,6 +186,7 @@ export const events = [
     role: 'AI trainer',
     host: 'STEM Zone · Giza Systems Foundation',
     date: 'July 2026',
+    when: '2026-07',
     description: 'With the STEM Zone team, I taught educators who support rural schools in Fayoum and Sohag how to use AI in their daily work.',
     points: [
       'Hands-on with ChatGPT, Gemini, Claude, Gamma, and Canva.',
@@ -183,7 +198,7 @@ export const events = [
     ],
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7481742758462881792/',
     photos: [
-      { image: '/events/stemzone-session.webp', width: 1434, height: 836, title: 'Live AI session', alt: 'Yousef presenting an online session in Arabic about artificial intelligence in education' },
+      { image: '/events/stemzone-session.webp', width: 1434, height: 836, title: 'Live AI session', alt: 'Yousef presenting an online session in Arabic about artificial intelligence in education', framed: true },
     ],
   },
   {
@@ -192,6 +207,7 @@ export const events = [
     role: 'Python instructor',
     host: 'Minders',
     date: 'Summer 2025',
+    when: '2025-08',
     description: 'I volunteered as a Python instructor with Minders, teaching students through to the last session and the certificate ceremony.',
     points: [
       'Taught Python to students in a multi-session workshop.',
@@ -273,9 +289,13 @@ export const projects = [
   },
   {
     title: 'Al Abed Digital Lock: Smart Lock Store',
-    role: 'A Tricore Web Solutions team project, built with React.',
+    role: 'Frontend developer alongside Zak Khattab, with Tricore Web Solutions.',
+    team: [
+      { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
     description: 'The website of Egypt’s authorized Goodum smart lock distributor, covering home locks, hotel access systems, and safes, with quote requests going straight to sales.',
     highlights: [
+      'Gathered the project details from the business owner and defined the requirements together with Zak.',
       'Multi-category product catalog for residential locks, hotel RFID systems, and commercial safes.',
       'Quote requests over WhatsApp and email that reach the sales team directly.',
       'Responsive layouts and optimized assets, deployed and running in production.',
@@ -291,13 +311,14 @@ export const projects = [
   },
   {
     title: 'PICS Egypt: Industrial Product Catalog',
-    role: 'Frontend developer in a team of three: interface build, animation, SEO, and deployment.',
+    role: 'Frontend developer alongside Zak Khattab, in a team of three.',
     team: [
       { name: 'Ahmed Esmat', role: 'UI/UX', url: 'https://www.linkedin.com/in/ahmedesmat8/' },
       { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
     ],
     description: 'PICS Egypt’s industrial product catalog turned into an interactive website, with a custom 3D intro and fast loading on mobile.',
     highlights: [
+      'Gathered the project details from the business owner and defined the requirements together with Zak.',
       'Interactive catalog, custom sliders, and page transitions built with React and Framer Motion.',
       'A custom 3D CSS animation for the opening experience.',
       'Search indexing, Open Graph tags, and structured data so products show up well in search and when shared.',
@@ -362,6 +383,8 @@ export const ui = {
     subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
     kinds: { work: 'Work', volunteer: 'Volunteering' },
+    recent: 'Recent',
+    groups: { work: 'Work as an instructor', volunteer: 'Volunteering' },
     viewPhoto: (title) => `View photo: ${title}`,
   },
   certs: {

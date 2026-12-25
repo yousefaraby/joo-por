@@ -38,9 +38,8 @@ export default function Experience() {
                       </div>
                       <h4 className="xp-role">{job.role}</h4>
                       <p className="xp-org">
-                        <FiBriefcase aria-hidden="true" /> {job.org}
-                        <span className="xp-sep" aria-hidden="true">·</span>
-                        <FiMapPin aria-hidden="true" /> {job.place}
+                        <span><FiBriefcase aria-hidden="true" /> {job.org}</span>
+                        <span><FiMapPin aria-hidden="true" /> {job.place}</span>
                       </p>
                       <ul className="xp-points">
                         {job.points.map((p) => <li key={p}>{p}</li>)}

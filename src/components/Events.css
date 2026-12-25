@@ -1,3 +1,47 @@
+/* Two groups, one colour each: volunteering is rose, work is the site's green */
+.events-groups {
+  display: grid;
+  gap: 64px;
+}
+
+.events-group {
+  --kind: var(--accent);
+  --kind-solid: #047857;
+  min-width: 0;
+}
+
+.events-group.is-volunteer {
+  --kind: var(--volunteer);
+  --kind-solid: #be123c;
+}
+
+.events-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 1.35rem;
+}
+
+.events-group-title span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--kind) 14%, transparent);
+  color: var(--kind);
+  font-size: 1.15rem;
+}
+
+.events-group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--kind) 35%, transparent);
+}
+
 .events-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -8,7 +52,7 @@
   min-width: 0;
 }
 
-.event-wrap.is-featured {
+.event-wrap.is-wide {
   grid-column: 1 / -1;
 }
 
@@ -25,7 +69,7 @@
   box-shadow: var(--shadow);
 }
 
-.event-card.is-featured {
+.event-card.is-wide {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
 }
@@ -47,13 +91,9 @@
   transition: transform 0.7s var(--ease);
 }
 
-.is-featured .event-cover {
+.is-wide .event-cover {
   aspect-ratio: auto;
   min-height: 100%;
-}
-
-.is-featured .event-cover img {
-  object-position: 8% center;
 }
 
 .event-cover:hover img,
@@ -74,15 +114,78 @@
   padding: 26px;
 }
 
-.is-featured .event-body {
+.is-wide .event-body {
   padding: clamp(26px, 4vw, 44px);
+}
+
+/* the newest card is tinted and ringed in its group's colour; older ones stay plain */
+.event-card.is-recent {
+  border-color: var(--kind);
+  background: linear-gradient(to top, color-mix(in srgb, var(--kind) 9%, transparent), transparent 70%), var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kind) 16%, transparent), 0 24px 50px -30px var(--kind);
+}
+
+.event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-3) 14%, transparent);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.is-recent .event-when {
+  background: var(--kind-solid);
+  color: #fff;
+}
+
+.event-when strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+
+.event-when strong::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: event-recent 1.8s ease-in-out infinite;
+}
+
+.event-when strong::after {
+  content: '·';
+}
+
+@keyframes event-recent {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-when strong::before {
+    animation: none;
+  }
 }
 
 .event-role {
   padding: 5px 13px;
   border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--kind) 13%, transparent);
+  color: var(--kind);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -91,7 +194,7 @@
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
 }
 
-.is-featured .event-title {
+.is-wide .event-title {
   font-size: clamp(1.5rem, 3vw, 2.1rem);
 }
 
@@ -136,8 +239,8 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--kind) 13%, transparent);
+  color: var(--kind);
 }
 
 .event-foot {
@@ -198,19 +301,11 @@
   gap: 7px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: #0e1014;
+  background: var(--kind-solid);
   color: #fff;
   font-size: 0.8rem;
   font-weight: 600;
   box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
-}
-
-.event-kind.is-work {
-  background: #047857;
-}
-
-.event-kind.is-volunteer {
-  background: #be123c;
 }
 
 .event-stats,
@@ -275,20 +370,43 @@
   text-align: start;
 }
 
+/* screenshots (not photos) show whole, on a tinted panel, instead of being cropped */
+@media (min-width: 861px) {
+  .is-wide .event-cover.is-framed {
+    display: grid;
+    align-items: center;
+    padding: clamp(20px, 3vw, 36px);
+    background:
+      radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--kind) 40%, transparent), transparent 60%),
+      radial-gradient(120% 120% at 100% 100%, color-mix(in srgb, var(--kind) 30%, transparent), transparent 60%),
+      var(--bg-elev);
+  }
+
+  .is-wide .event-cover.is-framed img {
+    position: static;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
+  }
+}
+
 @media (max-width: 860px) {
+  .events-groups {
+    gap: 48px;
+  }
   .events-list,
-  .event-card.is-featured {
+  .event-card.is-wide {
     grid-template-columns: 1fr;
   }
-  .is-featured .event-cover {
+  .is-wide .event-cover {
     min-height: 0;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
   }
 }
 
 @media (max-width: 480px) {
   .event-body,
-  .is-featured .event-body {
+  .is-wide .event-body {
     padding: 22px 20px;
   }
 }
