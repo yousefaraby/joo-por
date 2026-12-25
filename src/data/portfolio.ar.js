@@ -31,7 +31,7 @@ export const socials = en.socials.map((s, i) => ({
 
 const experienceAr = [
   {
-    role: 'شريك مؤسس ومطوّر Backend',
+    role: 'مطوّر Backend',
     org: 'Tricore Web Solutions',
     place: 'القاهرة، مصر (عن بُعد)',
     period: 'يونيو 2026 – حتى الآن',
@@ -62,10 +62,20 @@ const experienceAr = [
     ],
   },
   {
-    role: 'مدرّب برمجة Python',
-    org: 'أكاديمية أخبار اليوم · الأنشطة الطلابية',
+    role: 'مدرّب Python',
+    org: 'Minders',
     place: 'مصر',
-    period: 'تطوّعي',
+    period: 'صيف 2025',
+    points: [
+      'تدريس Python للطلاب في ورشة من عدة جلسات.',
+      'المشاركة في حفل تسلّم الطلاب لشهاداتهم.',
+    ],
+  },
+  {
+    role: 'مدرّب برمجة Python',
+    org: 'أكاديمية أخبار اليوم',
+    place: 'مصر',
+    period: 'الأنشطة الطلابية',
     points: [
       'تدريس أساسيات البرمجة ولغة Python لمجموعة كبيرة من الطلاب، ومتابعتهم في تصحيح أخطاء برامجهم الأولى.',
     ],
@@ -128,9 +138,12 @@ const eventsAr = [
     date: 'يوليو 2026',
     description: 'مع فريق STEM Zone، درّبت ميسّرات يدعمن المدارس الريفية في الفيوم وسوهاج على استخدام الذكاء الاصطناعي في عملهن اليومي.',
     points: [
-      'تدريب 120 ميسّرة على مدار البرنامج.',
       'تطبيق عملي على ChatGPT و Gemini و Claude و Gamma و Canva.',
       'أنهت كل ميسّرة البرنامج بحقيبة تعليمية متكاملة أعدّتها بالذكاء الاصطناعي لدرس كان تحضيره صعبًا عليها.',
+    ],
+    stats: [
+      { value: '120', label: 'ميسّرة تدرّبت في البرنامج' },
+      { value: '2', label: 'محافظتان: الفيوم وسوهاج' },
     ],
     photos: [
       { title: 'جلسة تدريب مباشرة', alt: 'يوسف يقدّم جلسة عبر الإنترنت عن الذكاء الاصطناعي في التعليم' },
@@ -138,7 +151,7 @@ const eventsAr = [
   },
   {
     title: 'ورشة Python مع Minders',
-    role: 'مدرّب متطوّع',
+    role: 'مدرّب Python',
     date: 'صيف 2025',
     description: 'تطوّعت مدرّبًا للغة Python مع Minders، ورافقت الطلاب حتى الجلسة الأخيرة وحفل تسليم الشهادات.',
     points: [
@@ -245,11 +258,11 @@ export const ui = {
     leadStart: 'أنا يوسف، طالب علوم حاسب و',
     leadHighlight: 'مطوّر واجهات خلفية أبني أنظمة ويب لعملاء حقيقيين.',
     paragraphs: [
-      'أنا شريك مؤسس ومطوّر Backend في Tricore Web Solutions، حيث بنيت الواجهة الخلفية الكاملة لموقع الزخرف بـ Node.js و Express، وأبني واجهات React حين يحتاج المشروع إلى ذلك. وتدرّبت أيضًا مطوّرًا لـ Odoo في شركة Integration Technology، حيث بنيت وحدات مخصّصة وسير عمل للشركات باستخدام Python و PostgreSQL.',
+      'أعمل مطوّر Backend في Tricore Web Solutions، حيث بنيت الواجهة الخلفية الكاملة لموقع الزخرف بـ Node.js و Express، وأبني واجهات React حين يحتاج المشروع إلى ذلك. وتدرّبت أيضًا مطوّرًا لـ Odoo في شركة Integration Technology، حيث بنيت وحدات مخصّصة وسير عمل للشركات باستخدام Python و PostgreSQL.',
       'أدرس علوم الحاسب في أكاديمية أخبار اليوم، وقد درّست فيها أساسيات Python لزملائي الطلاب. وإلى جانب ذلك أتممت برنامج الذكاء الاصطناعي التوليدي من NVIDIA DLI في ITI، وأستخدم n8n لأتمتة المهام اليومية.',
     ],
   },
-  experience: { eyebrow: 'الخبرات', title: 'أين عملت', highlight: 'عملت', current: 'حاليًا' },
+  experience: { eyebrow: 'الخبرات', title: 'العمل والتطوّع', highlight: 'والتطوّع', current: 'حاليًا', work: 'العمل', volunteer: 'التطوّع' },
   skills: {
     eyebrow: 'التركيز التقني',
     title: 'أدواتي التقنية',
@@ -276,6 +289,7 @@ export const ui = {
     highlight: 'الكود',
     subtitle: 'فعاليات شاركت في تنظيمها وأشخاص درّبتهم.',
     linkedinPost: 'منشور لينكدإن',
+    kinds: { work: 'عمل', volunteer: 'تطوّع' },
     viewPhoto: (title) => `عرض الصورة: ${title}`,
   },
   certs: {

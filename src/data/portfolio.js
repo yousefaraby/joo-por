@@ -36,9 +36,11 @@ export const socials = [
   { label: 'Email', href: profile.mailto, icon: FiMail },
 ];
 
+// kind: 'work' or 'volunteer' decides which column an entry goes in
 export const experience = [
   {
-    role: 'Co-Founder & Backend Developer',
+    kind: 'work',
+    role: 'Backend Developer',
     org: 'Tricore Web Solutions',
     place: 'Cairo, Egypt (remote)',
     period: 'Jun 2026 – Present',
@@ -49,6 +51,7 @@ export const experience = [
     ],
   },
   {
+    kind: 'work',
     role: 'Odoo Developer',
     org: 'Integration Technology',
     place: 'Internship, remote',
@@ -60,6 +63,7 @@ export const experience = [
     ],
   },
   {
+    kind: 'work',
     role: 'AI Trainer for Teachers',
     org: 'STEM Zone',
     place: 'Egypt',
@@ -70,10 +74,22 @@ export const experience = [
     ],
   },
   {
-    role: 'Python Programming Instructor',
-    org: 'Akhbar El Youm Academy · Student Activities',
+    kind: 'volunteer',
+    role: 'Python Instructor',
+    org: 'Minders',
     place: 'Egypt',
-    period: 'Volunteer',
+    period: 'Summer 2025',
+    points: [
+      'Taught Python to students in a multi-session workshop.',
+      'Joined the ceremony where students received their certificates.',
+    ],
+  },
+  {
+    kind: 'volunteer',
+    role: 'Python Programming Instructor',
+    org: 'Akhbar El Youm Academy',
+    place: 'Egypt',
+    period: 'Student activities',
     points: [
       'Taught programming fundamentals and Python to a large group of students, and mentored them through debugging their first programs.',
     ],
@@ -152,14 +168,18 @@ export const events = [
   },
   {
     title: 'AI training for rural school teachers',
+    kind: 'work',
     role: 'AI trainer',
     host: 'STEM Zone · Giza Systems Foundation',
     date: 'July 2026',
     description: 'With the STEM Zone team, I taught educators who support rural schools in Fayoum and Sohag how to use AI in their daily work.',
     points: [
-      '120 educators trained across the program.',
       'Hands-on with ChatGPT, Gemini, Claude, Gamma, and Canva.',
       'Each one finished with a complete AI-assisted teaching kit for a lesson they found hard to prepare.',
+    ],
+    stats: [
+      { value: '120', label: 'educators trained' },
+      { value: '2', label: 'governorates: Fayoum and Sohag' },
     ],
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7481742758462881792/',
     photos: [
@@ -168,7 +188,8 @@ export const events = [
   },
   {
     title: 'Python workshop with Minders',
-    role: 'Volunteer instructor',
+    kind: 'volunteer',
+    role: 'Python instructor',
     host: 'Minders',
     date: 'Summer 2025',
     description: 'I volunteered as a Python instructor with Minders, teaching students through to the last session and the certificate ceremony.',
@@ -179,8 +200,8 @@ export const events = [
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7367311933877792770/',
     photos: [
       { image: '/events/minders-class.webp', width: 1265, height: 948, title: 'Last session', alt: 'Yousef taking a selfie with the students at the last Python workshop session', focus: '50% 62%' },
-      { image: '/events/minders-certificates.webp', width: 770, height: 974, title: 'Certificates', alt: 'Yousef standing with Minders students holding their certificates' },
-      { image: '/events/minders-speaking.webp', width: 751, height: 974, title: 'Ceremony', alt: 'Yousef speaking at the Minders certificate ceremony' },
+      { image: '/events/minders-certificates.webp', width: 770, height: 974, title: 'Certificates', alt: 'Yousef standing with Minders students holding their certificates', focus: '50% 62%' },
+      { image: '/events/minders-speaking.webp', width: 751, height: 974, title: 'Ceremony', alt: 'Yousef speaking at the Minders certificate ceremony', focus: '50% 48%' },
     ],
   },
 ];
@@ -309,11 +330,11 @@ export const ui = {
     leadStart: 'I’m Yousef, a Computer Science student and ',
     leadHighlight: 'backend developer who builds web systems for real clients.',
     paragraphs: [
-      'I’m a co-founder and backend developer at Tricore Web Solutions, where I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one. I also interned as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL.',
+      'I’m a backend developer at Tricore Web Solutions, where I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one. I also interned as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL.',
       'I study Computer Science at Akhbar El Youm Academy, where I’ve also taught Python fundamentals to other students. Outside of that, I completed NVIDIA DLI’s Generative AI program at ITI and use n8n to automate everyday workflows.',
     ],
   },
-  experience: { eyebrow: 'Experience', title: 'Where I’ve worked', highlight: 'worked', current: 'Current' },
+  experience: { eyebrow: 'Experience', title: 'Work and volunteering', highlight: 'volunteering', current: 'Current', work: 'Work', volunteer: 'Volunteering' },
   skills: {
     eyebrow: 'Technical Focus',
     title: 'My technical toolbox',
@@ -340,6 +361,7 @@ export const ui = {
     highlight: 'code',
     subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
+    kinds: { work: 'Work', volunteer: 'Volunteering' },
     viewPhoto: (title) => `View photo: ${title}`,
   },
   certs: {

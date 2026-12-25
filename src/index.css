@@ -25,6 +25,9 @@
   --accent-2: #10b981;
   --accent-ink: #04241a;
   --accent-soft: #a7f3d0;
+
+  /* Volunteering: the one place a second colour is used */
+  --volunteer: #fb7185;
 }
 
 :root[data-theme='light'] {
@@ -50,6 +53,7 @@
   --accent-2: #059669;
   --accent-ink: #ffffff;
   --accent-soft: #34d399;
+  --volunteer: #be123c;
 }
 
 /* Everything below is derived from the accent, so both themes and both accents stay in sync. */

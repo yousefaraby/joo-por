@@ -1,14 +1,17 @@
 import { useState } from 'react';
-import { FiArrowUpRight, FiCalendar, FiCheck, FiUsers } from 'react-icons/fi';
+import { FiArrowUpRight, FiBriefcase, FiCalendar, FiCheck, FiHeart, FiUsers } from 'react-icons/fi';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 import CertLightbox from './CertLightbox';
 import { useContent } from '../context/useLang';
 import './Events.css';
 
+const kindIcons = { work: FiBriefcase, volunteer: FiHeart };
+
 function EventCard({ event, featured }) {
   const t = useContent().ui.events;
   const [viewing, setViewing] = useState(null);
+  const KindIcon = kindIcons[event.kind];
   const [cover, ...rest] = event.photos;
   const gallery = event.photos.map((p) => ({ ...p, issuer: event.host, label: p.alt }));
 
@@ -16,6 +19,11 @@ function EventCard({ event, featured }) {
     <article className={`event-card card${featured ? ' is-featured' : ''}`}>
       <button type="button" className="event-cover" onClick={() => setViewing(0)} aria-label={t.viewPhoto(cover.title)}>
         <img src={cover.image} alt={cover.alt} width={cover.width} height={cover.height} style={cover.focus && { objectPosition: cover.focus }} loading="lazy" decoding="async" />
+        {KindIcon && (
+          <span className={`event-kind is-${event.kind}`}>
+            <KindIcon aria-hidden="true" /> {t.kinds[event.kind]}
+          </span>
+        )}
       </button>
 
       <div className="event-body">
@@ -31,8 +39,28 @@ function EventCard({ event, featured }) {
             <li key={p}><FiCheck aria-hidden="true" />{p}</li>
           ))}
         </ul>
+        {event.stats && (
+          <dl className="event-stats">
+            {event.stats.map((s) => (
+              <div key={s.label}>
+                <dd>{s.value}</dd>
+                <dt>{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
+        {!featured && rest.length > 0 && (
+          <div className="event-photos">
+            {rest.map((p, i) => (
+              <button key={p.image} type="button" onClick={() => setViewing(i + 1)} aria-label={t.viewPhoto(p.title)}>
+                <img src={p.image} alt="" width={p.width} height={p.height} style={p.focus && { objectPosition: p.focus }} loading="lazy" decoding="async" />
+                <span>{p.title}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <div className="event-foot">
-          {rest.map((p, i) => (
+          {featured && rest.map((p, i) => (
             <button key={p.image} type="button" className="event-thumb" onClick={() => setViewing(i + 1)} aria-label={t.viewPhoto(p.title)}>
               <img src={p.image} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
               <span>{p.title}</span>
