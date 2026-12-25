@@ -31,24 +31,24 @@ export const socials = en.socials.map((s, i) => ({
 
 const experienceAr = [
   {
+    role: 'شريك مؤسس ومطوّر Backend',
+    org: 'Tricore Web Solutions',
+    place: 'القاهرة، مصر (عن بُعد)',
+    period: 'يونيو 2026 – حتى الآن',
+    points: [
+      'بناء الواجهة الخلفية الكاملة لموقع الزخرف (elzukhrof.com) باستخدام Node.js و Express.',
+      'تصميم واجهة REST وعمليات قاعدة البيانات، والعمل مع مطوّر الواجهة الأمامية ومصمّم UI/UX لإطلاق الموقع.',
+    ],
+  },
+  {
     role: 'مطوّر Odoo',
     org: 'Integration Technology',
-    place: 'جدة، المملكة العربية السعودية',
-    period: '2026 – حتى الآن',
+    place: 'تدريب عملي عن بُعد',
+    period: 'يوليو 2026 – أكتوبر 2026',
     points: [
       'بناء وحدات Odoo وتخصيصها وتطوير سير العمل للشركات باستخدام Python وإطار عمل Odoo.',
       'العمل مع PostgreSQL وواجهات XML و Odoo ORM لتسليم خصائص الواجهة الخلفية.',
       'تتبّع الأخطاء وصيانة تطبيقات Odoo العاملة وتحسينها.',
-    ],
-  },
-  {
-    role: 'مطوّر Backend',
-    org: 'Tricore Web Solutions',
-    place: 'عن بُعد',
-    period: '2026',
-    points: [
-      'بناء الواجهة الخلفية الكاملة لموقع الزخرف (elzukhrof.com) باستخدام Node.js و Express.',
-      'تصميم واجهة REST وعمليات قاعدة البيانات، والعمل مع مطوّر الواجهة الأمامية ومصمّم UI/UX لإطلاق الموقع.',
     ],
   },
   {
@@ -241,7 +241,7 @@ export const ui = {
     leadStart: 'أنا يوسف، طالب علوم حاسب و',
     leadHighlight: 'مطوّر واجهات خلفية أبني أنظمة ويب لعملاء حقيقيين.',
     paragraphs: [
-      'أعمل حاليًا مطوّرًا لـ Odoo في شركة Integration Technology، حيث أبني وحدات مخصّصة وسير عمل للشركات باستخدام Python و PostgreSQL. ومع Tricore Web Solutions بنيت الواجهة الخلفية الكاملة لموقع الزخرف بـ Node.js و Express، وأبني واجهات React حين يحتاج المشروع إلى ذلك.',
+      'أنا شريك مؤسس ومطوّر Backend في Tricore Web Solutions، حيث بنيت الواجهة الخلفية الكاملة لموقع الزخرف بـ Node.js و Express، وأبني واجهات React حين يحتاج المشروع إلى ذلك. وتدرّبت أيضًا مطوّرًا لـ Odoo في شركة Integration Technology، حيث بنيت وحدات مخصّصة وسير عمل للشركات باستخدام Python و PostgreSQL.',
       'أدرس علوم الحاسب في أكاديمية أخبار اليوم، وقد درّست فيها أساسيات Python لزملائي الطلاب. وإلى جانب ذلك أتممت برنامج الذكاء الاصطناعي التوليدي من NVIDIA DLI في ITI، وأستخدم n8n لأتمتة المهام اليومية.',
     ],
   },

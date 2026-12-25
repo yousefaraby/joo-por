@@ -38,25 +38,25 @@ export const socials = [
 
 export const experience = [
   {
-    role: 'Odoo Developer',
-    org: 'Integration Technology',
-    place: 'Jeddah, Saudi Arabia',
-    period: '2026 – Present',
-    current: true,
-    points: [
-      'Build and customize Odoo modules and business workflows in Python and the Odoo framework.',
-      'Work with PostgreSQL, XML views, and the Odoo ORM to ship backend features.',
-      'Debug, maintain, and improve production Odoo applications.',
-    ],
-  },
-  {
-    role: 'Backend Developer',
+    role: 'Co-Founder & Backend Developer',
     org: 'Tricore Web Solutions',
-    place: 'Remote',
-    period: '2026',
+    place: 'Cairo, Egypt (remote)',
+    period: 'Jun 2026 – Present',
+    current: true,
     points: [
       'Built the complete backend for El Zukhrof (elzukhrof.com) with Node.js and Express.',
       'Designed the REST API and database operations, and worked with the frontend developer and UI/UX designer to ship the live site.',
+    ],
+  },
+  {
+    role: 'Odoo Developer',
+    org: 'Integration Technology',
+    place: 'Internship, remote',
+    period: 'Jul 2026 – Oct 2026',
+    points: [
+      'Built and customized Odoo modules and business workflows in Python and the Odoo framework.',
+      'Worked with PostgreSQL, XML views, and the Odoo ORM to ship backend features.',
+      'Debugged, maintained, and improved production Odoo applications.',
     ],
   },
   {
@@ -305,7 +305,7 @@ export const ui = {
     leadStart: 'I’m Yousef, a Computer Science student and ',
     leadHighlight: 'backend developer who builds web systems for real clients.',
     paragraphs: [
-      'Right now I work as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL. With Tricore Web Solutions, I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one.',
+      'I’m a co-founder and backend developer at Tricore Web Solutions, where I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one. I also interned as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL.',
       'I study Computer Science at Akhbar El Youm Academy, where I’ve also taught Python fundamentals to other students. Outside of that, I completed NVIDIA DLI’s Generative AI program at ITI and use n8n to automate everyday workflows.',
     ],
   },
