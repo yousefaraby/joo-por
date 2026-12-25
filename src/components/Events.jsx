@@ -6,16 +6,16 @@ import CertLightbox from './CertLightbox';
 import { useContent } from '../context/useLang';
 import './Events.css';
 
-function EventCard({ event }) {
+function EventCard({ event, featured }) {
   const t = useContent().ui.events;
   const [viewing, setViewing] = useState(null);
   const [cover, ...rest] = event.photos;
   const gallery = event.photos.map((p) => ({ ...p, issuer: event.host, label: p.alt }));
 
   return (
-    <article className="event-card card">
+    <article className={`event-card card${featured ? ' is-featured' : ''}`}>
       <button type="button" className="event-cover" onClick={() => setViewing(0)} aria-label={t.viewPhoto(cover.title)}>
-        <img src={cover.image} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" />
+        <img src={cover.image} alt={cover.alt} width={cover.width} height={cover.height} style={cover.focus && { objectPosition: cover.focus }} loading="lazy" decoding="async" />
       </button>
 
       <div className="event-body">
@@ -59,9 +59,9 @@ export default function Events() {
       <div className="container">
         <SectionHeading index="05" eyebrow={t.eyebrow} title={t.title} highlight={t.highlight} subtitle={t.subtitle} />
         <div className="events-list">
-          {events.map((e) => (
-            <Reveal key={e.url}>
-              <EventCard event={e} />
+          {events.map((e, i) => (
+            <Reveal key={e.url} delay={i ? (i - 1) * 0.1 : 0} className={i === 0 ? 'event-wrap is-featured' : 'event-wrap'}>
+              <EventCard event={e} featured={i === 0} />
             </Reveal>
           ))}
         </div>

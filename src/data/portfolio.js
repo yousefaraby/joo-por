@@ -60,6 +60,16 @@ export const experience = [
     ],
   },
   {
+    role: 'AI Trainer for Teachers',
+    org: 'STEM Zone',
+    place: 'Egypt',
+    period: '2026',
+    points: [
+      'Trained educators to use AI tools in lesson planning and classroom teaching, as part of a Training of Trainers program with Giza Systems Foundation.',
+      'The program reached 120 educators serving rural schools in Fayoum and Sohag.',
+    ],
+  },
+  {
     role: 'Python Programming Instructor',
     org: 'Akhbar El Youm Academy · Student Activities',
     place: 'Egypt',
@@ -121,7 +131,7 @@ export const certifications = [
   },
 ];
 
-// Community events. Photos open in the full-screen viewer; the first one is the cover.
+// Community events and teaching. The first card is full width. Photos open in the full-screen viewer; the first one is the cover.
 export const events = [
   {
     title: 'DevFest Cairo 2026',
@@ -138,6 +148,39 @@ export const events = [
     photos: [
       { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage' },
       { image: '/events/devfest-award.webp', width: 727, height: 974, title: 'Organizing team award', alt: 'Award from Google Developer Groups Cairo thanking Yousef Abdallah for helping organize DevFest Cairo 2026' },
+    ],
+  },
+  {
+    title: 'AI training for rural school teachers',
+    role: 'AI trainer',
+    host: 'STEM Zone · Giza Systems Foundation',
+    date: 'July 2026',
+    description: 'With the STEM Zone team, I taught educators who support rural schools in Fayoum and Sohag how to use AI in their daily work.',
+    points: [
+      '120 educators trained across the program.',
+      'Hands-on with ChatGPT, Gemini, Claude, Gamma, and Canva.',
+      'Each one finished with a complete AI-assisted teaching kit for a lesson they found hard to prepare.',
+    ],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7481742758462881792/',
+    photos: [
+      { image: '/events/stemzone-session.webp', width: 1434, height: 836, title: 'Live AI session', alt: 'Yousef presenting an online session in Arabic about artificial intelligence in education' },
+    ],
+  },
+  {
+    title: 'Python workshop with Minders',
+    role: 'Volunteer instructor',
+    host: 'Minders',
+    date: 'Summer 2025',
+    description: 'I volunteered as a Python instructor with Minders, teaching students through to the last session and the certificate ceremony.',
+    points: [
+      'Taught Python to students in a multi-session workshop.',
+      'Celebrated with the students as they received their certificates.',
+    ],
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7367311933877792770/',
+    photos: [
+      { image: '/events/minders-class.webp', width: 1265, height: 948, title: 'Last session', alt: 'Yousef taking a selfie with the students at the last Python workshop session', focus: '50% 62%' },
+      { image: '/events/minders-certificates.webp', width: 770, height: 974, title: 'Certificates', alt: 'Yousef standing with Minders students holding their certificates' },
+      { image: '/events/minders-speaking.webp', width: 751, height: 974, title: 'Ceremony', alt: 'Yousef speaking at the Minders certificate ceremony' },
     ],
   },
 ];
@@ -290,7 +333,7 @@ export const ui = {
     eyebrow: 'Community',
     title: 'Beyond the code',
     highlight: 'code',
-    subtitle: 'Tech events I’ve helped bring to life.',
+    subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
     viewPhoto: (title) => `View photo: ${title}`,
   },
