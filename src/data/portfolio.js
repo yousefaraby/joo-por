@@ -271,10 +271,13 @@ export const projects = [
   {
     title: 'El Zukhrof: Property Management System',
     role: 'Backend developer with Tricore Web Solutions: APIs, database, and auth.',
+    team: [
+      { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
     description: 'My largest backend project: a complete internal system that keeps a record for every client. The team manages clients, listings, and milestones from an admin dashboard, and clients sign in to follow their property’s progress.',
     highlights: [
-      'REST API of more than 30 endpoints in Node.js and Express 5, serving the admin dashboard, the client portal, and the public site.',
-      'PostgreSQL schema for multi-role users, property listings, and milestone tracking, with JWT and bcrypt for role-based access.',
+      'REST API of about 40 endpoints in Node.js and Express 5, serving the admin dashboard, the client portal, and the public site.',
+      'PostgreSQL schema that ties each client to their unit, its construction stages, and its daily logs, with JWT and bcrypt so clients reach only their own data.',
       'Server-rendered Open Graph tags so every listing shares with a rich preview, plus Multer uploads for daily progress photos.',
     ],
     tags: ['Node.js', 'Express 5', 'PostgreSQL', 'JWT & RBAC', 'REST APIs', 'Multer'],

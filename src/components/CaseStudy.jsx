@@ -1,4 +1,7 @@
-import { FiArrowLeft, FiArrowUpRight, FiCheck, FiDatabase, FiImage, FiLinkedin, FiMail, FiMessageCircle, FiSliders, FiUser } from 'react-icons/fi';
+import {
+  FiArrowLeft, FiArrowUpRight, FiCalendar, FiCheck, FiDatabase, FiEye, FiFlag, FiImage,
+  FiLinkedin, FiMail, FiMessageCircle, FiSliders, FiUser,
+} from 'react-icons/fi';
 import { useContent, useLang } from '../context/useLang';
 import { pathFor, readPath } from '../data/pages';
 import { caseStudies, common } from '../data/caseStudies';
@@ -7,8 +10,45 @@ import { LangToggle, ThemeToggle } from './Toggles';
 import './Navbar.css';
 import './CaseStudy.css';
 
-const icons = { database: FiDatabase, image: FiImage, chat: FiMessageCircle, mail: FiMail, admin: FiSliders, user: FiUser };
+const icons = {
+  admin: FiSliders,
+  calendar: FiCalendar,
+  chat: FiMessageCircle,
+  database: FiDatabase,
+  eye: FiEye,
+  flag: FiFlag,
+  image: FiImage,
+  mail: FiMail,
+  user: FiUser,
+};
 const { path } = readPath(window.location.pathname).page;
+
+// Three columns joined by lines: what goes in, the part in the middle, and where it ends up
+function CaseMap({ map }) {
+  return (
+    <section>
+      <h2>{map.title}</h2>
+      <p className="case-text">{map.text}</p>
+      <Reveal className="case-map">
+        <ul>{map.sources.map((s) => <li key={s} className="card">{s}</li>)}</ul>
+        <span className="case-link" aria-hidden="true" />
+        <div className="case-api">
+          <h3>{map.hub[0]}</h3>
+          <p>{map.hub[1]}</p>
+          <ul>{map.hubParts.map((p) => <li key={p}><FiCheck aria-hidden="true" /> {p}</li>)}</ul>
+        </div>
+        <span className="case-link" aria-hidden="true" />
+        <ul>
+          {map.targets.map(([icon, s]) => {
+            const Icon = icons[icon];
+            return <li key={s} className="card"><Icon aria-hidden="true" /> {s}</li>;
+          })}
+        </ul>
+      </Reveal>
+      {map.note && <p className="case-text case-map-note">{map.note}</p>}
+    </section>
+  );
+}
 
 export default function CaseStudy() {
   const { lang } = useLang();
@@ -66,33 +106,14 @@ export default function CaseStudy() {
 
         <section>
           <h2>{t.needTitle}</h2>
-          <ol className="case-needs">
+          <ol className="case-needs" style={{ '--steps': t.needs.length }}>
             {t.needs.map(([name, text]) => (
               <Reveal as="li" key={name}><h3>{name}</h3><p>{text}</p></Reveal>
             ))}
           </ol>
         </section>
 
-        <section>
-          <h2>{t.mapTitle}</h2>
-          <p className="case-text">{t.mapText}</p>
-          <Reveal className="case-map">
-            <ul>{t.sources.map((c) => <li key={c} className="card">{c}</li>)}</ul>
-            <span className="case-link" aria-hidden="true" />
-            <div className="case-api">
-              <h3>{t.hub[0]}</h3>
-              <p>{t.hub[1]}</p>
-              <ul>{t.hubParts.map((p) => <li key={p}><FiCheck aria-hidden="true" /> {p}</li>)}</ul>
-            </div>
-            <span className="case-link" aria-hidden="true" />
-            <ul>
-              {t.targets.map(([icon, s]) => {
-                const Icon = icons[icon];
-                return <li key={s} className="card"><Icon aria-hidden="true" /> {s}</li>;
-              })}
-            </ul>
-          </Reveal>
-        </section>
+        {t.maps.map((map) => <CaseMap key={map.title} map={map} />)}
 
         <section>
           <h2>{t.builtTitle}</h2>
