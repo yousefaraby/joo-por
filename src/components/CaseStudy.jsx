@@ -1,17 +1,20 @@
-import { FiArrowLeft, FiArrowUpRight, FiCheck, FiDatabase, FiImage } from 'react-icons/fi';
-import { useLang } from '../context/useLang';
-import { pathFor } from '../data/pages';
-import { elzukhrof } from '../data/elzukhrof';
+import { FiArrowLeft, FiArrowUpRight, FiCheck, FiDatabase, FiImage, FiLinkedin, FiMail, FiMessageCircle } from 'react-icons/fi';
+import { useContent, useLang } from '../context/useLang';
+import { pathFor, readPath } from '../data/pages';
+import { caseStudies, common } from '../data/caseStudies';
 import Reveal from './motion/Reveal';
 import { LangToggle, ThemeToggle } from './Toggles';
 import './Navbar.css';
 import './CaseStudy.css';
 
-const storeIcons = [FiDatabase, FiImage];
+const icons = { database: FiDatabase, image: FiImage, chat: FiMessageCircle, mail: FiMail };
+const { path } = readPath(window.location.pathname).page;
 
 export default function CaseStudy() {
   const { lang } = useLang();
-  const t = elzukhrof[lang];
+  const { projects, ui } = useContent();
+  const project = projects.find((p) => p.caseStudy === path);
+  const t = { ...common[lang], ...caseStudies[path][lang] };
   const home = pathFor('/', lang);
 
   return (
@@ -30,11 +33,11 @@ export default function CaseStudy() {
             <p className="case-eyebrow">{t.eyebrow}</p>
             <h1><span className="gradient-text">{t.title}</span></h1>
             <p className="case-lead">{t.lead}</p>
-            <a href="https://elzukhrof.com/" className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            <a href={project.demo} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
               {t.visit} <FiArrowUpRight aria-hidden="true" />
             </a>
           </div>
-          <img src="/projects/elzukhrof.webp" alt={t.shotAlt} width="1280" height="659" />
+          <img src={project.image} alt={t.shotAlt} width="1280" height="659" />
         </section>
 
         <dl className="case-facts card">
@@ -54,17 +57,17 @@ export default function CaseStudy() {
           <h2>{t.mapTitle}</h2>
           <p className="case-text">{t.mapText}</p>
           <Reveal className="case-map">
-            <ul>{t.clients.map((c) => <li key={c} className="card">{c}</li>)}</ul>
+            <ul>{t.sources.map((c) => <li key={c} className="card">{c}</li>)}</ul>
             <span className="case-link" aria-hidden="true" />
             <div className="case-api">
-              <h3>{t.api[0]}</h3>
-              <p>{t.api[1]}</p>
-              <ul>{t.apiParts.map((p) => <li key={p}><FiCheck aria-hidden="true" /> {p}</li>)}</ul>
+              <h3>{t.hub[0]}</h3>
+              <p>{t.hub[1]}</p>
+              <ul>{t.hubParts.map((p) => <li key={p}><FiCheck aria-hidden="true" /> {p}</li>)}</ul>
             </div>
             <span className="case-link" aria-hidden="true" />
             <ul>
-              {t.stores.map((s, i) => {
-                const Icon = storeIcons[i];
+              {t.targets.map(([icon, s]) => {
+                const Icon = icons[icon];
                 return <li key={s} className="card"><Icon aria-hidden="true" /> {s}</li>;
               })}
             </ul>
@@ -72,9 +75,9 @@ export default function CaseStudy() {
         </section>
 
         <section>
-          <h2>{t.decisionsTitle}</h2>
+          <h2>{t.builtTitle}</h2>
           <dl className="case-built">
-            {t.decisions.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+            {t.built.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
           </dl>
         </section>
 
@@ -83,12 +86,23 @@ export default function CaseStudy() {
           <div className="case-screens">
             {t.screens.map((s) => (
               <figure key={s.image}>
-                <img src={s.image} alt={s.alt} width="1524" height="782" loading="lazy" decoding="async" />
+                <img src={s.image} alt={s.alt} width="1518" height="782" loading="lazy" decoding="async" />
                 <figcaption>{s.caption}</figcaption>
               </figure>
             ))}
           </div>
           <p className="case-text">{t.screensNote}</p>
+          {project.team && (
+            <ul className="case-team" aria-label={ui.projects.team}>
+              {project.team.map((m) => (
+                <li key={m.url}>
+                  <a href={m.url} className="card" target="_blank" rel="noopener noreferrer">
+                    <FiLinkedin aria-hidden="true" /> <bdi>{m.name}</bdi> <small>{m.role}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <section className="case-cta card">

@@ -233,6 +233,37 @@
   font-size: 0.9rem;
 }
 
+.case-team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.case-team a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.case-team a:hover {
+  border-color: var(--accent);
+}
+
+.case-team svg {
+  color: var(--accent);
+}
+
+.case-team small {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
 .case-cta {
   display: flex;
   flex-wrap: wrap;

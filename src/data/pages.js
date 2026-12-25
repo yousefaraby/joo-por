@@ -23,6 +23,28 @@ export const pages = [
       description: 'كيف بنى يوسف العربي الواجهة الخلفية لنظام الزخرف لإدارة العقارات: واجهة REST بـ Node.js و Express وقاعدة بيانات PostgreSQL وصلاحيات حسب الدور.',
     },
   },
+  {
+    path: '/projects/alabed',
+    en: {
+      title: 'Al Abed Digital Lock: a smart lock catalog | Yousef Elaraby',
+      description: 'How Yousef Elaraby and Zak Khattab built the frontend of Al Abed Digital Lock: a smart lock catalog in Arabic and English with filters and quote requests over WhatsApp.',
+    },
+    ar: {
+      title: 'موقع العابد للأقفال الذكية | يوسف العربي',
+      description: 'كيف بنى يوسف العربي وZak Khattab واجهة موقع العابد: كتالوج للأقفال الذكية بالعربية والإنجليزية، مع تصفية للمنتجات وطلب عروض الأسعار عبر واتساب.',
+    },
+  },
+  {
+    path: '/projects/pics',
+    en: {
+      title: 'PICS Egypt: an industrial product catalog | Yousef Elaraby',
+      description: 'How Yousef Elaraby and Zak Khattab built the frontend of PICS Egypt with React and Framer Motion: a custom 3D CSS intro and six product categories.',
+    },
+    ar: {
+      title: 'موقع PICS Egypt للمنتجات الصناعية | يوسف العربي',
+      description: 'كيف بنى يوسف العربي وZak Khattab واجهة موقع PICS Egypt بـ React و Framer Motion: مقدمة ثلاثية الأبعاد وست فئات من المنتجات الصناعية.',
+    },
+  },
 ];
 
 // Arabic pages live under /ar

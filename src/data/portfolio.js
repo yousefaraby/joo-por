@@ -118,6 +118,7 @@ export const certifications = [
     description: 'Comprehensive full-stack development covering frontend, backend, databases, and deployment. Built end-to-end applications using HTML, CSS, JavaScript, Node.js, Express, PostgreSQL, and React.',
     skills: ['Full-Stack Development', 'React', 'Node.js', 'Express', 'PostgreSQL', 'JavaScript', 'REST APIs', 'Git'],
     url: 'https://ude.my/UC-902a046b-14e4-4c84-a320-a57a7ae66b46',
+    embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7455561743579197442?collapsed=1',
     linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:share:7455561743579197442/',
   },
   {
@@ -130,6 +131,7 @@ export const certifications = [
     image: '/certs/iti-nvidia-genai.webp',
     description: 'Completed the NVIDIA Deep Learning Institute summer training program at ITI covering Python fundamentals, AI and GenAI practice, Prompt Engineering for LLMs, and Retrieval-Augmented Generation (RAG).',
     skills: ['Generative AI', 'LLM Applications', 'Prompt Engineering', 'RAG', 'Python', 'Vector Search'],
+    embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7417915316762206208?collapsed=1',
     linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7417915316762206208/',
   },
   {
@@ -302,6 +304,7 @@ export const projects = [
     tags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'Deployment'],
     accent: ['#0284c7', '#0f766e'],
     demo: 'https://alabed-digitallock.com/',
+    caseStudy: '/projects/alabed',
     image: '/projects/alabed.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7526704524154093568?compact=1',
@@ -325,6 +328,7 @@ export const projects = [
     tags: ['React', 'Framer Motion', '3D CSS', 'Performance', 'SEO', 'Deployment'],
     accent: ['#d97706', '#92400e'],
     demo: 'https://www.pics-egypt.com/',
+    caseStudy: '/projects/pics',
     image: '/projects/pics.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529368016598290432?compact=1',
@@ -394,12 +398,15 @@ export const ui = {
     title: 'Always learning',
     highlight: 'learning',
     subtitle: 'Courses and credentials that sharpened my craft.',
+    imageTab: 'Certificate Image',
+    embedTab: 'LinkedIn Embed',
+    viewFull: 'View full size',
     viewCert: 'View certificate',
     verify: 'Verify credential',
     linkedinPost: 'LinkedIn post',
     open: (name) => `Open ${name}`,
     viewAria: (title) => `View the ${title} certificate`,
-    details: 'Details',
+    postTitle: (title) => `LinkedIn post for ${title}`,
   },
   contact: {
     eyebrow: 'Contact',
