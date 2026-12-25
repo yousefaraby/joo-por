@@ -8,7 +8,15 @@ import './Events.css';
 
 const kindIcons = { work: FiBriefcase, volunteer: FiHeart };
 
-function EventCard({ event, wide, latest }) {
+const RECENT_MONTHS = 6;
+
+function isRecent(when) {
+  const [year, month] = when.split('-').map(Number);
+  const now = new Date();
+  return (now.getFullYear() - year) * 12 + now.getMonth() + 1 - month <= RECENT_MONTHS;
+}
+
+function EventCard({ event, wide, recent }) {
   const t = useContent().ui.events;
   const [viewing, setViewing] = useState(null);
   const KindIcon = kindIcons[event.kind];
@@ -17,7 +25,7 @@ function EventCard({ event, wide, latest }) {
   const gallery = event.photos.map((p) => ({ ...p, issuer: event.host, label: p.alt }));
 
   return (
-    <article className={`event-card card${wide ? ' is-wide' : ''}${latest ? ' is-latest' : ''}`}>
+    <article className={`event-card card${wide ? ' is-wide' : ''}${recent ? ' is-recent' : ''}`}>
       <button type="button" className={`event-cover${cover.framed ? ' is-framed' : ''}`} onClick={() => setViewing(0)} aria-label={t.viewPhoto(cover.title)}>
         <img src={cover.image} alt={cover.alt} width={cover.width} height={cover.height} style={{ objectPosition: wide ? cover.focusWide : cover.focus }} loading="lazy" decoding="async" />
         <span className="event-kind">
@@ -28,12 +36,14 @@ function EventCard({ event, wide, latest }) {
       <div className="event-body">
         <p className="event-tags">
           <span className="event-role">{event.role}</span>
-          {latest && <span className="event-latest">{t.latest}</span>}
+          <span className="event-when">
+            {recent ? <strong>{t.recent}</strong> : <FiCalendar aria-hidden="true" />}
+            {event.date}
+          </span>
         </p>
         <h4 className="event-title">{event.title}</h4>
         <p className="event-meta">
           <span><FiUsers aria-hidden="true" /> {event.host}</span>
-          <span><FiCalendar aria-hidden="true" /> {event.date}</span>
         </p>
         <p className="event-desc">{event.description}</p>
         <ul className="event-points">
@@ -106,7 +116,7 @@ export default function Events() {
                     const wide = i === 0 && list.length % 2 === 1;
                     return (
                       <Reveal key={e.url} delay={(i % 2) * 0.1} className={`event-wrap${wide ? ' is-wide' : ''}`}>
-                        <EventCard event={e} wide={wide} latest={e === sorted[0]} />
+                        <EventCard event={e} wide={wide} recent={e === sorted[0] && isRecent(e.when)} />
                       </Reveal>
                     );
                   })}

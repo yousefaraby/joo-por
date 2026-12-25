@@ -118,8 +118,11 @@
   padding: clamp(26px, 4vw, 44px);
 }
 
-.event-card.is-latest {
-  border-color: color-mix(in srgb, var(--kind) 45%, transparent);
+/* the newest card is tinted and ringed in its group's colour; older ones stay plain */
+.event-card.is-recent {
+  border-color: var(--kind);
+  background: linear-gradient(to top, color-mix(in srgb, var(--kind) 9%, transparent), transparent 70%), var(--surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kind) 16%, transparent), 0 24px 50px -30px var(--kind);
 }
 
 .event-tags {
@@ -129,35 +132,51 @@
   gap: 8px;
 }
 
-.event-latest {
+.event-when {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 5px 13px;
   border-radius: 999px;
-  background: var(--kind-solid);
-  color: #fff;
+  background: color-mix(in srgb, var(--text-3) 14%, transparent);
+  color: var(--text-2);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
-.event-latest::before {
+.is-recent .event-when {
+  background: var(--kind-solid);
+  color: #fff;
+}
+
+.event-when strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+}
+
+.event-when strong::before {
   content: '';
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-  animation: event-latest 1.8s ease-in-out infinite;
+  animation: event-recent 1.8s ease-in-out infinite;
 }
 
-@keyframes event-latest {
+.event-when strong::after {
+  content: '·';
+}
+
+@keyframes event-recent {
   50% {
     opacity: 0.35;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .event-latest::before {
+  .event-when strong::before {
     animation: none;
   }
 }

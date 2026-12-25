@@ -158,7 +158,7 @@ export const certifications = [
 ];
 
 // Community events and teaching. kind: 'volunteer' or 'work' decides which group a card goes in;
-// when: 'YYYY-MM' orders the cards (newest first) and puts the Latest mark on the newest one.
+// when: 'YYYY-MM' orders the cards (newest first) and puts the Recent mark on the newest one, for its first 6 months.
 // To add one, append it here (and its Arabic text in the same position in portfolio.ar.js). Photos open in the full-screen viewer; the first one is the cover.
 export const events = [
   {
@@ -383,7 +383,7 @@ export const ui = {
     subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
     kinds: { work: 'Work', volunteer: 'Volunteering' },
-    latest: 'Latest',
+    recent: 'Recent',
     groups: { work: 'Work as an instructor', volunteer: 'Volunteering' },
     viewPhoto: (title) => `View photo: ${title}`,
   },
