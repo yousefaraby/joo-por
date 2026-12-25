@@ -271,7 +271,7 @@ export const projects = [
   {
     title: 'El Zukhrof: Property Management System',
     role: 'Backend developer with Tricore Web Solutions: APIs, database, and auth.',
-    description: 'A real estate platform where clients follow their property’s construction progress and the team manages listings, clients, and milestones from one dashboard.',
+    description: 'My largest backend project: a complete internal system that keeps a record for every client. The team manages clients, listings, and milestones from an admin dashboard, and clients sign in to follow their property’s progress.',
     highlights: [
       'REST API in Node.js and Express 5 serving both the admin dashboard and the client portal.',
       'PostgreSQL schema for multi-role users, property listings, and milestone tracking, with JWT and bcrypt for role-based access.',

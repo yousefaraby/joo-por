@@ -1,4 +1,4 @@
-import { FiArrowLeft, FiArrowUpRight, FiCheck, FiDatabase, FiImage, FiLinkedin, FiMail, FiMessageCircle } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowUpRight, FiCheck, FiDatabase, FiImage, FiLinkedin, FiMail, FiMessageCircle, FiSliders, FiUser } from 'react-icons/fi';
 import { useContent, useLang } from '../context/useLang';
 import { pathFor, readPath } from '../data/pages';
 import { caseStudies, common } from '../data/caseStudies';
@@ -7,7 +7,7 @@ import { LangToggle, ThemeToggle } from './Toggles';
 import './Navbar.css';
 import './CaseStudy.css';
 
-const icons = { database: FiDatabase, image: FiImage, chat: FiMessageCircle, mail: FiMail };
+const icons = { database: FiDatabase, image: FiImage, chat: FiMessageCircle, mail: FiMail, admin: FiSliders, user: FiUser };
 const { path } = readPath(window.location.pathname).page;
 
 export default function CaseStudy() {
@@ -43,6 +43,26 @@ export default function CaseStudy() {
         <dl className="case-facts card">
           {t.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
+
+        {t.sides && (
+          <section>
+            <h2>{t.sidesTitle}</h2>
+            <p className="case-text">{t.sidesText}</p>
+            <div className="case-sides">
+              {t.sides.map((side) => {
+                const Icon = icons[side.icon];
+                return (
+                  <Reveal key={side.name} className="case-side">
+                    <Icon className="case-side-icon" aria-hidden="true" />
+                    <h3>{side.name}</h3>
+                    <p>{side.text}</p>
+                    <ul>{side.items.map((item) => <li key={item}><FiCheck aria-hidden="true" /> {item}</li>)}</ul>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section>
           <h2>{t.needTitle}</h2>

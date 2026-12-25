@@ -16,11 +16,11 @@ export const pages = [
     path: '/projects/elzukhrof',
     en: {
       title: 'El Zukhrof backend: API, database, and roles | Yousef Elaraby',
-      description: 'How Yousef Elaraby built the backend of El Zukhrof, a live property management system: a REST API in Node.js and Express, a PostgreSQL schema, and role-based access.',
+      description: 'Yousef Elaraby’s largest backend project: a full property management system with client records, an admin dashboard, a client portal, a Node.js API, and PostgreSQL.',
     },
     ar: {
       title: 'الواجهة الخلفية لموقع الزخرف | يوسف العربي',
-      description: 'كيف بنى يوسف العربي الواجهة الخلفية لنظام الزخرف لإدارة العقارات: واجهة REST بـ Node.js و Express وقاعدة بيانات PostgreSQL وصلاحيات حسب الدور.',
+      description: 'أكبر مشروع Backend ليوسف العربي: نظام كامل لإدارة العقارات فيه سجلات للعملاء ولوحة تحكم للإدارة وبوابة للعملاء، بـ Node.js و PostgreSQL.',
     },
   },
   {

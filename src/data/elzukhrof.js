@@ -1,9 +1,9 @@
-// Text of the El Zukhrof page. Facts come from the project card, the resume and the public site.
+// Text of the El Zukhrof page. Facts come from Yousef, the project card, the resume and the public site.
 export const elzukhrof = {
   en: {
-    eyebrow: 'Backend project',
+    eyebrow: 'My largest backend project',
     title: 'El Zukhrof',
-    lead: 'A property management system for a construction company in Egypt. Clients follow the progress of their unit, and the team runs listings, clients, and milestones from one dashboard. I built the backend.',
+    lead: 'Behind the public website is a complete internal system for a construction company in Egypt. It keeps a record for every client, and the team runs it all from an admin dashboard. I built the entire backend.',
     facts: [
       ['My role', 'Backend developer'],
       ['With', 'Tricore Web Solutions'],
@@ -11,11 +11,17 @@ export const elzukhrof = {
       ['Status', 'Live'],
     ],
     shotAlt: 'El Zukhrof home page, headed “Track the progress of your property”',
-    needTitle: 'What it had to do',
+    sidesTitle: 'Inside the system',
+    sidesText: 'Most of the work sits behind the sign-in, where each account sees only what its role allows.',
+    sides: [
+      { icon: 'admin', name: 'Admin dashboard', text: 'For the company’s team', items: ['Record and manage each client’s data', 'Add and update property listings', 'Move projects through their milestones', 'Upload progress photos every day'] },
+      { icon: 'user', name: 'Client portal', text: 'For each client', items: ['Sign in to a personal account', 'Follow construction on their property', 'See the milestones reached so far', 'Look through the latest site photos'] },
+    ],
+    needTitle: 'Following one client through it',
     needs: [
-      ['Choose', 'Visitors browse available units and filter them by type, price, and area.'],
-      ['Register', 'Clients sign in to their own dashboard.'],
-      ['Track', 'Clients see construction progress and project milestones as the team posts them.'],
+      ['Record', 'The team records the client’s data in the system.'],
+      ['Update', 'As building moves on, the team posts milestones and photos from the dashboard.'],
+      ['Follow', 'The client signs in and sees the progress of their own property.'],
     ],
     mapTitle: 'How the parts connect',
     mapText: 'One API serves every screen, so the public site, the client portal, and the admin dashboard always read the same data.',
@@ -26,7 +32,7 @@ export const elzukhrof = {
     builtTitle: 'What I built',
     built: [
       ['One REST API for two audiences', 'The admin dashboard and the client portal use the same Node.js and Express 5 API. The role on the account decides what each request can reach.'],
-      ['A schema around the property', 'PostgreSQL holds users with different roles, property listings, and the milestones each project passes through.'],
+      ['A database for the whole company', 'PostgreSQL holds client data, users with different roles, property listings, and the milestones each project passes through.'],
       ['Sign-in and passwords', 'JWT carries the session, and bcrypt hashes passwords so they are never stored as plain text.'],
       ['Daily progress photos', 'The team uploads site photos through Multer.'],
       ['Previews when a link is shared', 'The server writes Open Graph tags for every listing, so a shared link shows that listing’s own preview.'],
@@ -35,13 +41,13 @@ export const elzukhrof = {
       { image: '/projects/elzukhrof-units.webp', alt: 'Units page with filters for type, price, and area', caption: 'Units, filtered by type, price, and area' },
       { image: '/projects/elzukhrof-unit.webp', alt: 'A unit page with bedrooms, size, starting price, and a map', caption: 'A unit page with its size, price, and map' },
     ],
-    screensNote: 'The interface was built by the team’s frontend developer and UI/UX designer. My part is the API and data behind it.',
+    screensNote: 'The interface was built by the team’s frontend developer and UI/UX designer. My part is the whole system behind it: the API, the database, and access by role.',
     ctaTitle: 'Need a backend like this?',
   },
   ar: {
-    eyebrow: 'مشروع Backend',
+    eyebrow: 'أكبر مشروع Backend بنيته',
     title: 'الزخرف',
-    lead: 'نظام لإدارة العقارات لشركة إنشاءات في مصر. يتابع العملاء تقدّم وحداتهم، ويدير الفريق العقارات والعملاء ومراحل الإنجاز من لوحة تحكم واحدة. بنيتُ الواجهة الخلفية للنظام.',
+    lead: 'خلف الموقع العام نظام داخلي كامل لشركة إنشاءات في مصر، يحفظ سجلًا لكل عميل ويديره الفريق كله من لوحة تحكم للإدارة. بنيتُ الواجهة الخلفية بالكامل.',
     facts: [
       ['دوري', 'مطوّر Backend'],
       ['مع', 'Tricore Web Solutions'],
@@ -49,11 +55,17 @@ export const elzukhrof = {
       ['الحالة', 'يعمل الآن'],
     ],
     shotAlt: 'الصفحة الرئيسية لموقع الزخرف بعنوان «تابع تقدم عقارك»',
-    needTitle: 'ما المطلوب من النظام',
+    sidesTitle: 'داخل النظام',
+    sidesText: 'معظم العمل خلف تسجيل الدخول، حيث يرى كل حساب ما يسمح به دوره فقط.',
+    sides: [
+      { icon: 'admin', name: 'لوحة تحكم الإدارة', text: 'لفريق الشركة', items: ['تسجيل بيانات كل عميل وإدارتها', 'إضافة العقارات وتحديثها', 'نقل المشاريع بين مراحل الإنجاز', 'رفع صور التقدّم يوميًا'] },
+      { icon: 'user', name: 'بوابة العملاء', text: 'لكل عميل', items: ['الدخول إلى حساب شخصي', 'متابعة أعمال البناء في عقاره', 'رؤية المراحل المنجزة حتى الآن', 'مشاهدة أحدث صور الموقع'] },
+    ],
+    needTitle: 'رحلة عميل واحد داخل النظام',
     needs: [
-      ['اختر', 'يتصفّح الزوّار الوحدات المتاحة ويصفّونها حسب النوع والسعر والمنطقة.'],
-      ['سجّل', 'يدخل العملاء إلى لوحة التحكم الخاصة بهم.'],
-      ['تابع', 'يرى العملاء تقدّم البناء ومراحل المشروع كما ينشرها الفريق.'],
+      ['التسجيل', 'يسجّل الفريق بيانات العميل في النظام.'],
+      ['التحديث', 'مع تقدّم البناء، ينشر الفريق المراحل والصور من لوحة التحكم.'],
+      ['المتابعة', 'يسجّل العميل الدخول ويرى تقدّم عقاره.'],
     ],
     mapTitle: 'كيف تتصل الأجزاء',
     mapText: 'واجهة برمجية واحدة تخدم كل الشاشات، فيقرأ الموقع العام وبوابة العملاء ولوحة التحكم البيانات نفسها دائمًا.',
@@ -64,7 +76,7 @@ export const elzukhrof = {
     builtTitle: 'ما الذي بنيته',
     built: [
       ['واجهة REST واحدة لجمهورين', 'تستخدم لوحة التحكم وبوابة العملاء واجهة واحدة مبنية بـ Node.js و Express 5، ويحدّد دور الحساب ما يمكن لكل طلب الوصول إليه.'],
-      ['قاعدة بيانات محورها العقار', 'تحفظ PostgreSQL المستخدمين بأدوارهم المختلفة والعقارات والمراحل التي يمرّ بها كل مشروع.'],
+      ['قاعدة بيانات للشركة كلها', 'تحفظ PostgreSQL بيانات العملاء والمستخدمين بأدوارهم المختلفة والعقارات والمراحل التي يمرّ بها كل مشروع.'],
       ['تسجيل الدخول وكلمات المرور', 'تعتمد الجلسة على JWT، وتُشفَّر كلمات المرور بـ bcrypt فلا تُخزَّن أبدًا كنص صريح.'],
       ['صور التقدّم اليومية', 'يرفع الفريق صور الموقع عبر Multer.'],
       ['معاينة عند مشاركة الرابط', 'يكتب الخادم وسوم Open Graph لكل وحدة، فيظهر الرابط عند مشاركته بمعاينة الوحدة نفسها.'],
@@ -73,7 +85,7 @@ export const elzukhrof = {
       { image: '/projects/elzukhrof-units.webp', alt: 'صفحة الوحدات مع التصفية حسب النوع والسعر والمنطقة', caption: 'الوحدات مع التصفية حسب النوع والسعر والمنطقة' },
       { image: '/projects/elzukhrof-unit.webp', alt: 'صفحة وحدة فيها الغرف والمساحة والسعر والخريطة', caption: 'صفحة وحدة بمساحتها وسعرها وموقعها على الخريطة' },
     ],
-    screensNote: 'بنى الواجهةَ مطوّر الواجهة الأمامية ومصمّم UI/UX في الفريق، ودوري هو الواجهة البرمجية والبيانات خلفها.',
+    screensNote: 'بنى الواجهةَ مطوّر الواجهة الأمامية ومصمّم UI/UX في الفريق، ودوري هو النظام كله خلفها: الواجهة البرمجية وقاعدة البيانات والصلاحيات.',
     ctaTitle: 'تحتاج إلى Backend مثل هذا؟',
   },
 };
