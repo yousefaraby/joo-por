@@ -53,6 +53,12 @@ export default function About() {
                 <strong>{t.education.period}</strong>
                 <span>{t.education.status}</span>
               </p>
+              <dl className="about-langs">
+                <dt>{t.languages.label}</dt>
+                {t.languages.items.map(([name, level]) => (
+                  <dd key={name}>{name} <small>{level}</small></dd>
+                ))}
+              </dl>
             </Reveal>
             <div className="about-highlights">
               {featuredStack.map(({ icon: Icon, name, color, desc }, index) => (

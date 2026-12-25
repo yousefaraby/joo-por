@@ -261,16 +261,20 @@ export const projects = [
   {
     title: 'El Zukhrof: Property Management System',
     role: 'Backend developer with Tricore Web Solutions: APIs, database, and auth.',
-    description: 'A real estate platform where clients follow their property’s construction progress and the team manages listings, clients, and milestones from one dashboard.',
+    team: [
+      { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
+    description: 'My largest backend project: a complete internal system that keeps a record for every client. The team manages clients, listings, and milestones from an admin dashboard, and clients sign in to follow their property’s progress.',
     highlights: [
-      'REST API in Node.js and Express 5 serving both the admin dashboard and the client portal.',
-      'PostgreSQL schema for multi-role users, property listings, and milestone tracking, with JWT and bcrypt for role-based access.',
+      'REST API of about 40 endpoints in Node.js and Express 5, serving the admin dashboard, the client portal, and the public site.',
+      'PostgreSQL schema that ties each client to their unit, its construction stages, and its daily logs, with JWT and bcrypt so clients reach only their own data.',
       'Server-rendered Open Graph tags so every listing shares with a rich preview, plus Multer uploads for daily progress photos.',
     ],
     tags: ['Node.js', 'Express 5', 'PostgreSQL', 'JWT & RBAC', 'REST APIs', 'Multer'],
     accent: ['#1e40af', '#059669'],
     featured: true,
     demo: 'https://elzukhrof.com/',
+    caseStudy: '/projects/elzukhrof',
     image: '/projects/elzukhrof.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7505635084406865924?compact=1',
@@ -293,6 +297,7 @@ export const projects = [
     tags: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'Deployment'],
     accent: ['#0284c7', '#0f766e'],
     demo: 'https://alabed-digitallock.com/',
+    caseStudy: '/projects/alabed',
     image: '/projects/alabed.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7526704524154093568?compact=1',
@@ -316,6 +321,7 @@ export const projects = [
     tags: ['React', 'Framer Motion', '3D CSS', 'Performance', 'SEO', 'Deployment'],
     accent: ['#d97706', '#92400e'],
     demo: 'https://www.pics-egypt.com/',
+    caseStudy: '/projects/pics',
     image: '/projects/pics.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7529368016598290432?compact=1',
@@ -340,6 +346,7 @@ export const ui = {
     highlight: 'production',
     leadStart: 'I’m Yousef, a final-year Computer Science student and ',
     education: { label: 'Education', degree: 'Bachelor of Computer Science', school: 'Akhbar El Youm Academy', period: '2023 – 2027', status: 'Final year' },
+    languages: { label: 'Languages', items: [['Arabic', 'Native'], ['English', 'B1'], ['German', 'A1']] },
     leadHighlight: 'backend developer who builds web systems for real clients.',
     paragraphs: [
       'I’m a backend developer at Tricore Web Solutions, where I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one. I also interned as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL.',
@@ -361,6 +368,7 @@ export const ui = {
     subtitle: 'Real client projects, live in production.',
     team: 'Built with',
     liveDemo: 'Live demo',
+    caseStudy: 'How it works',
     code: 'Code',
     linkedinPost: 'LinkedIn post',
     videoFailed: 'This video can’t be played here.',

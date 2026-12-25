@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { LangProvider } from './context/LangContext';
@@ -17,6 +18,37 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 import MobileTabBar from './components/MobileTabBar';
 import { certifications } from './data/portfolio';
+import { readPath } from './data/pages';
+
+const CaseStudy = lazy(() => import('./components/CaseStudy'));
+const { page } = readPath(window.location.pathname);
+
+function Home() {
+  // links from other pages (/#projects) arrive before the sections exist, so jump once they do
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <TechMarquee />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Events />
+        {certifications.length > 0 && <Certifications />}
+        <Contact />
+      </main>
+      <Footer />
+      <MobileTabBar />
+    </>
+  );
+}
 
 export default function App() {
   return (
@@ -26,21 +58,8 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <Background />
         <ScrollProgress />
-        <Navbar />
-        <main>
-          <Hero />
-          <TechMarquee />
-          <About />
-          <Experience />
-          <Skills />
-          <Projects />
-          <Events />
-          {certifications.length > 0 && <Certifications />}
-          <Contact />
-        </main>
-        <Footer />
+        {page.path === '/' ? <Home /> : <Suspense fallback={null}><CaseStudy /></Suspense>}
         <BackToTop />
-        <MobileTabBar />
       </MotionConfig>
       </LangProvider>
     </ThemeProvider>
