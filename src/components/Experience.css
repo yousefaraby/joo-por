@@ -109,7 +109,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 4px 18px;
   margin: 4px 0 12px;
   color: var(--text-2);
   font-size: 0.92rem;
@@ -120,9 +120,11 @@
   color: var(--xp-color);
 }
 
-.xp-sep {
-  margin: 0 4px;
-  color: var(--text-3);
+/* icon and text stay together when the line wraps on phones */
+.xp-org span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .xp-points {

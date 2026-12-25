@@ -62,6 +62,15 @@ const experienceAr = [
     ],
   },
   {
+    role: 'منظّم فعالية DevFest Cairo',
+    org: 'Google Developer Groups Cairo',
+    place: 'القاهرة، مصر',
+    period: 'ديسمبر 2026',
+    points: [
+      'المشاركة في تنظيم DevFest Cairo 2026 ضمن فريق GDG Cairo.',
+    ],
+  },
+  {
     role: 'مدرّب Python',
     org: 'Minders',
     place: 'مصر',
@@ -121,7 +130,7 @@ const eventsAr = [
   {
     role: 'منظِّم',
     date: 'ديسمبر 2026',
-    description: 'كنت ضمن الفريق الذي نظّم DevFest Cairo مع Google Developer Groups Cairo. كانت أول مرة أشارك فيها في تنظيم فعالية كهذه، وهدفي القادم أن أقف على ذلك المسرح متحدثًا.',
+    description: 'تطوّعت ضمن الفريق الذي نظّم DevFest Cairo مع Google Developer Groups Cairo. كانت أول مرة أشارك فيها في تنظيم فعالية كهذه، وهدفي القادم أن أقف على ذلك المسرح متحدثًا.',
     points: [
       'العمل جنبًا إلى جنب مع فريق تنظيم GDG Cairo.',
       'لقاء أشخاص من مختلف أنحاء المجتمع التقني والتحدث معهم.',
@@ -290,6 +299,7 @@ export const ui = {
     subtitle: 'فعاليات شاركت في تنظيمها وأشخاص درّبتهم.',
     linkedinPost: 'منشور لينكدإن',
     kinds: { work: 'عمل', volunteer: 'تطوّع' },
+    groups: { work: 'العمل مدرّبًا', volunteer: 'التطوّع' },
     viewPhoto: (title) => `عرض الصورة: ${title}`,
   },
   certs: {

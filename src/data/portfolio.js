@@ -75,6 +75,16 @@ export const experience = [
   },
   {
     kind: 'volunteer',
+    role: 'Event Organizer, DevFest Cairo',
+    org: 'Google Developer Groups Cairo',
+    place: 'Cairo, Egypt',
+    period: 'December 2026',
+    points: [
+      'Helped organize DevFest Cairo 2026 as part of the GDG Cairo team.',
+    ],
+  },
+  {
+    kind: 'volunteer',
     role: 'Python Instructor',
     org: 'Minders',
     place: 'Egypt',
@@ -147,14 +157,16 @@ export const certifications = [
   },
 ];
 
-// Community events and teaching. The first card is full width. Photos open in the full-screen viewer; the first one is the cover.
+// Community events and teaching. kind: 'volunteer' or 'work' decides which group a card goes in;
+// to add one, append it here (and its Arabic text in the same position in portfolio.ar.js). Photos open in the full-screen viewer; the first one is the cover.
 export const events = [
   {
+    kind: 'volunteer',
     title: 'DevFest Cairo 2026',
     role: 'Organizer',
     host: 'Google Developer Groups Cairo',
     date: 'December 2026',
-    description: 'I was part of the team that organized DevFest Cairo with Google Developer Groups Cairo. It was my first time helping run an event like this, and the next goal is to be on that stage as a speaker.',
+    description: 'I volunteered on the team that organized DevFest Cairo with Google Developer Groups Cairo. It was my first time helping run an event like this, and the next goal is to be on that stage as a speaker.',
     points: [
       'Worked alongside the GDG Cairo organizing team.',
       'Met and talked with people from across the tech community.',
@@ -162,7 +174,7 @@ export const events = [
     ],
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7540448857080492032/',
     photos: [
-      { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage' },
+      { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage', focus: '50% 74%', focusWide: '8% 50%' },
       { image: '/events/devfest-award.webp', width: 727, height: 974, title: 'Organizing team award', alt: 'Award from Google Developer Groups Cairo thanking Yousef Abdallah for helping organize DevFest Cairo 2026' },
     ],
   },
@@ -183,7 +195,7 @@ export const events = [
     ],
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7481742758462881792/',
     photos: [
-      { image: '/events/stemzone-session.webp', width: 1434, height: 836, title: 'Live AI session', alt: 'Yousef presenting an online session in Arabic about artificial intelligence in education' },
+      { image: '/events/stemzone-session.webp', width: 1434, height: 836, title: 'Live AI session', alt: 'Yousef presenting an online session in Arabic about artificial intelligence in education', framed: true },
     ],
   },
   {
@@ -362,6 +374,7 @@ export const ui = {
     subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
     kinds: { work: 'Work', volunteer: 'Volunteering' },
+    groups: { work: 'Work as an instructor', volunteer: 'Volunteering' },
     viewPhoto: (title) => `View photo: ${title}`,
   },
   certs: {
