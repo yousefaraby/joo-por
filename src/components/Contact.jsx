@@ -65,7 +65,7 @@ export default function Contact() {
     <section id="contact" className="section contact">
       <div className="container">
         <SectionHeading
-          index={certifications.length ? '06' : '05'}
+          index={certifications.length ? '07' : '06'}
           eyebrow={t.eyebrow}
           title={t.title}
           highlight={t.highlight}

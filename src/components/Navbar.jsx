@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import {
-  FiArrowUpRight, FiAward, FiBriefcase, FiCode, FiFolder, FiHome, FiMail, FiMoon, FiSun, FiUser, FiX,
+  FiArrowUpRight, FiAward, FiBriefcase, FiCalendar, FiCode, FiFolder, FiHome, FiMail, FiMoon, FiSun, FiUser, FiX,
 } from 'react-icons/fi';
 import { useTheme } from '../context/useTheme';
 import { useActiveSection } from '../hooks/useActiveSection';
@@ -13,7 +13,7 @@ import AvatarLightbox from './AvatarLightbox';
 import './Navbar.css';
 
 const ids = baseLinks.map((l) => l.id);
-const icons = { home: FiHome, about: FiUser, experience: FiBriefcase, skills: FiCode, projects: FiFolder, certifications: FiAward, contact: FiMail };
+const icons = { home: FiHome, about: FiUser, experience: FiBriefcase, skills: FiCode, projects: FiFolder, events: FiCalendar, certifications: FiAward, contact: FiMail };
 
 // Dynamic-Island style spring: soft and fluid, settles without overshooting
 const island = { type: 'spring', stiffness: 260, damping: 30, mass: 1 };

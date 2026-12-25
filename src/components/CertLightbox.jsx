@@ -316,7 +316,7 @@ function Viewer({ items, index, onChange, onClose }) {
       </div>
 
       {many && (
-        <div className="lightbox-dots" role="tablist" aria-label="Certificates">
+        <div className="lightbox-dots" role="tablist" aria-label={cert.title}>
           {items.map((c, i) => (
             <button
               key={c.title}

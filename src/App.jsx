@@ -10,6 +10,7 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Events from './components/Events';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -33,6 +34,7 @@ export default function App() {
           <Experience />
           <Skills />
           <Projects />
+          <Events />
           {certifications.length > 0 && <Certifications />}
           <Contact />
         </main>
