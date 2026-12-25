@@ -289,9 +289,13 @@ export const projects = [
   },
   {
     title: 'Al Abed Digital Lock: Smart Lock Store',
-    role: 'A Tricore Web Solutions team project, built with React.',
+    role: 'Frontend developer alongside Zak Khattab, with Tricore Web Solutions.',
+    team: [
+      { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
     description: 'The website of Egypt’s authorized Goodum smart lock distributor, covering home locks, hotel access systems, and safes, with quote requests going straight to sales.',
     highlights: [
+      'Gathered the project details from the business owner and defined the requirements together with Zak.',
       'Multi-category product catalog for residential locks, hotel RFID systems, and commercial safes.',
       'Quote requests over WhatsApp and email that reach the sales team directly.',
       'Responsive layouts and optimized assets, deployed and running in production.',
@@ -307,13 +311,14 @@ export const projects = [
   },
   {
     title: 'PICS Egypt: Industrial Product Catalog',
-    role: 'Frontend developer in a team of three: interface build, animation, SEO, and deployment.',
+    role: 'Frontend developer alongside Zak Khattab, in a team of three.',
     team: [
       { name: 'Ahmed Esmat', role: 'UI/UX', url: 'https://www.linkedin.com/in/ahmedesmat8/' },
       { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
     ],
     description: 'PICS Egypt’s industrial product catalog turned into an interactive website, with a custom 3D intro and fast loading on mobile.',
     highlights: [
+      'Gathered the project details from the business owner and defined the requirements together with Zak.',
       'Interactive catalog, custom sliders, and page transitions built with React and Framer Motion.',
       'A custom 3D CSS animation for the opening experience.',
       'Search indexing, Open Graph tags, and structured data so products show up well in search and when shared.',
