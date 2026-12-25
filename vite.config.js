@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig, loadEnv, normalizePath } from 'vite';
 import react from '@vitejs/plugin-react';
 import { createContactApi } from './server/contact-api.js';
+import { pagesPlugin } from './server/pages-plugin.js';
 
 // Absolute site URL for the Open Graph / canonical tags in index.html.
 // Set SITE_URL to use a custom domain; on Vercel it falls back to the project's production domain.
@@ -31,10 +32,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
-      {
-        name: 'portfolio-site-url',
-        transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', site),
-      },
+      pagesPlugin(site),
       {
         name: 'portfolio-contact-api',
         configureServer(server) { mountContactApi(server, 'dev'); },

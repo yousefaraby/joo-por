@@ -118,7 +118,6 @@ export const certifications = [
     description: 'Comprehensive full-stack development covering frontend, backend, databases, and deployment. Built end-to-end applications using HTML, CSS, JavaScript, Node.js, Express, PostgreSQL, and React.',
     skills: ['Full-Stack Development', 'React', 'Node.js', 'Express', 'PostgreSQL', 'JavaScript', 'REST APIs', 'Git'],
     url: 'https://ude.my/UC-902a046b-14e4-4c84-a320-a57a7ae66b46',
-    embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:share:7455561743579197442?collapsed=1',
     linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:share:7455561743579197442/',
   },
   {
@@ -131,7 +130,6 @@ export const certifications = [
     image: '/certs/iti-nvidia-genai.webp',
     description: 'Completed the NVIDIA Deep Learning Institute summer training program at ITI covering Python fundamentals, AI and GenAI practice, Prompt Engineering for LLMs, and Retrieval-Augmented Generation (RAG).',
     skills: ['Generative AI', 'LLM Applications', 'Prompt Engineering', 'RAG', 'Python', 'Vector Search'],
-    embedUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7417915316762206208?collapsed=1',
     linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7417915316762206208/',
   },
   {
@@ -281,6 +279,7 @@ export const projects = [
     accent: ['#1e40af', '#059669'],
     featured: true,
     demo: 'https://elzukhrof.com/',
+    caseStudy: '/projects/elzukhrof',
     image: '/projects/elzukhrof.webp',
     linkedinPost: {
       embed: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7505635084406865924?compact=1',
@@ -350,6 +349,7 @@ export const ui = {
     highlight: 'production',
     leadStart: 'I’m Yousef, a final-year Computer Science student and ',
     education: { label: 'Education', degree: 'Bachelor of Computer Science', school: 'Akhbar El Youm Academy', period: '2023 – 2027', status: 'Final year' },
+    languages: { label: 'Languages', items: [['Arabic', 'Native'], ['English', 'B1'], ['German', 'A1']] },
     leadHighlight: 'backend developer who builds web systems for real clients.',
     paragraphs: [
       'I’m a backend developer at Tricore Web Solutions, where I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one. I also interned as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL.',
@@ -371,6 +371,7 @@ export const ui = {
     subtitle: 'Real client projects, live in production.',
     team: 'Built with',
     liveDemo: 'Live demo',
+    caseStudy: 'How it works',
     code: 'Code',
     linkedinPost: 'LinkedIn post',
     videoFailed: 'This video can’t be played here.',
@@ -393,15 +394,12 @@ export const ui = {
     title: 'Always learning',
     highlight: 'learning',
     subtitle: 'Courses and credentials that sharpened my craft.',
-    imageTab: 'Certificate Image',
-    embedTab: 'LinkedIn Embed',
-    viewFull: 'View full size',
     viewCert: 'View certificate',
     verify: 'Verify credential',
     linkedinPost: 'LinkedIn post',
     open: (name) => `Open ${name}`,
     viewAria: (title) => `View the ${title} certificate`,
-    postTitle: (title) => `LinkedIn post for ${title}`,
+    details: 'Details',
   },
   contact: {
     eyebrow: 'Contact',

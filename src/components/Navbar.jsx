@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import {
-  FiArrowUpRight, FiAward, FiBriefcase, FiCalendar, FiCode, FiFolder, FiHome, FiMail, FiMoon, FiSun, FiUser, FiX,
+  FiArrowUpRight, FiAward, FiBriefcase, FiCalendar, FiCode, FiFolder, FiHome, FiMail, FiUser, FiX,
 } from 'react-icons/fi';
-import { useTheme } from '../context/useTheme';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useFinePointer } from '../hooks/useFinePointer';
 import { navLinks as baseLinks } from '../data/portfolio';
-import { useContent, useLang } from '../context/useLang';
+import { useContent } from '../context/useLang';
 import BrandAvatar from './BrandAvatar';
 import AvatarLightbox from './AvatarLightbox';
+import { LangToggle, ThemeToggle } from './Toggles';
 import './Navbar.css';
 
 const ids = baseLinks.map((l) => l.id);
@@ -24,56 +24,6 @@ const fade = {
   animate: { opacity: 1, scale: 1, transition: { duration: 0.4, delay: 0.1, ease: smooth } },
   exit: { opacity: 0, scale: 0.96, transition: { duration: 0.18, ease: 'easeOut' } },
 };
-
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  const t = useContent().ui.nav;
-  const label = theme === 'dark' ? t.toLight : t.toDark;
-  return (
-    <motion.button type="button" className="island-icon" onClick={toggleTheme} aria-label={label} title={label} whileTap={{ scale: 0.85 }}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ rotate: -90, scale: 0, opacity: 0 }}
-          animate={{ rotate: 0, scale: 1, opacity: 1 }}
-          exit={{ rotate: 90, scale: 0, opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          style={{ display: 'grid' }}
-        >
-          {theme === 'dark' ? <FiSun /> : <FiMoon />}
-        </motion.span>
-      </AnimatePresence>
-    </motion.button>
-  );
-}
-
-function LangToggle() {
-  const { lang, toggleLang } = useLang();
-  const t = useContent().ui.nav;
-  return (
-    <motion.button
-      type="button"
-      className="island-icon lang-toggle"
-      onClick={toggleLang}
-      aria-label={t.languageAria}
-      title={t.languageAria}
-      lang={lang === 'ar' ? 'en' : 'ar'}
-      whileTap={{ scale: 0.85 }}
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={lang}
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -10, opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {t.language}
-        </motion.span>
-      </AnimatePresence>
-    </motion.button>
-  );
-}
 
 function ProgressRing({ progress }) {
   return (

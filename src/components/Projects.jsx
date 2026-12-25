@@ -4,7 +4,8 @@ import { FiArrowUpRight, FiCheck, FiGithub, FiLinkedin } from 'react-icons/fi';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 import TiltCard from './motion/TiltCard';
-import { useContent } from '../context/useLang';
+import { useContent, useLang } from '../context/useLang';
+import { pathFor } from '../data/pages';
 import './Projects.css';
 
 const loop = (duration, delay = 0) => ({ duration, delay, repeat: Infinity, ease: 'easeInOut' });
@@ -165,6 +166,7 @@ function ProjectVideo({ title, video }) {
 }
 
 function ProjectCard({ project, index }) {
+  const { lang } = useLang();
   const t = useContent().ui.projects;
   const Mock = mocks[project.mock];
   const [c1, c2] = project.accent;
@@ -255,6 +257,11 @@ function ProjectCard({ project, index }) {
               {project.link && (
                 <a href={project.link.href} className="project-link primary">
                   {project.link.label} <FiArrowUpRight />
+                </a>
+              )}
+              {project.caseStudy && (
+                <a href={pathFor(project.caseStudy, lang)} className="project-link primary">
+                  {t.caseStudy} <FiArrowUpRight />
                 </a>
               )}
               {project.demo && (
