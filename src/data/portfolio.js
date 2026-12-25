@@ -36,34 +36,60 @@ export const socials = [
   { label: 'Email', href: profile.mailto, icon: FiMail },
 ];
 
+// kind: 'work' or 'volunteer' decides which column an entry goes in
 export const experience = [
   {
-    role: 'Odoo Developer',
-    org: 'Integration Technology',
-    place: 'Jeddah, Saudi Arabia',
-    period: '2026 – Present',
-    current: true,
-    points: [
-      'Build and customize Odoo modules and business workflows in Python and the Odoo framework.',
-      'Work with PostgreSQL, XML views, and the Odoo ORM to ship backend features.',
-      'Debug, maintain, and improve production Odoo applications.',
-    ],
-  },
-  {
+    kind: 'work',
     role: 'Backend Developer',
     org: 'Tricore Web Solutions',
-    place: 'Remote',
-    period: '2026',
+    place: 'Cairo, Egypt (remote)',
+    period: 'Jun 2026 – Present',
+    current: true,
     points: [
       'Built the complete backend for El Zukhrof (elzukhrof.com) with Node.js and Express.',
       'Designed the REST API and database operations, and worked with the frontend developer and UI/UX designer to ship the live site.',
     ],
   },
   {
-    role: 'Python Programming Instructor',
-    org: 'Akhbar El Youm Academy · Student Activities',
+    kind: 'work',
+    role: 'Odoo Developer',
+    org: 'Integration Technology',
+    place: 'Internship, remote',
+    period: 'Jul 2026 – Oct 2026',
+    points: [
+      'Built and customized Odoo modules and business workflows in Python and the Odoo framework.',
+      'Worked with PostgreSQL, XML views, and the Odoo ORM to ship backend features.',
+      'Debugged, maintained, and improved production Odoo applications.',
+    ],
+  },
+  {
+    kind: 'work',
+    role: 'AI Trainer for Teachers',
+    org: 'STEM Zone',
     place: 'Egypt',
-    period: 'Volunteer',
+    period: '2026',
+    points: [
+      'Trained educators to use AI tools in lesson planning and classroom teaching, as part of a Training of Trainers program with Giza Systems Foundation.',
+      'The program reached 120 educators serving rural schools in Fayoum and Sohag.',
+    ],
+  },
+  {
+    kind: 'volunteer',
+    role: 'Python Instructor',
+    org: 'Minders',
+    place: 'Egypt',
+    period: 'Summer 2025',
+    points: [
+      'Taught Python to students in a multi-session workshop.',
+      'Joined the ceremony where students received their certificates.',
+    ],
+  },
+  {
+    kind: 'volunteer',
+    role: 'Python Programming Instructor',
+    org: 'Akhbar El Youm Academy',
+    place: 'Egypt',
+    period: 'Student activities',
     points: [
       'Taught programming fundamentals and Python to a large group of students, and mentored them through debugging their first programs.',
     ],
@@ -121,7 +147,7 @@ export const certifications = [
   },
 ];
 
-// Community events. Photos open in the full-screen viewer; the first one is the cover.
+// Community events and teaching. The first card is full width. Photos open in the full-screen viewer; the first one is the cover.
 export const events = [
   {
     title: 'DevFest Cairo 2026',
@@ -138,6 +164,44 @@ export const events = [
     photos: [
       { image: '/events/devfest-stage.webp', width: 1265, height: 948, title: 'DevFest Cairo 2026', alt: 'Yousef in front of the DevFest Cairo 2026 stage' },
       { image: '/events/devfest-award.webp', width: 727, height: 974, title: 'Organizing team award', alt: 'Award from Google Developer Groups Cairo thanking Yousef Abdallah for helping organize DevFest Cairo 2026' },
+    ],
+  },
+  {
+    title: 'AI training for rural school teachers',
+    kind: 'work',
+    role: 'AI trainer',
+    host: 'STEM Zone · Giza Systems Foundation',
+    date: 'July 2026',
+    description: 'With the STEM Zone team, I taught educators who support rural schools in Fayoum and Sohag how to use AI in their daily work.',
+    points: [
+      'Hands-on with ChatGPT, Gemini, Claude, Gamma, and Canva.',
+      'Each one finished with a complete AI-assisted teaching kit for a lesson they found hard to prepare.',
+    ],
+    stats: [
+      { value: '120', label: 'educators trained' },
+      { value: '2', label: 'governorates: Fayoum and Sohag' },
+    ],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7481742758462881792/',
+    photos: [
+      { image: '/events/stemzone-session.webp', width: 1434, height: 836, title: 'Live AI session', alt: 'Yousef presenting an online session in Arabic about artificial intelligence in education' },
+    ],
+  },
+  {
+    title: 'Python workshop with Minders',
+    kind: 'volunteer',
+    role: 'Python instructor',
+    host: 'Minders',
+    date: 'Summer 2025',
+    description: 'I volunteered as a Python instructor with Minders, teaching students through to the last session and the certificate ceremony.',
+    points: [
+      'Taught Python to students in a multi-session workshop.',
+      'Celebrated with the students as they received their certificates.',
+    ],
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7367311933877792770/',
+    photos: [
+      { image: '/events/minders-class.webp', width: 1265, height: 948, title: 'Last session', alt: 'Yousef taking a selfie with the students at the last Python workshop session', focus: '50% 62%' },
+      { image: '/events/minders-certificates.webp', width: 770, height: 974, title: 'Certificates', alt: 'Yousef standing with Minders students holding their certificates', focus: '50% 62%' },
+      { image: '/events/minders-speaking.webp', width: 751, height: 974, title: 'Ceremony', alt: 'Yousef speaking at the Minders certificate ceremony', focus: '50% 48%' },
     ],
   },
 ];
@@ -209,7 +273,7 @@ export const projects = [
   },
   {
     title: 'Al Abed Digital Lock: Smart Lock Store',
-    role: 'Frontend developer: React build and production deployment.',
+    role: 'A Tricore Web Solutions team project, built with React.',
     description: 'The website of Egypt’s authorized Goodum smart lock distributor, covering home locks, hotel access systems, and safes, with quote requests going straight to sales.',
     highlights: [
       'Multi-category product catalog for residential locks, hotel RFID systems, and commercial safes.',
@@ -227,7 +291,11 @@ export const projects = [
   },
   {
     title: 'PICS Egypt: Industrial Product Catalog',
-    role: 'Frontend developer: UI, animation, SEO, and deployment.',
+    role: 'Frontend developer in a team of three: interface build, animation, SEO, and deployment.',
+    team: [
+      { name: 'Ahmed Esmat', role: 'UI/UX', url: 'https://www.linkedin.com/in/ahmedesmat8/' },
+      { name: 'Zak Khattab', role: 'Frontend', url: 'https://www.linkedin.com/in/zak-khattab-a518a9379/' },
+    ],
     description: 'PICS Egypt’s industrial product catalog turned into an interactive website, with a custom 3D intro and fast loading on mobile.',
     highlights: [
       'Interactive catalog, custom sliders, and page transitions built with React and Framer Motion.',
@@ -262,11 +330,11 @@ export const ui = {
     leadStart: 'I’m Yousef, a Computer Science student and ',
     leadHighlight: 'backend developer who builds web systems for real clients.',
     paragraphs: [
-      'Right now I work as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL. With Tricore Web Solutions, I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one.',
+      'I’m a backend developer at Tricore Web Solutions, where I built the complete backend for El Zukhrof in Node.js and Express, and I build React frontends when a project needs one. I also interned as an Odoo developer at Integration Technology, building custom modules and business workflows with Python and PostgreSQL.',
       'I study Computer Science at Akhbar El Youm Academy, where I’ve also taught Python fundamentals to other students. Outside of that, I completed NVIDIA DLI’s Generative AI program at ITI and use n8n to automate everyday workflows.',
     ],
   },
-  experience: { eyebrow: 'Experience', title: 'Where I’ve worked', highlight: 'worked', current: 'Current' },
+  experience: { eyebrow: 'Experience', title: 'Work and volunteering', highlight: 'volunteering', current: 'Current', work: 'Work', volunteer: 'Volunteering' },
   skills: {
     eyebrow: 'Technical Focus',
     title: 'My technical toolbox',
@@ -279,6 +347,7 @@ export const ui = {
     title: 'Featured projects',
     highlight: 'projects',
     subtitle: 'Real client projects, live in production.',
+    team: 'Built with',
     liveDemo: 'Live demo',
     code: 'Code',
     linkedinPost: 'LinkedIn post',
@@ -290,8 +359,9 @@ export const ui = {
     eyebrow: 'Community',
     title: 'Beyond the code',
     highlight: 'code',
-    subtitle: 'Tech events I’ve helped bring to life.',
+    subtitle: 'Events I’ve helped organize and people I’ve taught.',
     linkedinPost: 'LinkedIn post',
+    kinds: { work: 'Work', volunteer: 'Volunteering' },
     viewPhoto: (title) => `View photo: ${title}`,
   },
   certs: {

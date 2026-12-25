@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight, FiCheck, FiGithub } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck, FiGithub, FiLinkedin } from 'react-icons/fi';
 import SectionHeading from './motion/SectionHeading';
 import Reveal from './motion/Reveal';
 import TiltCard from './motion/TiltCard';
@@ -223,6 +223,16 @@ function ProjectCard({ project, index }) {
         <div className="project-body">
           <h3 className="project-title">{project.title}</h3>
           {project.role && <p className="project-role">{project.role}</p>}
+          {project.team && (
+            <p className="project-team">
+              <span>{t.team}</span>
+              {project.team.map((m) => (
+                <a key={m.url} href={m.url} target="_blank" rel="noopener noreferrer">
+                  <FiLinkedin aria-hidden="true" /> <bdi>{m.name}</bdi> <small>{m.role}</small>
+                </a>
+              ))}
+            </p>
+          )}
           <p className="project-desc">{project.description}</p>
           {project.highlights && (
             <ul className="project-highlights">
